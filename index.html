@@ -316,11 +316,15 @@ section { padding: 80px 5vw; }
   background: #1e1e1e;
   border: 1px solid #333;
   border-radius: 12px;
-  padding: 30px 36px;
-  min-width: 200px;
-  max-width: 360px;
+  padding: 32px 48px;
   flex: 1;
-  text-align: center;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.price-card-info { text-align: left; }
+.price-card-info .price-card-qty { margin-bottom: 0; }
+@media (max-width: 600px) {
+  .price-card { flex-direction: column; text-align: center; padding: 28px 24px; gap: 8px; }
+  .price-card-info { text-align: center; }
 }
 .price-card-label { font-size: 0.8rem; color: #999; letter-spacing: 0.1em; margin-bottom: 10px; }
 .price-card-qty { font-size: 1.3rem; font-weight: 700; color: var(--white); margin-bottom: 12px; }
@@ -471,18 +475,20 @@ section { padding: 80px 5vw; }
   gap: 12px;
   margin-top: 36px;
 }
-@media (max-width: 600px) { .specs-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .specs-grid { grid-template-columns: 1fr; } }
 .spec-card {
   border: 1px solid var(--green-border);
   border-radius: 8px; overflow: hidden;
+  display: flex; flex-direction: column;
+  background: var(--green-pale);
 }
 .spec-card-label {
   background: var(--green); color: #fff;
-  padding: 5px 12px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em;
+  padding: 8px 16px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em;
 }
 .spec-card-val {
-  background: var(--green-pale); padding: 8px 12px;
-  font-size: 0.86rem; line-height: 1.55; color: var(--black);
+  flex: 1; padding: 14px 16px;
+  font-size: 0.9rem; line-height: 1.65; color: var(--black);
 }
 
 /* ── CONTACT / FOOTER ── */
@@ -637,8 +643,10 @@ footer {
   <div class="divider"></div>
   <div class="pricing-cards">
     <div class="price-card">
-      <div class="price-card-label">REGULAR</div>
-      <div class="price-card-qty">5個入り</div>
+      <div class="price-card-info">
+        <div class="price-card-label">REGULAR</div>
+        <div class="price-card-qty">5個入り</div>
+      </div>
       <div class="price-card-amount">¥600<span>（税込）</span></div>
     </div>
   </div>
@@ -708,14 +716,14 @@ footer {
         <li><span class="place">江東区民祭り</span><span class="type">イベント出店</span></li>
         <li><span class="place">高輪ゲートウェイ</span><span class="type">イベント出店</span></li>
       </ul>
-      <h3 style="margin-top:28px;">🌲 栃木 出店実績</h3>
+    </div>
+    <div class="record-col">
+      <h3>🌲 栃木 出店実績</h3>
       <ul class="record-list">
         <li><span class="place">宇都宮東武百貨店</span><span class="type">百貨店物産展</span></li>
       </ul>
-    </div>
-    <div class="record-col">
       <div>
-        <h3 style="font-size:0.82rem; font-weight:700; letter-spacing:0.14em; color:var(--green); text-transform:uppercase; border-bottom:2px solid var(--green); padding-bottom:8px; margin-bottom:16px;">💡 東京での強み</h3>
+        <h3 style="margin-top:28px;">💡 東京での強み</h3>
         <ul class="record-list">
           <li><span class="place" style="font-size:0.83rem;">グルテンフリー・インバウンド対応</span></li>
           <li><span class="place" style="font-size:0.83rem;">大田原ブランド認定の信頼性</span></li>
