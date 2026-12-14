@@ -86,12 +86,12 @@ NEWS_QUERIES = {
     'serie': [
         ('ja', '那須 観光 OR 那須塩原 観光 OR 黒磯 OR 塩原温泉'),
         ('ja', '訪日外国人 栃木 OR インバウンド 那須 OR インバウンド 日光'),
-        ('en', 'Japan travel tourists record'),
+        ('ja', '訪日客 過去最高 OR 訪日外国人 旅行 海外'),
     ],
     'larva': [
         ('ja', 'ボクシング フィットネス ジム'),
         ('ja', '大田原 健康 OR 那須塩原 健康 OR 栃木 フィットネス'),
-        ('en', 'boxing fitness gym trend'),
+        ('ja', 'ボクシング 世界戦 OR 海外 フィットネス トレンド'),
     ],
     'panda': [
         ('ja', 'キッチンカー 出店募集 栃木 OR マルシェ 出店者募集 栃木'),
