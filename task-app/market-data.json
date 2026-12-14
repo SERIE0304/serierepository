@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-14T13:23+09:00",
+ "updated": "2026-12-14T16:28+09:00",
  "today": "2026-12-14",
  "bases": [
   {
    "biz": "serie",
    "name": "Lodgers Bldg SERIE",
-   "place": "那須塩原市 黒磯",
-   "lat": 37.027,
-   "lng": 140.057
+   "place": "那須塩原市中央町3-12",
+   "lat": 36.9771,
+   "lng": 140.0515
   },
   {
    "biz": "larva",
-   "name": "Honey LaRva 大田原",
-   "place": "大田原市",
-   "lat": 36.8713,
-   "lng": 140.0153
+   "name": "Honey LaRva 大田原店",
+   "place": "大田原市山の手1-7-7",
+   "lat": 36.8697,
+   "lng": 140.0255
   },
   {
    "biz": "larva",
-   "name": "Honey LaRva 那須塩原",
-   "place": "那須塩原市",
-   "lat": 36.9617,
-   "lng": 140.0461
+   "name": "Honey LaRva 黒磯店",
+   "place": "那須塩原市中央町3-12",
+   "lat": 36.9731,
+   "lng": 140.0555
   },
   {
    "biz": "panda",
@@ -129,7 +129,7 @@
    "code": 61,
    "label": "小雨",
    "tmax": 4.7,
-   "tmin": 2.8,
+   "tmin": 3.3,
    "pop": 100,
    "snow": 0,
    "outdoor": "×"
@@ -138,8 +138,8 @@
    "date": "2026-12-15",
    "code": 2,
    "label": "晴れ時々曇",
-   "tmax": 4.9,
-   "tmin": -0.7,
+   "tmax": 5.0,
+   "tmin": -0.1,
    "pop": 2,
    "snow": 0,
    "outdoor": "◎"
@@ -148,8 +148,8 @@
    "date": "2026-12-16",
    "code": 1,
    "label": "晴れ",
-   "tmax": 6.5,
-   "tmin": -2.2,
+   "tmax": 8.0,
+   "tmin": -0.7,
    "pop": 7,
    "snow": 0,
    "outdoor": "◎"
@@ -158,8 +158,8 @@
    "date": "2026-12-17",
    "code": 81,
    "label": "にわか雨",
-   "tmax": 8.3,
-   "tmin": -0.4,
+   "tmax": 7.3,
+   "tmin": -0.3,
    "pop": 85,
    "snow": 0,
    "outdoor": "×"
@@ -257,6 +257,13 @@
     "lang": "ja"
    },
    {
+    "title": "インバウンド・プロモーションメディア「おもチャンネル・インバウンド」、観光体験予約サービス「Wabunka」と連携開始",
+    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE4yT0ZKd1dtWU12TThma1JvaXMycER5MHJZRDNybHl5dlo0WVM1UFNLcFB6NVAtNHJyUVRWVFUwMXFhVzZ4dFVfSlZaQU5jczMzd0pwdUVjQXpVYTBGUUNlR3FBdDBfN1JfdWpEUTdkbFNEdWV4SU1xZ1owQQ?oc=5",
+    "source": "産経ニュース",
+    "date": "2026-12-14",
+    "lang": "ja"
+   },
+   {
     "title": "光のページェントやボロ市などが開催 インバウンド観光客も訪れる日本国内の注目イベントまとめ【2026年12月】",
     "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5BQXB4cE1CQXJ6MWdIbHFPanlfS3JqazVnN1N6Wkt2d2xhWVpucVVvVnE3ZnpUTzRHbGZqVkhyWkhETkhWV05qY3c4dkFuZk1pSlVLMWs3UjE5QXR6eGYwOXBvcXQyUQ?oc=5",
     "source": "訪日ラボ",
@@ -307,8 +314,8 @@
    },
    {
     "title": "那須塩原の観光移動がスマートに。バス・鉄道・観光スポットをつなぐ「なす観光ナビ」公開！",
-    "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5fVXlJZDlLTUJmdnB4RlBOUzZ6SzNjc21XZzhmUnJVYV9PZW5OXzJmQ3d3Z2JHNndiajJIX0xLYUNRUFd3MGxIOGxLcjdZMU0?oc=5",
-    "source": "Newscast.jp",
+    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBMdHpGNVB2WnBzOERGdTh2Nk04WlEzelNqLU5qVXdSUkRyVVB3d3I4R3NXQnpiRk0xU040UEFEclFMRlp0S1JoZS1NWFB0aHFXdFJueWptaW5yaDlnbWtZTjVn?oc=5",
+    "source": "Excite エキサイト",
     "date": "2026-12-07",
     "lang": "ja"
    },
@@ -325,16 +332,16 @@
     "source": "日本経済新聞",
     "date": "2026-12-06",
     "lang": "ja"
-   },
-   {
-    "title": "円安で観光に明暗 訪日客は単月過去最高、日本国内旅行は冷え込み",
-    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9KMGlraW83c3UzVDJXNGhXTi1tR0lqZklDVWJEQXRQNUNBZ0JtaFN1cG5xUFpaOGF6R0Q3NGg3NF9zVEQ4Z0xNeURlSm1QSF9GOF81SVVENzdFTFNoZ3lRNmtfV0dHdjJnUU0xVEQ0cmtuWjJr?oc=5",
-    "source": "BigGo ファイナンス",
-    "date": "2026-12-06",
-    "lang": "ja"
    }
   ],
   "larva": [
+   {
+    "title": "『中里陽向と大原寧王が体重チェック！』",
+    "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1TZUtaeTZuLVFpLXkwV09Pc0J0SG5pM2dibXk4eVhYOVJnMVFETU1sR2dLRlVDaTZfQjYw?oc=5",
+    "source": "Howl.Link",
+    "date": "2026-12-14",
+    "lang": "ja"
+   },
    {
     "title": "【ボクシング ショートインタビュー】宮崎をボクシングのメッカに　藤中周作会長が描く地域密着の夢",
     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1Dck1JYTl0NnN4TjBUUzc3ZEtxbDhxeXNsaGVKWkFCa1ZQc2tfRVk1am9abE1YbGI2c0Jidl9LUEFJbTIxRWtrdDgyLUV0N05YNnpnYVdFUXdGZ0FleHcw0gFkQVVfeXFMT2c3SlF6dFdVUUN5OVBJRFlWS21TeDRwS0MtTUNJd3owZWFOVjJZUTZvczNGa0pIWVh1QzlNT3l4OVZER0VfR042UXRjRlNWWVV4b1VVSkV5NzhmOHRhSGlkLUM0Qg?oc=5",
@@ -351,23 +358,16 @@
    },
    {
     "title": "【無料体験会12月13日（日）開始】「ZEAL BOXING FITNESS 方南町店」が2027年1月6日（水）グランドオープン！",
-    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1oY0lid1VxTDVscnJVTW5IVWwtclhxZG9pbC1veGdtMUY3RnZhUW43U210Yk9YNGd4SXNCclUybFhnV25sbENyaklrZ1h0T2JBcS10U1ZaYTRlNktfMEkweG0yNHNLWjJzd2c?oc=5",
-    "source": "PR TIMES",
+    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9iTUMtaHNkYlR2Rkw1NFBuRTQtd1hPRmdHOENaMmJkUXJVMzYtaE9tQU1HYW1iaDRCa0JXU2dUTGhRYUhxcjRwUm05dFphUEFtT0MwVQ?oc=5",
+    "source": "ニコニコニュース",
     "date": "2026-12-07",
     "lang": "ja"
    },
    {
-    "title": "41歳の世界ランカー・中川健太が来年の世界獲りに意欲 新たな“ロールモデル”は老練ダニエル・サラゴサ",
-    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPeHZjTUpKd2dGUkJTZDRLSkJmaGFidXlfZUpISFVwWWUtWWkwLUtnbnAwUDlmQkp0MVVPSWhxdGlsbDY0eTJpdmMxQUJOWDhMRXI2U0FVOUowTzBqWTAtNXB4bXNfRW5VVVBTNjdYM2xORE5NaHprY0JrVHlBZjd0a194MTNIajBJ?oc=5",
-    "source": "Yahoo!ニュース",
-    "date": "2026-12-07",
-    "lang": "ja"
-   },
-   {
-    "title": "【ボクシング】初の世界戦実現へ…下町俊貴が前日計量をパス「明日はさらに集中する」 6日に米国でIBF世界挑戦者決定戦",
-    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPcUxLcTMwQWlnWlFMWlF2VzczQmVvUm1wYV9VNTdhLTJWeUZBV3dDMVRIR2REeDhxdVo3YU5oajljOGVWeWpFR2dqVWctUGpQSkRFQVEtbm81Mmx0MVRkTXgwMUlaeWJBWmROYk1lTm95Y0JlRlQ0TkVnTXhybTVlUjU0VjVfY21xMmhhYk5GUmlweW80?oc=5",
-    "source": "サンスポ",
-    "date": "2026-12-05",
+    "title": "【旭川市】全国に拡大中のボクシングフィットネスジム「ZEAL BOXING FITNESS」が、大町の金星橋通に11月28日にオープンしました。",
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPMk9VUDRhR3l5WFFOODFDajhUNUxvRmxjRlZuRGNjbTI4RGRmRVY4a2ZvYUlvMHM2OV9lVXdIVk9TaTFUUTEtUmJCckFTV21GVTFRRHJhM3JjNkdqT1o0X0N0WC1zZXQ0Z0VsVnprbkZ0V1RCSTc2cDNlYXJPOTcwOTk1T0Z1QQ?oc=5",
+    "source": "号外NET 旭川市",
+    "date": "2026-12-06",
     "lang": "ja"
    },
    {
@@ -379,13 +379,6 @@
    }
   ],
   "panda": [
-   {
-    "title": "日向サンパークでクリスマスマーケット 6日間で117店出店、連夜花火も｜日向経済新聞",
-    "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE4zZThIQ2pUeDlvTUh5eHBNd2NreUN1cHNZd2Rjd0xOS2tPV21oYVp5TmFPWWwtbG44Rjlr?oc=5",
-    "source": "Howl.Link",
-    "date": "2026-12-14",
-    "lang": "ja"
-   },
    {
     "title": "キッチンカーのプラットフォーム「モビマル」を運営するシンクロ・フード、島根県松江市と災害時のキッチンカー派遣に関する防災協定を締結",
     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA5TFZvYTJWM3ozZXNsd2hmcWVJVHcyV2lFcnVyZXlvOWNtUERHZXdXUHNlZldvbHJGLTk5MF9ZdGJ0VlJqUXh2TGxkZzVUdHFFaHk4WnJGUVc0WDNsRzNmaWlRc0ZIVG9Gc3c?oc=5",
@@ -415,6 +408,13 @@
     "lang": "ja"
    },
    {
+    "title": "【続報】ガラガラすぎる大久保公園の「食イベント」の動員は増えた？ 再び行ったら15年前から知る店主と再会！ 客が少ないからこそ生まれた温かい時間",
+    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFA3NmdBa1FtRjMzM2c4VkRGRFVzbFhRNk9jcUh1X3hxS0NBSl9CMW5jU1lwd282bGZQYm9rYWpLSEM0VWhwMk5KYjg5RlY4WDEzU3VzQjdLZ9IBXEFVX3lxTE1FWmtpNU5ld2ZWdmF0Z205RGVfa0Q3OG14N205d3ZYY2N0RGloVnFxbDB1MTc4TjlPZDlCU00zVV82N2RLV2RnLUpjU3VrX1BtdXgtb1hYOWQ1XzVP?oc=5",
+    "source": "ロケットニュース24",
+    "date": "2026-12-11",
+    "lang": "ja"
+   },
+   {
     "title": "【栃木県イベント情報】高根沢の革工房も出店！食品ロスや古着のリユースを体験！12/12(土)・13(日)「GOOD CYCLE FES UTSUNOMIYA 2026」開催",
     "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5CdW1vTDAwX3FsSl83dWE0MlZUYmFzT2VIMmxuenI5bC1CdkFqQW1xbzRENFZta1gtWnVlbFJ4QnVHT2JYQ01IelEzTHFub1BFNF9B?oc=5",
     "source": "STRAIGHT PRESS",
@@ -422,16 +422,16 @@
     "lang": "ja"
    },
    {
-    "title": "【那須塩原市】黒磯駅が開業140周年。2026年12月12日に記念イベント開催。貴賓室の特別公開や懐かしの駅弁の販売も。",
-    "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5rNUkyRmxLSXRSYVFtR1dOeGxuNlFSTTNOVVJSaTJ2RFNTU1VNVzRfd0hYVThubnRyVzZTMlQydmp2dG5KV1lQd2NSeHVILXBYR1lRdnpuNV9JZTBJRkV2ZEhCUlQwaS10OVFYVExPbUJReHM?oc=5",
-    "source": "地域ニュースサイト号外NET",
+    "title": "大道芸などイベント満喫",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBsTEdvQWFDWjRkOGU1U2ZzQmV1MHdvYlM4eVBKTE1HZkN5RU9DejJGY0RQMGJXamVzcTJZTXYxeFg0d3E2QXBxVnkyNGZzNnJ4MnV1a0pEX1Zocms?oc=5",
+    "source": "下野新聞社",
     "date": "2026-12-10",
     "lang": "ja"
    },
    {
-    "title": "大道芸などイベント満喫",
-    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBsTEdvQWFDWjRkOGU1U2ZzQmV1MHdvYlM4eVBKTE1HZkN5RU9DejJGY0RQMGJXamVzcTJZTXYxeFg0d3E2QXBxVnkyNGZzNnJ4MnV1a0pEX1Zocms?oc=5",
-    "source": "下野新聞社",
+    "title": "【那須塩原市】黒磯駅が開業140周年。2026年12月12日に記念イベント開催。貴賓室の特別公開や懐かしの駅弁の販売も。",
+    "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5rNUkyRmxLSXRSYVFtR1dOeGxuNlFSTTNOVVJSaTJ2RFNTU1VNVzRfd0hYVThubnRyVzZTMlQydmp2dG5KV1lQd2NSeHVILXBYR1lRdnpuNV9JZTBJRkV2ZEhCUlQwaS10OVFYVExPbUJReHM?oc=5",
+    "source": "地域ニュースサイト号外NET",
     "date": "2026-12-10",
     "lang": "ja"
    },
@@ -661,8 +661,8 @@
   {
    "biz": "serie",
    "scope": "local",
-   "lat": 37.087,
-   "lng": 140.107,
+   "lat": 37.033100000000005,
+   "lng": 140.1055,
    "flag": "jp",
    "place": "那須",
    "kind": "weather",
@@ -677,8 +677,8 @@
   {
    "biz": "serie",
    "scope": "local",
-   "lat": 37.027,
-   "lng": 140.057,
+   "lat": 36.9731,
+   "lng": 140.0555,
    "flag": "jp",
    "place": "黒磯",
    "kind": "season",
@@ -693,8 +693,8 @@
   {
    "biz": "larva",
    "scope": "local",
-   "lat": 36.8713,
-   "lng": 140.0153,
+   "lat": 36.8697,
+   "lng": 140.0255,
    "flag": "jp",
    "place": "大田原",
    "kind": "season",
@@ -725,8 +725,8 @@
   {
    "biz": "larva",
    "scope": "local",
-   "lat": 36.811299999999996,
-   "lng": 140.1353,
+   "lat": 36.8097,
+   "lng": 140.1455,
    "flag": "jp",
    "place": "大田原",
    "kind": "season",
@@ -939,7 +939,7 @@
    "tone": "info",
    "label": "競合 chocoZAP",
    "value": "那須塩原住吉",
-   "detail": "栃木県那須塩原市住吉町6-21　1F　LaRva 那須塩原店から約0.5km（LaRvaの位置は仮）。ゆーバス / 黒磯中学校西　下車　徒歩3分",
+   "detail": "栃木県那須塩原市住吉町6-21　1F　LaRva 黒磯店から約1.0km。ゆーバス / 黒磯中学校西　下車　徒歩3分",
    "action": "",
    "priority": 3,
    "id": "s28"
@@ -955,7 +955,7 @@
    "tone": "info",
    "label": "競合 chocoZAP",
    "value": "大田原美原",
-   "detail": "栃木県大田原市美原1-5-22　1F　LaRva 大田原店から約1.2km（LaRvaの位置は仮）。大田原市営バス / 王冠ボウル前　下車　徒歩1分",
+   "detail": "栃木県大田原市美原1-5-22　1F　LaRva 大田原店から約1.6km。大田原市営バス / 王冠ボウル前　下車　徒歩1分",
    "action": "",
    "priority": 3,
    "id": "s29"
@@ -971,7 +971,7 @@
    "tone": "warn",
    "label": "chocoZAP 最近オープン",
    "value": "矢板鹿島（10/31 開店）",
-   "detail": "栃木県矢板市鹿島町9-5鹿島町ハイツ1F　LaRva 大田原店から約10.7km（LaRvaの位置は仮）。東北線 矢板 改札口 徒歩10分",
+   "detail": "栃木県矢板市鹿島町9-5鹿島町ハイツ1F　LaRva 大田原店から約11.2km。東北線 矢板 改札口 徒歩10分",
    "action": "chocoZAP 矢板鹿島の開店に合わせ、LaRva大田原店の体験会・紹介キャンペーンを告知",
    "priority": 8,
    "id": "s30"
@@ -987,7 +987,7 @@
    "tone": "info",
    "label": "競合 chocoZAP",
    "value": "白河明戸",
-   "detail": "福島県白河市明戸193-2 1F　LaRva 那須塩原店から約24.0km（LaRvaの位置は仮）。None",
+   "detail": "福島県白河市明戸193-2 1F　LaRva 黒磯店から約22.5km。None",
    "action": "",
    "priority": 1,
    "id": "s31"
@@ -1003,7 +1003,7 @@
    "tone": "info",
    "label": "競合 chocoZAP",
    "value": "宇都宮岡本",
-   "detail": "栃木県宇都宮市下岡本町2415-8　メゾン富士　1F　LaRva 大田原店から約30.8km（LaRvaの位置は仮）。関東自動車バス / 金井台上　下車　徒歩2分",
+   "detail": "栃木県宇都宮市下岡本町2415-8　メゾン富士　1F　LaRva 大田原店から約30.8km。関東自動車バス / 金井台上　下車　徒歩2分",
    "action": "",
    "priority": 1,
    "id": "s32"
@@ -1019,7 +1019,7 @@
    "tone": "warn",
    "label": "chocoZAP 最近オープン",
    "value": "宇都宮泉が丘（12/8 開店）",
-   "detail": "栃木県宇都宮市泉が丘6-11-9-1F　LaRva 大田原店から約34.5km（LaRvaの位置は仮）。日光線 宇都宮 東口 徒歩43分 バス停: 越戸二丁目 徒歩2分 バイパス東 徒歩2分 東警察署南 徒歩5分 北越戸町 徒歩7分 中今泉五丁目 徒歩10分",
+   "detail": "栃木県宇都宮市泉が丘6-11-9-1F　LaRva 大田原店から約34.6km。日光線 宇都宮 東口 徒歩43分 バス停: 越戸二丁目 徒歩2分 バイパス東 徒歩2分 東警察署南 徒歩5分 北越戸町 徒歩7分 中今泉五丁目 徒歩10分",
    "action": "",
    "priority": 1,
    "id": "s33"
@@ -1027,15 +1027,15 @@
   {
    "biz": "larva",
    "scope": "local",
-   "lat": 36.921299999999995,
-   "lng": 139.8553,
+   "lat": 36.9197,
+   "lng": 139.8655,
    "flag": "jp",
    "place": "大田原・那須塩原",
    "kind": "rival",
    "tone": "info",
    "label": "競合 chocoZAP（LaRvaから10km以内）",
    "value": "2店　栃木県内 計22店",
-   "detail": "24時間・低価格のコンビニジム。那須塩原住吉（那須塩原店から0.5km）、大田原美原（大田原店から1.2km）",
+   "detail": "24時間・低価格のコンビニジム。那須塩原住吉（黒磯店から1.0km）、大田原美原（大田原店から1.6km）",
    "action": "「トレーナーが教える」「ボクシングで楽しく続く」をchocoZAPとの違いとして打ち出す",
    "priority": 7,
    "id": "s34"
@@ -1097,10 +1097,10 @@
    "place": "那須塩原",
    "kind": "news",
    "tone": "info",
-   "label": "ニュース・Newscast.jp",
+   "label": "ニュース・Excite エキサイト",
    "value": "那須塩原の観光移動がスマートに。バス・鉄道・観光スポットをつなぐ「なす観光ナビ」公開！",
-   "detail": "2026-12-07 Newscast.jp",
-   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5fVXlJZDlLTUJmdnB4RlBOUzZ6SzNjc21XZzhmUnJVYV9PZW5OXzJmQ3d3Z2JHNndiajJIX0xLYUNRUFd3MGxIOGxLcjdZMU0?oc=5",
+   "detail": "2026-12-07 Excite エキサイト",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBMdHpGNVB2WnBzOERGdTh2Nk04WlEzelNqLU5qVXdSUkRyVVB3d3I4R3NXQnpiRk0xU040UEFEclFMRlp0S1JoZS1NWFB0aHFXdFJueWptaW5yaDlnbWtZTjVn?oc=5",
    "priority": 2,
    "id": "s38"
   },
@@ -1121,26 +1121,10 @@
    "id": "s39"
   },
   {
-   "biz": "larva",
-   "scope": "world",
-   "lat": 39.0,
-   "lng": -98.0,
-   "flag": "us",
-   "place": "us",
-   "kind": "news",
-   "tone": "info",
-   "label": "ニュース・サンスポ",
-   "value": "【ボクシング】初の世界戦実現へ…下町俊貴が前日計量をパス「明日はさらに集中する」 6日に米国でIBF世界挑戦者決定戦",
-   "detail": "2026-12-05 サンスポ",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPcUxLcTMwQWlnWlFMWlF2VzczQmVvUm1wYV9VNTdhLTJWeUZBV3dDMVRIR2REeDhxdVo3YU5oajljOGVWeWpFR2dqVWctUGpQSkRFQVEtbm81Mmx0MVRkTXgwMUlaeWJBWmROYk1lTm95Y0JlRlQ0TkVnTXhybTVlUjU0VjVfY21xMmhhYk5GUmlweW80?oc=5",
-   "priority": 2,
-   "id": "s40"
-  },
-  {
    "biz": "panda",
    "scope": "local",
-   "lat": 37.027,
-   "lng": 140.057,
+   "lat": 36.9731,
+   "lng": 140.0555,
    "flag": "jp",
    "place": "黒磯",
    "kind": "news",
@@ -1150,7 +1134,7 @@
    "detail": "2026-12-11 地域ニュースサイト号外NET",
    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNMXROYWo2bWdsVTNMQjBJX0p1c2F5VXV5eGpmVElkM2tZMGJ5SlNpQlBJQXMyWGtBMWZSNWNMdjZMb0c3c09JSk42Z0tDY3hONGdHV0ViS251V0hpUlVzSVpLUVpTZG9RU2pHNVl5eWhrNHdocUZzS05MZl9nZzhuaFBSbnc?oc=5",
    "priority": 2,
-   "id": "s41"
+   "id": "s40"
   },
   {
    "biz": "panda",
@@ -1166,13 +1150,13 @@
    "detail": "2026-12-10 STRAIGHT PRESS",
    "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5CdW1vTDAwX3FsSl83dWE0MlZUYmFzT2VIMmxuenI5bC1CdkFqQW1xbzRENFZta1gtWnVlbFJ4QnVHT2JYQ01IelEzTHFub1BFNF9B?oc=5",
    "priority": 2,
-   "id": "s42"
+   "id": "s41"
   },
   {
    "biz": "panda",
    "scope": "local",
-   "lat": 37.027,
-   "lng": 140.057,
+   "lat": 36.9731,
+   "lng": 140.0555,
    "flag": "jp",
    "place": "黒磯",
    "kind": "news",
@@ -1182,7 +1166,7 @@
    "detail": "2026-12-10 地域ニュースサイト号外NET",
    "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5rNUkyRmxLSXRSYVFtR1dOeGxuNlFSTTNOVVJSaTJ2RFNTU1VNVzRfd0hYVThubnRyVzZTMlQydmp2dG5KV1lQd2NSeHVILXBYR1lRdnpuNV9JZTBJRkV2ZEhCUlQwaS10OVFYVExPbUJReHM?oc=5",
    "priority": 2,
-   "id": "s43"
+   "id": "s42"
   },
   {
    "biz": "panda",
@@ -1198,7 +1182,7 @@
    "detail": "2026-12-10 きたかんナビ",
    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBqN1BsWjFmUWVyVmZmZTNyNzVGVHh6SU9sV2ZNZUhtTmV5OHoxWVRuVjlDNEM5NDFfcG9uVEVkdzRRZE9nemVTaHZJVDhkSXYw?oc=5",
    "priority": 2,
-   "id": "s44"
+   "id": "s43"
   },
   {
    "biz": "panda",
@@ -1214,7 +1198,7 @@
    "detail": "2026-12-08 NHKニュース",
    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBvd2lYRlEyNi1nTUROaGRvWjdOa0JPX1NRTUhGY09uaDcxbDMyYlZRQTlqWWhqdm1QcnpoS2k4NkQwUmZ2WGIzbnQ5ZUd3U2t2dzAyb0dGdGJfRzFNb3U4?oc=5",
    "priority": 2,
-   "id": "s45"
+   "id": "s44"
   },
   {
    "biz": "panda",
@@ -1230,7 +1214,7 @@
    "detail": "2026-12-08 下野新聞社",
    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5wcEo2dndkNFdneVIzZ3g1b0pOTHNnaDVIcHBSQ3VUeGRRbHNNdGZGUTAxb01IYmEtdmo3aUU3cXJGbG4zWTA2Y3lScWYxQXB3LUtVWGFNVVB1Ymc?oc=5",
    "priority": 2,
-   "id": "s46"
+   "id": "s45"
   }
  ],
  "venues": [
@@ -1398,8 +1382,8 @@
     "opening": "2026-02-24",
     "upcoming": false,
     "alwaysOpen": true,
-    "nearLarva": "那須塩原",
-    "distKm": 0.5
+    "nearLarva": "黒磯",
+    "distKm": 1.0
    },
    {
     "name": "大田原美原",
@@ -1411,7 +1395,7 @@
     "upcoming": false,
     "alwaysOpen": true,
     "nearLarva": "大田原",
-    "distKm": 1.2
+    "distKm": 1.6
    },
    {
     "name": "矢板鹿島",
@@ -1423,7 +1407,7 @@
     "upcoming": false,
     "alwaysOpen": true,
     "nearLarva": "大田原",
-    "distKm": 10.7
+    "distKm": 11.2
    },
    {
     "name": "白河明戸",
@@ -1434,8 +1418,8 @@
     "opening": "2026-09-30",
     "upcoming": false,
     "alwaysOpen": true,
-    "nearLarva": "那須塩原",
-    "distKm": 24.0
+    "nearLarva": "黒磯",
+    "distKm": 22.5
    },
    {
     "name": "宇都宮岡本",
@@ -1459,13 +1443,13 @@
     "upcoming": false,
     "alwaysOpen": true,
     "nearLarva": "大田原",
-    "distKm": 34.5
+    "distKm": 34.6
    }
   ],
   "totalTochigi": 22,
   "radiusKm": 45
  },
- "larvaApprox": true,
+ "larvaApprox": false,
  "errors": [],
  "sources": [
   {
