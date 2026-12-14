@@ -474,8 +474,8 @@
 
     // カードの向きを決めて重なりを減らす（画面座標で貪欲に配置）
     const CARD_W = 236, CARD_H = 56;
-    function placeCards(items) {
-      const rects = [];
+    function placeCards(items, obstacles = []) {
+      const rects = obstacles.slice();
       const W = $('stage').clientWidth, H = $('stage').clientHeight;
       const dirs = { ne: [34, -26 - CARD_H], nw: [-34 - CARD_W, -26 - CARD_H], se: [34, 26], sw: [-34 - CARD_W, 26] };
       items.sort((a, b) => b.s.priority - a.s.priority).forEach(({ el, x, y }) => {
@@ -529,6 +529,7 @@
       g.controls().addEventListener('end', () => { if (state.view === 'world') relayoutGlobe(); });
       g.pointOfView({ lat: 30, lng: 150, altitude: 2.3 });
       state.globe = g;
+      setInterval(() => { if (state.view === 'world' && document.visibilityState === 'visible') relayoutGlobe(); }, 700);
       resize();
       updateArcs();
     }
@@ -556,7 +557,7 @@
         const s = list.find(x => x.id === el.dataset.id); if (!s) return { el };
         const p = g.getScreenCoords(s.lat, s.lng, 0.015);
         return { el, s, x: p?.x, y: p?.y };
-      }).filter(o => o.s));
+      }).filter(o => o.s), (() => { const h = g.getScreenCoords(NASU.lat, NASU.lng, 0.015); return h ? [{ x: h.x - 40, y: h.y - 40, w: 220, h: 80 }] : []; })());
     }
     function updateArcs() {
       if (!state.globe) return;
