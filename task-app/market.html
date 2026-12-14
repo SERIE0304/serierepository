@@ -205,7 +205,7 @@
     .news a:hover { color: var(--serie); }
     .news .meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .hbars { display: grid; gap: 7px; }
-    .hb { display: grid; grid-template-columns: 110px 1fr 64px; gap: 8px; align-items: center; font-size: 12.5px; }
+    .hb { display: grid; grid-template-columns: 130px 1fr 64px; gap: 8px; align-items: center; font-size: 12.5px; }
     .hb .bar { height: 10px; border-radius: 5px; background: rgba(255,255,255,.05); overflow: hidden; }
     .hb .bar i { display: block; height: 100%; background: linear-gradient(90deg, #1d6fd6, var(--serie)); border-radius: 5px; }
     .hb .v { text-align: right; font-family: 'Oswald'; color: var(--ink-2); }
@@ -341,6 +341,24 @@
         </section>
 
         <section class="panel wide">
+          <h3>LaRva 会員の住んでいる地域 <span class="en">● 地図の金色の円</span></h3>
+          <p class="note">会員さんの住所を地区（町名）ごとの人数にまとめて地図に表示します。<b style="color:var(--ink)">番地・氏名は保存しません。</b>住所のリストはこの画面に貼り付けてください（チャットやメールで送る必要はありません）。</p>
+          <div id="members"></div>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+            <button class="mini" id="memberOpen" style="padding:9px 14px;font-size:13px;border-color:var(--larva);color:var(--larva)">＋ 住所リストを貼り付けて更新</button>
+          </div>
+          <div id="memberForm" style="display:none;margin-top:12px">
+            <p class="note" style="margin-bottom:8px">1行に1人ずつ住所を貼り付けてください。行の先頭か最後に「大田原」「那須塩原」と書くと店舗別にも集計します（例：<code>那須塩原市住吉町6-21 那須塩原</code>）。Excelの住所の列をそのままコピーしても大丈夫です。<br>前回の登録は<b>置き換え</b>になります（追加ではありません）。</p>
+            <textarea id="memberInput" rows="8" style="width:100%;border-radius:10px;border:1px solid var(--line);background:#071026;color:var(--ink);padding:10px;font:inherit;font-size:13px" placeholder="栃木県那須塩原市住吉町6-21&#10;大田原市美原1-5-22 大田原&#10;那須郡那須町高久乙…"></textarea>
+            <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
+              <button class="mini" id="memberRun" style="padding:9px 14px;font-size:13px;background:var(--larva);color:#1a1200;border-color:var(--larva)">地区ごとにまとめて保存</button>
+              <button class="mini" id="memberCancel" style="padding:9px 14px;font-size:13px">やめる</button>
+              <span id="memberMsg" style="font-size:12px;color:var(--ink-2)"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel wide">
           <h3>競合ジム chocoZAP <span class="en">○ 地図の白い丸</span></h3>
           <p class="note" id="rivalNote"></p>
           <table class="fx-table" id="rivals"></table>
@@ -414,7 +432,7 @@
       data: null, guests: [], view: 'world',
       biz: { serie: true, larva: true, panda: true },
       open: new Set(), closed: new Set(), expanded: null, newsTab: 'serie',
-      globe: null, map: null, layer: null, countries: null, guestsRef: null,
+      globe: null, map: null, layer: null, countries: null, guestsRef: null, members: null, membersRef: null,
     };
 
     // ── 認証（経営ダッシュボードと同じ管理者ログイン） ──
@@ -438,6 +456,7 @@
 
     auth.onAuthStateChanged(user => {
       if (state.guestsRef) { state.guestsRef.off(); state.guestsRef = null; }
+      if (state.membersRef) { state.membersRef.off(); state.membersRef = null; }
       if (!user) { show('loginView'); return; }
       db.ref('staff/' + user.uid).once('value').then(snap => {
         const p = snap.val();
@@ -453,6 +472,9 @@
       state.guestsRef = db.ref('guests');
       state.guestsRef.on('value', snap => { const v = snap.val() || {}; state.guests = Object.values(v); renderGuests(); updateArcs(); },
         err => { console.warn('guests', err); $('guestBars').innerHTML = '<div class="empty">宿泊記録を読み込めませんでした</div>'; });
+      state.membersRef = db.ref('memberAreas');
+      state.membersRef.on('value', snap => { state.members = snap.val(); if (state.data) { renderMembers(); if (state.view !== 'world') renderMap(); } },
+        err => { console.warn('memberAreas', err); state.members = null; if (state.data) renderMembers(err.code); });
       if (started) { requestAnimationFrame(() => resize()); return; }
       started = true;
       try {
@@ -651,6 +673,16 @@
         L.circleMarker([b.lat, b.lng], { radius: state.view === 'local' ? 16 : 9, color: '#ffc828', weight: 2.5, fillColor: c, fillOpacity: .25, interactive: true })
           .bindTooltip(`🏠 ${esc(b.name)}<br><small>${esc(b.place)}</small>`, { direction: 'top', className: '' }).addTo(layer);
       });
+      // LaRva 会員の住んでいる地域（地区ごとの人数）
+      if (state.biz.larva && state.members && state.members.areas) {
+        const areas = Object.values(state.members.areas);
+        const max = Math.max(1, ...areas.map(a => a.n));
+        areas.forEach(a => {
+          L.circleMarker([a.lat, a.lng], { radius: (state.view === 'local' ? 7 : 3) + (state.view === 'local' ? 18 : 6) * Math.sqrt(a.n / max),
+            stroke: true, color: '#f6b91a', weight: 1, opacity: .7, fillColor: '#f6b91a', fillOpacity: .28, bubblingMouseEvents: false })
+            .bindTooltip(`🥊 LaRva会員 <b>${a.n}人</b><br><small>${esc(areaLabel(a.name))}</small>`, { direction: 'top' }).addTo(layer);
+        });
+      }
       if (state.view === 'local') L.circle([NASU.lat, NASU.lng], { radius: 15000, color: '#ffc828', weight: 2, opacity: .7, fill: false, dashArray: '6 8', interactive: false }).addTo(layer);
       const list = visibleSignals();
       list.forEach(s => {
@@ -735,7 +767,86 @@
     }
 
     // ── 下のパネル ──
-    function renderPanels() { renderActions(); renderFx(); renderWeather(); renderHolidays(); renderNews(); renderGuests(); renderVenues(); renderRivals(); renderSources(); }
+    function renderPanels() { renderActions(); renderFx(); renderWeather(); renderHolidays(); renderNews(); renderGuests(); renderVenues(); renderRivals(); renderMembers(); renderSources(); }
+    // ── LaRva 会員の地域 ──
+    const LARVA_POS = { '大田原': [36.8713, 140.0153], '那須塩原': [36.9617, 140.0461] };
+    function toAreaKey(line) {
+      let t = String(line || '').normalize('NFKC').replace(/[\t,，"]+/g, ' ').replace(/\s+/g, ' ').trim();
+      let store = '';
+      t = t.replace(/(^|\s)(大田原|那須塩原)(店)?(?=\s|$)/g, (m, a, b) => { store = b; return ' '; }).trim();
+      t = t.replace(/〒?\s*\d{3}-?\d{4}\s*/, '');
+      const toks = t.split(' ');   // 氏名などが前にあっても、市・郡が出てくる所から読む
+      const at = toks.findIndex(x => /[市郡]/.test(x)) >= 0 ? toks.findIndex(x => /[市郡]/.test(x)) : toks.findIndex(x => /[町村]/.test(x));
+      t = toks.slice(Math.max(0, at)).join('');
+      const pm = t.match(/(栃木県|福島県|茨城県|群馬県|埼玉県)/); if (pm) t = t.slice(pm.index);
+      t = t.replace(/^栃木県/, '').replace(/大字/g, '');
+      const cut = t.search(/[0-9]|[一二三四五六七八九十]+丁目|番地|字?\d/);
+      let area = (cut > 0 ? t.slice(0, cut) : t).replace(/(大字|字)$/, '').replace(/[-‐－ー]+$/, '');
+      if (!/[市町村]/.test(area) || area.length < 3) return null;
+      return { area, store };
+    }
+    async function geocodeArea(area) {
+      const q = /^(福島県|茨城県|群馬県|埼玉県|東京都)/.test(area) ? area : '栃木県' + area;
+      const r = await fetch('https://msearch.gsi.go.jp/address-search/AddressSearch?q=' + encodeURIComponent(q)).then(x => x.json());
+      const city = (area.match(/^.*?[市郡](.*?[町村])?/) || [area])[0].replace(/^.*?郡/, '');
+      const hit = r.find(x => (x.properties.title || '').includes(city)) || r[0];
+      return hit ? { lat: +hit.geometry.coordinates[1].toFixed(4), lng: +hit.geometry.coordinates[0].toFixed(4), title: hit.properties.title } : null;
+    }
+    async function runMembers() {
+      const lines = $('memberInput').value.split(/\n/).map(x => x.trim()).filter(Boolean);
+      const msg = t => $('memberMsg').textContent = t;
+      if (!lines.length) { msg('住所を貼り付けてください'); return; }
+      $('memberRun').disabled = true;
+      const by = {}; let bad = 0;
+      lines.forEach(l => { const k = toAreaKey(l); if (!k) { bad++; return; } const a = by[k.area] = by[k.area] || { name: k.area, n: 0, stores: {} }; a.n++; if (k.store) a.stores[k.store] = (a.stores[k.store] || 0) + 1; });
+      const keys = Object.keys(by), areas = {}, miss = [];
+      for (let i = 0; i < keys.length; i++) {
+        msg(`地図の位置を調べています… ${i + 1}/${keys.length}`);
+        try { const g = await geocodeArea(keys[i]); if (g) areas['a' + i] = { ...by[keys[i]], lat: g.lat, lng: g.lng }; else miss.push(keys[i]); }
+        catch (e) { miss.push(keys[i]); }
+        await new Promise(r => setTimeout(r, 150));
+      }
+      const total = Object.values(areas).reduce((s, a) => s + a.n, 0);
+      try {
+        await db.ref('memberAreas').set({ updated: new Date().toISOString(), total, lines: lines.length, unresolved: bad + miss.reduce((s, k) => s + by[k].n, 0), missAreas: miss.slice(0, 30), areas });
+        $('memberInput').value = '';
+        msg(`保存しました：${total}人を${Object.keys(areas).length}地区に表示${bad + miss.length ? `（読み取れなかった住所 ${bad + miss.reduce((s, k) => s + by[k].n, 0)}件）` : ''}`);
+        $('memberForm').style.display = 'none';
+      } catch (e) { msg('保存できませんでした：' + (e.code || e.message)); }
+      $('memberRun').disabled = false;
+    }
+    $('memberOpen').addEventListener('click', () => { $('memberForm').style.display = ''; $('memberInput').focus(); });
+    $('memberCancel').addEventListener('click', () => { $('memberForm').style.display = 'none'; $('memberInput').value = ''; });
+    $('memberRun').addEventListener('click', runMembers);
+
+    function kmBetween(a, b) {
+      const R = Math.PI / 180, h = Math.sin((b[0] - a[0]) * R / 2) ** 2 + Math.cos(a[0] * R) * Math.cos(b[0] * R) * Math.sin((b[1] - a[1]) * R / 2) ** 2;
+      return 12742 * Math.asin(Math.sqrt(h));
+    }
+    function areaLabel(n) {
+      const m = String(n).replace(/^(栃木県|福島県)/, '').match(/^(?:.*?郡)?(.*?[市町村])(.*)$/);
+      return m ? (m[2] ? m[1].replace(/市$/, '') + '・' + m[2] : m[1]) : n;
+    }
+    function renderMembers(err) {
+      const m = state.members;
+      if (err) { $('members').innerHTML = `<div class="empty">会員の地域データを読み込めませんでした（${esc(err)}）</div>`; return; }
+      if (!m || !m.areas) { $('members').innerHTML = '<div class="empty">まだ登録されていません。下のボタンから住所リストを貼り付けてください。</div>'; return; }
+      const areas = Object.values(m.areas).sort((a, b) => b.n - a.n);
+      const total = m.total || 1, max = areas[0].n;
+      const ring = km => areas.filter(a => Math.min(...Object.values(LARVA_POS).map(p => kmBetween(p, [a.lat, a.lng]))) <= km).reduce((s, a) => s + a.n, 0);
+      const u = new Date(m.updated);
+      $('members').innerHTML = `<div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-size:13px">
+          <div><div class="note" style="margin:0">登録人数</div><div class="num" style="font-size:24px;color:var(--larva)">${m.total}人</div></div>
+          <div><div class="note" style="margin:0">店から3km以内</div><div class="num" style="font-size:24px">${Math.round(ring(3) / total * 100)}%</div></div>
+          <div><div class="note" style="margin:0">店から10km以内</div><div class="num" style="font-size:24px">${Math.round(ring(10) / total * 100)}%</div></div>
+          ${(() => { const st = {}; areas.forEach(a => Object.entries(a.stores || {}).forEach(([k, v]) => st[k] = (st[k] || 0) + v)); return Object.keys(st).length ? `<div><div class="note" style="margin:0">店舗別</div><div style="font-size:13px;margin-top:6px">${Object.entries(st).map(([k, v]) => `${esc(k)} ${v}人`).join('・')}</div></div>` : ''; })()}
+          <div><div class="note" style="margin:0">更新</div><div style="font-size:13px;margin-top:6px">${u.getFullYear()}/${u.getMonth() + 1}/${u.getDate()}</div></div>
+        </div>
+        <div class="hbars">${areas.slice(0, 12).map(a => `<div class="hb"><span style="font-size:12px">${esc(areaLabel(a.name))}</span><div class="bar"><i style="width:${(a.n / max * 100).toFixed(1)}%;background:linear-gradient(90deg,#b07a00,var(--larva))"></i></div><span class="v">${a.n}人</span></div>`).join('')}</div>
+        ${m.unresolved ? `<p class="note" style="margin:10px 0 0">読み取れなかった住所：${m.unresolved}件${(m.missAreas || []).length ? `（${esc(m.missAreas.slice(0, 6).join('、'))}…）` : ''}</p>` : ''}
+        <p class="note" style="margin:6px 0 0">「店から○km」はLaRva店舗の仮位置（市の中心付近）からの直線距離の目安です。</p>`;
+    }
+
     function renderRivals() {
       const r = state.data.rivals;
       if (!r || !(r.stores || []).length) { $('rivalNote').textContent = 'chocoZAPの店舗データがありません'; $('rivals').innerHTML = ''; return; }
