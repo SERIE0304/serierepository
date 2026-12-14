@@ -277,8 +277,107 @@ def get_news(lang, query, limit=6):
     return items
 
 
+# ── パンダ 営業候補地（panda_local_research.py の出力）──
+VENUE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'panda_sales_candidates.txt')
+GEO_CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'panda_venue_geo.json')
+# 住所が書かれていない候補地の、地図に置く場所（名前の一部 → 国土地理院で引く住所）
+VENUE_HINTS = [
+    ('明治の森', '那須塩原市青木'), ('アグリパル', '那須塩原市関谷'), ('湯の香しおばら', '那須塩原市関谷'),
+    ('友愛の森', '那須町高久乙'), ('那須町観光', '那須町寺子'), ('大田原市産業文化祭', '大田原市本町'),
+    ('しらかわマルシェ', '白河市郭内'), ('白河駅', '白河市郭内'), ('白河市キッチンカー', '白河市本町'),
+    ('マイタウン白河', '白河市本町'),
+]
+AREA_FALLBACK = {'那須塩原市': '那須塩原市共墾社', '大田原市': '大田原市本町', '那須町': '那須町寺子', '福島県白河市': '白河市本町'}
+
+
+def parse_venues(path=VENUE_FILE):
+    if not os.path.exists(path):
+        return [], None, ''
+    text = open(path, encoding='utf-8').read()
+    m = re.search(r'生成日時[:：]\s*([\d/]+)', text)
+    generated = m.group(1).replace('/', '-') if m else ''
+    top_part = text.split('今週すぐ電話すべき', 1)
+    body, top = top_part[0], (top_part[1] if len(top_part) > 1 else '')
+    venues, area, cur, field = [], '', None, None
+    for raw in body.splitlines():
+        line = raw.rstrip()
+        if line.startswith('▼'):
+            area = line[1:].strip()
+            continue
+        mm = re.match(r'^(★+)\s+(.+)$', line)
+        if mm and not line.startswith('★ '):
+            cur = {'name': mm.group(2).strip(), 'stars': len(mm.group(1)), 'area': area, 'address': '', 'feature': '',
+                   'contact': '', 'tel': '', 'url': '', 'form': '', 'note': ''}
+            venues.append(cur)
+            field = None
+            continue
+        if not cur or not line.strip() or line.startswith('━'):
+            continue
+        fm = re.match(r'^\s*(住所|特徴|問合|形態|備考|営業)[:：]\s*(.*)$', line)
+        key = {'住所': 'address', '特徴': 'feature', '問合': 'contact', '形態': 'form', '備考': 'note', '営業': 'hours'}
+        if fm:
+            field = key[fm.group(1)]
+            cur[field] = fm.group(2).strip()
+        elif field:
+            cur[field] = (cur.get(field, '') + ' ' + line.strip()).strip()
+    for v in venues:
+        t = re.search(r'TEL[:：]?\s*([\d-]{10,13})', v['contact'])
+        v['tel'] = t.group(1) if t else ''
+        u = re.search(r'https?://[^\s）)]+', v['contact'] + ' ' + v['note'])
+        v['url'] = u.group(0) if u else ''
+        v['contact'] = re.sub(r'(TEL[:：]?\s*[\d-]+|公式サイト[:：]?|https?://\S+|[^\s]*ページ[:：]|イベントカレンダー[:：]|\(代表\)|（代表）)', ' ', v['contact'])
+        v['contact'] = re.sub(r'\s+', ' ', v['contact']).strip()
+    top_name = ''
+    tm = re.search(r'→\s*(.+?)（', top)
+    if tm:
+        top_name = tm.group(1).strip()
+    return venues, top_name, generated
+
+
+def geocode(q, cache):
+    if q in cache:
+        return cache[q]
+    url = 'https://msearch.gsi.go.jp/address-search/AddressSearch?q=' + urllib.parse.quote(q)
+    res = fetch_json(url)
+    pos = None
+    for r in res:
+        title = r['properties'].get('title', '')
+        if any(k in title for k in ('栃木県', '福島県')):
+            lng, lat = r['geometry']['coordinates']
+            pos = [round(lat, 5), round(lng, 5)]
+            break
+    cache[q] = pos
+    return pos
+
+
+def get_venues():
+    venues, top_name, generated = parse_venues()
+    cache = {}
+    if os.path.exists(GEO_CACHE):
+        try:
+            cache = json.load(open(GEO_CACHE, encoding='utf-8'))
+        except Exception:
+            cache = {}
+    used = {}
+    for v in venues:
+        q = next((h for k, h in VENUE_HINTS if k in v['name']), None)
+        if not q and re.search(r'\d', v['address']):
+            q = re.sub(r'（.*?）|\(.*?\)', '', v['address']).strip()
+        q = q or AREA_FALLBACK.get(v['area'], v['area'])
+        pos = geocode(q, cache)
+        if not pos:
+            continue
+        n = used.get(q, 0)
+        used[q] = n + 1
+        v['lat'], v['lng'] = pos[0] + 0.012 * n, pos[1] + 0.016 * n   # 同じ場所に重なる時は少しずらす
+        v['top'] = bool(top_name) and (top_name.replace('「', '').replace('」', '')[:6] in v['name'].replace('「', '').replace('」', ''))
+    with open(GEO_CACHE, 'w', encoding='utf-8') as f:
+        json.dump(cache, f, ensure_ascii=False, indent=1)
+    return [v for v in venues if 'lat' in v], generated
+
+
 # ── シグナル生成 ──
-def build_signals(today, fx, weather, holidays, runs, news):
+def build_signals(today, fx, weather, holidays, runs, news, venues=()):
     S = []
 
     def add(**kw):
@@ -355,6 +454,17 @@ def build_signals(today, fx, weather, holidays, runs, news):
         kind='season', tone='warn', label=f'来月（{nm}月）に備える', value=t, detail=a,
         action=f'{nm}月の「{t}」に向けて今月中に告知を開始', priority=8)
 
+    # パンダ 営業候補地
+    for v in venues:
+        add(biz='panda', scope='local', lat=v['lat'], lng=v['lng'], flag='jp', place=v['area'], kind='venue',
+            tone='warn' if v.get('top') else 'info', stars=v['stars'],
+            label=('今週の電話先 ' if v.get('top') else '営業候補地 ') + '★' * v['stars'],
+            value=v['name'],
+            detail=' '.join(x for x in (v['feature'], v['form'] and f"形態：{v['form']}") if x),
+            action=(f"{v['name']}に電話（{v['tel']}）して出店の担当者と申込方法を確認" if v.get('top') and v['tel']
+                    else f"{v['name']}に出店相談" if v.get('top') else ''),
+            tel=v['tel'], url=v['url'], priority=8 if v.get('top') else 1)
+
     # ニュース → 位置が分かるものは地図に
     seen = set()
     for biz, items in news.items():
@@ -400,7 +510,8 @@ def main():
                 uniq.append(n)
         news[biz] = uniq[:12]
 
-    signals = build_signals(today, fx, weather, holidays, runs, news)
+    venues, venues_date = safe('パンダ営業候補地', get_venues, ([], ''))
+    signals = build_signals(today, fx, weather, holidays, runs, news, venues)
 
     # 前回のデータが残っていて今回取れなかった項目は前回分を使う
     prev = {}
@@ -425,12 +536,15 @@ def main():
         'longWeekends': runs or prev.get('longWeekends', []),
         'news': {k: (v or prev.get('news', {}).get(k, [])) for k, v in news.items()},
         'signals': signals,
+        'venues': venues,
+        'venuesDate': venues_date,
         'errors': errors,
         'sources': [
             {'name': '為替: Frankfurter（欧州中央銀行 参照レート）', 'url': 'https://www.frankfurter.app/'},
             {'name': '天気: Open-Meteo', 'url': 'https://open-meteo.com/'},
             {'name': '祝日: 内閣府データ（holidays-jp）', 'url': 'https://holidays-jp.github.io/'},
             {'name': 'ニュース: Google ニュース', 'url': 'https://news.google.com/'},
+            {'name': '候補地の位置: 国土地理院 住所検索', 'url': 'https://msearch.gsi.go.jp/'},
         ],
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

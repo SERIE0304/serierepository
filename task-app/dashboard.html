@@ -387,6 +387,19 @@
       .hbar-row { grid-template-columns: minmax(0, 96px) minmax(0, 1fr) auto; }
       .hbar-val small { display: none; }
     }
+    /* ── 最初に表示するマーケットマップ ── */
+    .market-top { position: relative; height: min(88vh, 820px); min-height: 480px; background: #050a18; }
+    .market-top iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .mt-down { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 2; display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 20px; border-radius: 999px; background: rgba(13, 24, 52, 0.85); border: 1px solid rgba(120, 180, 255, 0.3); color: #eef4ff;
+      font-weight: 700; font-size: 14px; text-decoration: none; backdrop-filter: blur(8px); box-shadow: 0 6px 24px rgba(0,0,0,.4); }
+    .mt-down span { display: inline-block; animation: mtBounce 1.6s ease-in-out infinite; }
+    @keyframes mtBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+    html { scroll-behavior: smooth; }
+    @media (max-width: 640px) {
+      .market-top { height: 76vh; min-height: 440px; }
+      .mt-down { bottom: 10px; padding: 8px 16px; font-size: 13px; }
+    }
   </style>
 </head>
 <body>
@@ -406,7 +419,11 @@
   </div>
 
   <div id="appView" style="display:none">
-    <section class="hero">
+    <section class="market-top" aria-label="マーケットマップ">
+      <iframe id="marketFrame" title="マーケットマップ（世界・日本・那須）"></iframe>
+      <a class="mt-down" href="#dashTop">経営数字を見る <span>↓</span></a>
+    </section>
+    <section class="hero" id="dashTop">
       <div class="wrap">
         <div class="topbar">
           <div class="brand">
@@ -779,6 +796,7 @@
         state.profile = { uid: user.uid, name: p.name, role: p.role };
         $('loginPassword').value = '';
         show('appView');
+        if (!$('marketFrame').getAttribute('src')) $('marketFrame').src = 'market.html?embed=1';
         attachAll();
         renderAll();
       }).catch(() => { show('loginView'); loginError('スタッフ情報を読み込めませんでした'); });
