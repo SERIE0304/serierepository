@@ -101,6 +101,7 @@
       background: var(--panel); border: 1px solid var(--line); color: var(--ink-2); backdrop-filter: blur(8px); }
     .chip i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
     .chip.off { opacity: .4; }
+    .chip .cs { display: none; }
     .chip.off i { box-shadow: none; }
 
     /* 左下：凡例・更新時刻 */
@@ -263,7 +264,16 @@
     html.embed .toprow, html.embed .mobile-top, html.embed .hint { display: none !important; }
     html.embed .embed-open { display: inline-flex; }
     html.embed .center-view { min-height: 100vh; }
-    @media (max-width: 640px) { html.embed .hud-ctl { bottom: 56px; } }
+    @media (max-width: 640px) {
+      html.embed .hud-ctl { bottom: 58px; gap: 8px; }
+      html.embed .embed-open { position: fixed; top: 12px; right: 12px; padding: 7px 10px; }
+      html.embed .embed-open .t { display: none; }
+      .chips { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; }
+      .chips::-webkit-scrollbar { display: none; }
+      .chip { flex: none; padding: 6px 10px; }
+      .chip .cl { display: none; }
+      .chip .cs { display: inline; }
+    }
     .mobile-top { display: none; position: absolute; right: 12px; top: 12px; z-index: 600; gap: 6px; }
   </style>
 </head>
@@ -303,7 +313,7 @@
           <a class="icon-btn" href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>経営ダッシュボード</a>
           <button class="icon-btn" id="logoutBtn" title="ログアウト"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
         </div>
-        <a class="icon-btn embed-open" href="market.html" target="_top" title="マーケットマップを全画面で開く"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>全画面・詳しく見る</a>
+        <a class="icon-btn embed-open" href="market.html" target="_top" title="マーケットマップを全画面で開く"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span class="t">全画面・詳しく見る</span></a>
         <div class="seg" id="viewSeg">
           <button data-v="world" class="on">🌏 世界</button>
           <button data-v="japan">🗾 日本</button>
@@ -415,10 +425,10 @@
 
     const NASU = { lat: 36.9617, lng: 140.0461 };
     const BIZ = {
-      serie: { name: 'SERIE', full: '旅館 SERIE', color: 'var(--serie)' },
-      larva: { name: 'LaRva', full: 'ジム', color: 'var(--larva)' },
-      panda: { name: 'パンダ', full: 'なんだパンダ', color: 'var(--panda)' },
-      ura: { name: 'Ura no kado', full: 'レストラン Ura no kado', color: 'var(--ura)' },
+      serie: { name: 'SERIE', full: '旅館 SERIE', short: '旅館', color: 'var(--serie)' },
+      larva: { name: 'LaRva', full: 'ジム', short: 'ジム', color: 'var(--larva)' },
+      panda: { name: 'パンダ', full: 'なんだパンダ', short: 'パンダ', color: 'var(--panda)' },
+      ura: { name: 'Ura no kado', full: 'レストラン Ura no kado', short: 'レストラン', color: 'var(--ura)' },
     };
     const ICON = {
       fx: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l6 8 6-8M12 11v10M7 13h10M7 17h10"/></svg>',
@@ -756,7 +766,7 @@
       document.querySelectorAll('#viewSeg button').forEach(b => b.addEventListener('click', () => { if (b.dataset.v !== state.view) setView(b.dataset.v); }));
     }
     function initChips() {
-      $('bizChips').innerHTML = Object.entries(BIZ).map(([k, b]) => `<button class="chip" data-k="${k}" style="--c:${b.color}"><i></i>${esc(b.full)}</button>`).join('');
+      $('bizChips').innerHTML = Object.entries(BIZ).map(([k, b]) => `<button class="chip" data-k="${k}" style="--c:${b.color}"><i></i><span class="cl">${esc(b.full)}</span><span class="cs">${esc(b.short)}</span></button>`).join('');
       document.querySelectorAll('#bizChips .chip').forEach(c => c.addEventListener('click', () => {
         const k = c.dataset.k;
         state.biz[k] = !state.biz[k];
