@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>マーケットマップ｜セリエコンチェルト</title>
+  <link rel="icon" href="logo.jpeg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="logo.jpeg">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#050a18">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #050a18;
+      --bg-2: #0a1430;
+      --panel: rgba(13, 24, 52, 0.78);
+      --panel-solid: #0d1834;
+      --line: rgba(120, 180, 255, 0.16);
+      --ink: #eef4ff;
+      --ink-2: #a9b8d6;
+      --muted: #6f80a3;
+      --serie: #35c8f2;
+      --larva: #f6b91a;
+      --panda: #ff4d6d;
+      --banner: #e8323c;
+      --up: #3ddc84;
+      --down: #ff6b6b;
+      --warn: #f6b91a;
+      --gold: #ffc828;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Noto Sans JP', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; }
+    .num { font-family: 'Oswald', 'Noto Sans JP', sans-serif; letter-spacing: .02em; }
+
+    /* ── ログイン ── */
+    .center-view { min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      background: radial-gradient(ellipse at 50% 40%, #13265a 0%, var(--bg) 65%); }
+    .login-card { width: 100%; max-width: 360px; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 18px; padding: 28px; text-align: center; }
+    .login-card img { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; }
+    .login-card h2 { margin: 12px 0 4px; font-size: 18px; }
+    .login-card p { margin: 0 0 18px; color: var(--ink-2); font-size: 13px; }
+    .login-card label { display: block; text-align: left; font-size: 12px; color: var(--ink-2); margin-bottom: 6px; }
+    .login-card input { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: #071026; color: var(--ink); font-size: 16px; }
+    .login-error { color: var(--down); font-size: 12px; min-height: 18px; margin: 8px 0; }
+    .btn-primary { width: 100%; padding: 12px; border: 0; border-radius: 10px; background: linear-gradient(90deg, #2a78d6, #35c8f2); color: #fff; font-weight: 700; cursor: pointer; }
+    .btn-primary:disabled { opacity: .6; }
+    .spinner { width: 28px; height: 28px; margin: 0 auto 10px; border-radius: 50%; border: 3px solid rgba(255,255,255,.15); border-top-color: var(--serie); animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── ステージ（地球儀・地図） ── */
+    .stage { position: relative; height: min(100vh, 860px); min-height: 560px; overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 55%, rgba(40, 90, 200, 0.28) 0%, rgba(5,10,24,0) 55%),
+        radial-gradient(1px 1px at 12% 18%, #fff8 50%, transparent 51%),
+        radial-gradient(1px 1px at 82% 12%, #fff6 50%, transparent 51%),
+        radial-gradient(1px 1px at 67% 78%, #fff5 50%, transparent 51%),
+        radial-gradient(1px 1px at 22% 82%, #fff6 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 92% 58%, #fff7 50%, transparent 51%),
+        radial-gradient(1px 1px at 41% 8%, #fff5 50%, transparent 51%),
+        radial-gradient(1px 1px at 5% 52%, #fff5 50%, transparent 51%),
+        var(--bg); }
+    #globe, #map { position: absolute; inset: 0; transition: opacity .6s ease; }
+    #map { opacity: 0; pointer-events: none; background: #070d1c; }
+    .stage[data-view="japan"] #map, .stage[data-view="local"] #map { opacity: 1; pointer-events: auto; }
+    .stage[data-view="japan"] #globe, .stage[data-view="local"] #globe { opacity: 0; pointer-events: none; }
+    .leaflet-container { background: #070d1c; font-family: inherit; }
+    .leaflet-tile-pane { filter: invert(1) hue-rotate(190deg) saturate(1.6) brightness(.78) contrast(1.15); }
+    .leaflet-control-attribution { background: rgba(5,10,24,.7) !important; color: var(--muted) !important; font-size: 10px; }
+    .leaflet-control-attribution a { color: var(--ink-2) !important; }
+    .leaflet-div-icon { background: none; border: 0; }
+
+    /* 左上の見出し */
+    .hud-title { position: absolute; left: 22px; top: 18px; z-index: 500; pointer-events: none; }
+    .banner { display: inline-block; background: var(--banner); color: #fff; font-family: 'Oswald', 'Noto Sans JP', sans-serif; font-weight: 700;
+      font-size: clamp(20px, 3.2vw, 34px); padding: 6px 18px 6px 14px; transform: rotate(-2deg); clip-path: polygon(0 6%, 100% 0, 98% 100%, 2% 94%);
+      box-shadow: 0 6px 30px rgba(232,50,60,.4); letter-spacing: .02em; }
+    .banner b { color: #ffd34d; }
+    .hud-sub { margin-top: 10px; color: var(--serie); font-family: 'Oswald', 'Noto Sans JP', sans-serif; font-weight: 600; letter-spacing: .12em; font-size: 14px; }
+    .hud-sub small { color: var(--muted); letter-spacing: .04em; font-family: 'Noto Sans JP'; font-weight: 500; margin-left: 8px; }
+
+    /* 右上の操作 */
+    .hud-ctl { position: absolute; right: 18px; top: 18px; z-index: 600; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+    .toprow { display: flex; gap: 8px; }
+    .icon-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line);
+      text-decoration: none; font-size: 12px; color: var(--ink-2); cursor: pointer; backdrop-filter: blur(8px); }
+    .icon-btn:hover { color: var(--ink); border-color: rgba(120,180,255,.4); }
+    .icon-btn svg { width: 16px; height: 16px; }
+    .seg { display: flex; padding: 4px; gap: 4px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(8px); }
+    .seg button { border: 0; background: transparent; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+    .seg button.on { background: linear-gradient(180deg, #2a5fd6, #1d3f99); color: #fff; box-shadow: 0 0 18px rgba(53,140,255,.45); }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+      background: var(--panel); border: 1px solid var(--line); color: var(--ink-2); backdrop-filter: blur(8px); }
+    .chip i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
+    .chip.off { opacity: .4; }
+    .chip.off i { box-shadow: none; }
+
+    /* 左下：凡例・更新時刻 */
+    .hud-foot { position: absolute; left: 22px; bottom: 16px; z-index: 500; font-size: 11px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; max-width: 60%; }
+    .hud-foot .arc-legend { color: var(--ink-2); font-size: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; backdrop-filter: blur(8px); }
+    .hud-foot .arc-legend b { color: var(--serie); }
+    .hint { position: absolute; right: 22px; bottom: 16px; z-index: 500; font-size: 11px; color: var(--muted); }
+
+    /* ── マーカー＋カード ── */
+    .mk { position: relative; width: 0; height: 0; --c: var(--serie); }
+    .mk .dot { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px rgba(5,10,24,.7), 0 0 14px var(--c); cursor: pointer; pointer-events: auto; }
+    .mk .dot::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 2px solid var(--c); opacity: 0; animation: ping 2.4s ease-out infinite; }
+    .mk.small .dot { left: -4px; top: -4px; width: 8px; height: 8px; }
+    .mk.small .dot::after { animation: none; }
+    @keyframes ping { 0% { transform: scale(.4); opacity: .9; } 100% { transform: scale(1.6); opacity: 0; } }
+    .mk .lead { position: absolute; left: 0; top: 0; width: 46px; height: 1.5px; background: linear-gradient(90deg, var(--c), rgba(255,255,255,.6)); transform-origin: 0 0; display: none; pointer-events: none; }
+    .mk .card { position: absolute; display: none; width: max-content; max-width: 250px; pointer-events: auto; cursor: default;
+      background: rgba(6, 12, 30, 0.92); border: 1.5px solid var(--c); border-radius: 6px; box-shadow: 0 0 22px color-mix(in srgb, var(--c) 45%, transparent), 0 10px 30px rgba(0,0,0,.5);
+      animation: pop .35s ease-out; }
+    @keyframes pop { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+    .mk.open .card, .mk.open .lead { display: block; }
+    .mk.open { z-index: 10; }
+    .mk:hover { z-index: 20; }
+    .mk[data-dir="ne"] .lead { transform: rotate(-38deg); }
+    .mk[data-dir="ne"] .card { left: 34px; bottom: 26px; }
+    .mk[data-dir="nw"] .lead { transform: rotate(-142deg); }
+    .mk[data-dir="nw"] .card { right: 34px; bottom: 26px; }
+    .mk[data-dir="se"] .lead { transform: rotate(38deg); }
+    .mk[data-dir="se"] .card { left: 34px; top: 26px; }
+    .mk[data-dir="sw"] .lead { transform: rotate(142deg); }
+    .mk[data-dir="sw"] .card { right: 34px; top: 26px; }
+    .card-in { display: flex; align-items: stretch; }
+    .card .ico { flex: none; width: 40px; display: grid; place-items: center; background: var(--c); color: #06101f; border-radius: 4px 0 0 4px; }
+    .card .ico svg { width: 20px; height: 20px; }
+    .card .txt { padding: 6px 10px 7px; min-width: 0; }
+    .card .lbl { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: #fff; letter-spacing: .04em; white-space: nowrap; }
+    .card .lbl img { width: 18px; height: 12px; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255,255,255,.25); }
+    .card .lbl .bz { color: var(--c); font-family: 'Oswald', sans-serif; letter-spacing: .08em; }
+    .card .val { margin-top: 2px; color: var(--c); font-family: 'Oswald', 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 15px; line-height: 1.25;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-shadow: 0 0 12px color-mix(in srgb, var(--c) 50%, transparent); }
+    .card .val.news { font-family: 'Noto Sans JP'; font-size: 12.5px; font-weight: 700; }
+    .card .val .up { color: var(--up); } .card .val .down { color: var(--down); }
+    .card .more { display: none; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); font-size: 11.5px; color: var(--ink-2); line-height: 1.5; max-width: 230px; white-space: normal; }
+    .card .more b { color: var(--ink); }
+    .card .more a { color: var(--serie); }
+    .mk.expanded .card .more { display: block; }
+    .mk.expanded .card .val { -webkit-line-clamp: 5; }
+
+    /* クラスタ（世界ビューの「日本」） */
+    .home { position: relative; width: 0; height: 0; }
+    .home .ring { position: absolute; left: -34px; top: -34px; width: 68px; height: 68px; border-radius: 50%; border: 3px solid var(--gold); box-shadow: 0 0 24px rgba(255,200,40,.6), inset 0 0 18px rgba(255,200,40,.35); }
+    .home .tag { position: absolute; left: 40px; top: -14px; white-space: nowrap; background: var(--gold); color: #1a1200; font-weight: 900; font-size: 12px; padding: 4px 10px; border-radius: 4px; cursor: pointer; pointer-events: auto; box-shadow: 0 0 18px rgba(255,200,40,.5); }
+
+    /* ── 下のパネル ── */
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 22px 18px 60px; }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(12, 1fr); }
+    .panel { grid-column: span 6; background: linear-gradient(180deg, rgba(16,30,64,.9), rgba(10,20,44,.9)); border: 1px solid var(--line); border-radius: 16px; padding: 18px; min-width: 0; }
+    .panel.wide { grid-column: span 12; }
+    .panel.third { grid-column: span 4; }
+    .panel.two3 { grid-column: span 8; }
+    .panel h3 { margin: 0 0 4px; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+    .panel h3 .en { font-family: 'Oswald'; font-size: 11px; letter-spacing: .16em; color: var(--muted); font-weight: 500; }
+    .panel .note { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+    .bz-tag { display: inline-block; font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 4px; background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); white-space: nowrap; }
+    .actions { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .actions li { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,.03); border: 1px solid var(--line); cursor: pointer; }
+    .actions li:hover { border-color: rgba(120,180,255,.4); }
+    .actions .a-main { font-size: 13.5px; font-weight: 700; line-height: 1.5; }
+    .actions .a-why { font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
+    .fx-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .fx-table td { padding: 7px 4px; border-bottom: 1px solid var(--line); }
+    .fx-table td:nth-child(3), .fx-table td:nth-child(4) { text-align: right; }
+    .fx-table img { width: 20px; height: 14px; object-fit: cover; border-radius: 2px; vertical-align: -2px; margin-right: 6px; }
+    .chg { font-family: 'Oswald'; font-weight: 600; }
+    .chg.up { color: var(--up); } .chg.down { color: var(--down); } .chg.flat { color: var(--muted); }
+    .wx { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .wx > div { text-align: center; padding: 8px 2px; border-radius: 10px; background: rgba(255,255,255,.03); border: 1px solid var(--line); font-size: 11px; color: var(--ink-2); }
+    .wx > div.we { border-color: color-mix(in srgb, var(--panda) 50%, transparent); }
+    .wx .d { font-weight: 700; color: var(--ink); }
+    .wx .o { font-size: 20px; font-weight: 900; margin: 2px 0; }
+    .wx .o.g { color: var(--up); } .wx .o.m { color: var(--warn); } .wx .o.b { color: var(--down); }
+    .hol { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+    .hol li { display: flex; justify-content: space-between; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+    .hol li span:first-child { color: var(--ink-2); font-family: 'Oswald'; }
+    .longwk { padding: 12px; border-radius: 12px; background: color-mix(in srgb, var(--warn) 12%, transparent); border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); margin-bottom: 10px; }
+    .longwk .big { font-family: 'Oswald', 'Noto Sans JP'; font-size: 22px; font-weight: 700; color: var(--warn); }
+    .tabs { display: flex; gap: 6px; margin: 0 0 10px; flex-wrap: wrap; }
+    .tabs button { border: 1px solid var(--line); background: transparent; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--ink-2); cursor: pointer; }
+    .tabs button.on { background: color-mix(in srgb, var(--c) 20%, transparent); color: var(--c); border-color: var(--c); }
+    .news { list-style: none; margin: 0; padding: 0; }
+    .news li { padding: 9px 0; border-bottom: 1px solid var(--line); }
+    .news a { text-decoration: none; font-size: 13.5px; font-weight: 500; line-height: 1.5; }
+    .news a:hover { color: var(--serie); }
+    .news .meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .hbars { display: grid; gap: 7px; }
+    .hb { display: grid; grid-template-columns: 110px 1fr 64px; gap: 8px; align-items: center; font-size: 12.5px; }
+    .hb .bar { height: 10px; border-radius: 5px; background: rgba(255,255,255,.05); overflow: hidden; }
+    .hb .bar i { display: block; height: 100%; background: linear-gradient(90deg, #1d6fd6, var(--serie)); border-radius: 5px; }
+    .hb .v { text-align: right; font-family: 'Oswald'; color: var(--ink-2); }
+    .empty { color: var(--muted); font-size: 13px; padding: 10px 0; }
+    .sources { font-size: 11px; color: var(--muted); line-height: 1.8; }
+    .sources a { color: var(--ink-2); }
+    .warnline { color: var(--warn); }
+
+    @media (max-width: 900px) {
+      .panel, .panel.third, .panel.two3 { grid-column: span 12; }
+    }
+    @media (max-width: 640px) {
+      .stage { height: 78vh; min-height: 520px; }
+      .hud-title { left: 12px; top: 12px; }
+      .hud-sub { font-size: 12px; }
+      .hud-sub small { display: block; margin: 2px 0 0; }
+      .hud-ctl { left: 12px; right: 12px; top: auto; bottom: 12px; align-items: stretch; }
+      .hud-ctl .toprow { display: none; }
+      .seg button { flex: 1; padding: 8px 6px; font-size: 12px; }
+      .chips { justify-content: center; }
+      .hud-foot { display: none; }
+      .hint { display: none; }
+      .mk .card { max-width: 190px; }
+      .card .val { font-size: 13px; }
+      .card .ico { width: 32px; }
+      .hb { grid-template-columns: 84px 1fr 54px; }
+      .mobile-top { display: flex !important; }
+    }
+    .mobile-top { display: none; position: absolute; right: 12px; top: 12px; z-index: 600; gap: 6px; }
+  </style>
+</head>
+<body>
+
+  <div id="loadingView" class="center-view"><div style="text-align:center;color:var(--ink-2)"><div class="spinner"></div>読み込み中…</div></div>
+
+  <div id="loginView" class="center-view" style="display:none">
+    <div class="login-card">
+      <img src="logo.jpeg" alt="">
+      <h2>マーケットマップ</h2>
+      <p>管理者のパスワードでログインしてください。</p>
+      <label for="loginPassword">パスワード</label>
+      <input type="password" id="loginPassword" autocomplete="current-password">
+      <div id="loginError" class="login-error"></div>
+      <button class="btn-primary" id="loginBtn">ログイン</button>
+    </div>
+  </div>
+
+  <div id="appView" style="display:none">
+    <section class="stage" id="stage" data-view="world">
+      <div id="globe"></div>
+      <div id="map"></div>
+
+      <div class="hud-title">
+        <div class="banner" id="banner">3事業 · <b>0</b> シグナル</div>
+        <div class="hud-sub" id="hudSub">THIS WEEK'S MARKET<small id="updated"></small></div>
+      </div>
+
+      <div class="mobile-top">
+        <a class="icon-btn" href="dashboard.html" title="経営ダッシュボードへ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>戻る</a>
+        <button class="icon-btn" onclick="auth.signOut()" title="ログアウト" aria-label="ログアウト"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+      </div>
+
+      <div class="hud-ctl">
+        <div class="toprow">
+          <a class="icon-btn" href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>経営ダッシュボード</a>
+          <button class="icon-btn" id="logoutBtn" title="ログアウト"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+        </div>
+        <div class="seg" id="viewSeg">
+          <button data-v="world" class="on">🌏 世界</button>
+          <button data-v="japan">🗾 日本</button>
+          <button data-v="local">📍 那須・栃木</button>
+        </div>
+        <div class="chips" id="bizChips"></div>
+      </div>
+
+      <div class="hud-foot">
+        <div class="arc-legend" id="arcLegend" style="display:none"></div>
+        <div id="footNote"></div>
+      </div>
+      <div class="hint">点をタップでカードを表示／カードをタップで詳細</div>
+    </section>
+
+    <main class="wrap">
+      <div class="grid">
+        <section class="panel two3">
+          <h3>今週のアクション <span class="en">ACTIONS</span></h3>
+          <p class="note">地図上のシグナルから、今週やるべきことを優先度順に並べています。タップで地図の場所へ移動します。</p>
+          <ul class="actions" id="actions"></ul>
+        </section>
+        <section class="panel third">
+          <h3>次の連休 <span class="en">HOLIDAYS</span></h3>
+          <p class="note">SERIEの料金・パンダの出店計画に。</p>
+          <div id="holidays"></div>
+        </section>
+
+        <section class="panel">
+          <h3>為替ボード <span class="en">FX · JPY</span></h3>
+          <p class="note">1通貨あたりの円。<span style="color:var(--up)">緑＝円安</span>（その国の旅行者に日本が割安）、<span style="color:var(--down)">赤＝円高</span>。30日前比。</p>
+          <table class="fx-table" id="fxTable"></table>
+        </section>
+        <section class="panel">
+          <h3>那須塩原 7日間の天気 <span class="en">WEATHER</span></h3>
+          <p class="note">◎＝屋外出店に最適　△＝要注意　×＝屋内推奨。赤枠は土日。</p>
+          <div class="wx" id="weather"></div>
+          <div id="wxNote" class="note" style="margin:10px 0 0"></div>
+        </section>
+
+        <section class="panel">
+          <h3>SERIE 宿泊客の出身国 <span class="en">INBOUND · 12 MONTHS</span></h3>
+          <p class="note">経営ダッシュボードの宿泊記録（直近12か月・人数）。地球儀の光の線はここから描いています。</p>
+          <div class="hbars" id="guestBars"></div>
+        </section>
+        <section class="panel">
+          <h3>ニュース <span class="en">NEWS · 14 DAYS</span></h3>
+          <div class="tabs" id="newsTabs"></div>
+          <ul class="news" id="news"></ul>
+        </section>
+
+        <section class="panel wide">
+          <div class="sources" id="sources"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script src="https://unpkg.com/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+    function show(v) { ['loadingView','loginView','appView'].forEach(x => $(x).style.display = x === v ? '' : 'none'); }
+    const WD = ['日','月','火','水','木','金','土'];
+    function pd(s) { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); }
+    function md(s) { const d = pd(s); return `${d.getMonth()+1}/${d.getDate()}`; }
+
+    const NASU = { lat: 36.9617, lng: 140.0461 };
+    const BIZ = {
+      serie: { name: 'SERIE', full: '旅館 SERIE', color: 'var(--serie)' },
+      larva: { name: 'LaRva', full: 'ジム Honey LaRva', color: 'var(--larva)' },
+      panda: { name: 'パンダ', full: 'なんだパンダ', color: 'var(--panda)' },
+    };
+    const ICON = {
+      fx: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l6 8 6-8M12 11v10M7 13h10M7 17h10"/></svg>',
+      holiday: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+      weather: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 0-9h-1.3A7 7 0 1 0 4 15.3"/><path d="M8 19h9.5"/></svg>',
+      season: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.9L22 9.3l-5.5 4.7L18.2 21 12 17.3 5.8 21l1.7-7L2 9.3l7.1-.4z"/></svg>',
+      news: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></svg>',
+    };
+    // 宿泊記録の国名 → 座標・国旗
+    const COUNTRY = {
+      '台湾': ['tw', 23.7, 121.0], '香港': ['hk', 22.3, 114.2], '中国': ['cn', 35.0, 104.0], '韓国': ['kr', 36.5, 127.8],
+      'タイ': ['th', 15.0, 101.0], 'シンガポール': ['sg', 1.35, 103.8], 'マレーシア': ['my', 4.2, 101.9], 'フィリピン': ['ph', 12.9, 121.8],
+      'ベトナム': ['vn', 14.1, 108.3], 'インドネシア': ['id', -0.8, 113.9], 'インド': ['in', 20.6, 78.9], 'アメリカ': ['us', 39.0, -98.0],
+      'カナダ': ['ca', 56.1, -106.3], 'オーストラリア': ['au', -25.0, 134.0], 'ニュージーランド': ['nz', -41.0, 174.0], 'イギリス': ['gb', 53.0, -1.5],
+      'フランス': ['fr', 46.6, 2.4], 'ドイツ': ['de', 51.2, 10.4], 'イタリア': ['it', 41.9, 12.6], 'スペイン': ['es', 40.5, -3.7],
+      'オランダ': ['nl', 52.1, 5.3], 'スイス': ['ch', 46.8, 8.2], 'ブラジル': ['br', -14.2, -51.9], 'メキシコ': ['mx', 23.6, -102.5],
+      'スウェーデン': ['se', 60.1, 18.6], 'デンマーク': ['dk', 56.3, 9.5], 'ノルウェー': ['no', 60.5, 8.5], 'フィンランド': ['fi', 61.9, 25.7],
+      'ベルギー': ['be', 50.5, 4.5], 'オーストリア': ['at', 47.5, 14.6], 'ポーランド': ['pl', 51.9, 19.1], 'イスラエル': ['il', 31.0, 34.9],
+      'アラブ首長国連邦': ['ae', 23.4, 53.8], 'UAE': ['ae', 23.4, 53.8], 'ロシア': ['ru', 61.5, 105.3], 'アイルランド': ['ie', 53.4, -8.2],
+      'ポルトガル': ['pt', 39.4, -8.2], 'チェコ': ['cz', 49.8, 15.5], 'モンゴル': ['mn', 46.9, 103.8], 'カンボジア': ['kh', 12.6, 104.9],
+      'ミャンマー': ['mm', 21.9, 95.9], 'ネパール': ['np', 28.4, 84.1], 'アルゼンチン': ['ar', -38.4, -63.6], 'チリ': ['cl', -35.7, -71.5],
+    };
+    const flagImg = code => code ? `<img src="https://flagcdn.com/w40/${esc(code)}.png" alt="" loading="lazy">` : '';
+
+    const state = {
+      data: null, guests: [], view: 'world',
+      biz: { serie: true, larva: true, panda: true },
+      open: new Set(), closed: new Set(), expanded: null, newsTab: 'serie',
+      globe: null, map: null, layer: null, countries: null, guestsRef: null,
+    };
+
+    // ── 認証（経営ダッシュボードと同じ管理者ログイン） ──
+    function loginError(m) { $('loginError').textContent = m; }
+    $('loginBtn').addEventListener('click', doLogin);
+    $('loginPassword').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+    function doLogin() {
+      const pw = $('loginPassword').value;
+      loginError('');
+      if (!pw) { loginError('パスワードを入力してください'); return; }
+      $('loginBtn').disabled = true;
+      db.ref('passwords/' + pw).once('value')
+        .then(snap => { const email = snap.val(); if (!email) throw { code: 'auth/wrong-password' }; return auth.signInWithEmailAndPassword(email, pw); })
+        .catch(err => {
+          const bad = ['auth/wrong-password','auth/invalid-credential','auth/user-not-found'].includes(err.code);
+          loginError(bad ? 'パスワードが間違っています' : 'エラーが発生しました：' + (err.message || err.code));
+        })
+        .finally(() => { $('loginBtn').disabled = false; });
+    }
+    $('logoutBtn').addEventListener('click', () => auth.signOut());
+
+    auth.onAuthStateChanged(user => {
+      if (state.guestsRef) { state.guestsRef.off(); state.guestsRef = null; }
+      if (!user) { show('loginView'); return; }
+      db.ref('staff/' + user.uid).once('value').then(snap => {
+        const p = snap.val();
+        if (!p || !p.isAdmin) { auth.signOut(); show('loginView'); loginError('マーケットマップは管理者のみ利用できます'); return; }
+        $('loginPassword').value = '';
+        show('appView');
+        start();
+      }).catch(() => { show('loginView'); loginError('スタッフ情報を読み込めませんでした'); });
+    });
+
+    let started = false;
+    async function start() {
+      state.guestsRef = db.ref('guests');
+      state.guestsRef.on('value', snap => { const v = snap.val() || {}; state.guests = Object.values(v); renderGuests(); updateArcs(); },
+        err => { console.warn('guests', err); $('guestBars').innerHTML = '<div class="empty">宿泊記録を読み込めませんでした</div>'; });
+      if (started) { requestAnimationFrame(() => resize()); return; }
+      started = true;
+      try {
+        const res = await fetch('market-data.json?v=' + Date.now(), { cache: 'no-store' });
+        state.data = await res.json();
+      } catch (e) {
+        state.data = { signals: [], fx: [], weather: [], holidays: [], longWeekends: [], news: {}, sources: [], errors: ['market-data.json を読み込めませんでした'] };
+      }
+      initChips(); initViewSeg();
+      await initGlobe();
+      initMap();
+      renderPanels();
+      setView('world', true);
+      window.addEventListener('resize', resize);
+    }
+
+    // ── 表示対象のシグナル ──
+    function visibleSignals(view = state.view) {
+      const S = (state.data.signals || []).filter(s => state.biz[s.biz]);
+      if (view === 'world') return S.filter(s => s.scope === 'world');
+      if (view === 'japan') return S.filter(s => s.scope === 'japan' || s.scope === 'local');
+      return S.filter(s => s.scope === 'local');
+    }
+    function cardBudget(view) { return view === 'world' ? 7 : view === 'japan' ? 5 : 7; }
+    function isOpen(s, list) {
+      if (state.closed.has(s.id)) return false;
+      if (state.open.has(s.id)) return true;
+      const pool = state.view === 'japan' ? list.filter(x => x.scope === 'japan') : list;
+      const shown = pool.slice().sort((a, b) => b.priority - a.priority).slice(0, cardBudget(state.view));
+      return shown.includes(s);
+    }
+
+    function valueHtml(s) {
+      let v = esc(s.value);
+      v = v.replace(/(円安 \+[\d.]+%)/, '<span class="up">▲ $1</span>').replace(/(円高 -[\d.]+%)/, '<span class="down">▼ $1</span>');
+      return v;
+    }
+    function markerEl(s, dir) {
+      const el = document.createElement('div');
+      el.className = 'mk' + (s.kind === 'news' ? ' small' : '');
+      el.dataset.id = s.id; el.dataset.dir = dir || 'ne';
+      el.style.setProperty('--c', BIZ[s.biz].color);
+      el.innerHTML = `<span class="dot" title="${esc(s.label)}"></span><span class="lead"></span>
+        <div class="card"><div class="card-in">
+          <div class="ico">${ICON[s.kind] || ICON.news}</div>
+          <div class="txt">
+            <div class="lbl">${s.flag && s.scope === 'world' ? flagImg(s.flag) : ''}<span class="bz">${esc(BIZ[s.biz].name)}</span><span>${esc(s.label)}</span></div>
+            <div class="val ${s.kind === 'news' ? 'news' : ''}">${valueHtml(s)}</div>
+            <div class="more">${esc(s.detail || '')}${s.action && s.kind !== 'news' ? `<br><b>▶ ${esc(s.action)}</b>` : ''}${s.url ? `<br><a href="${esc(s.url)}" target="_blank" rel="noopener">記事を開く ↗</a>` : ''}</div>
+          </div></div></div>`;
+      el.querySelector('.dot').addEventListener('click', e => {
+        e.stopPropagation();
+        const open = el.classList.contains('open');
+        if (open) { state.open.delete(s.id); state.closed.add(s.id); el.classList.remove('open', 'expanded'); }
+        else { state.closed.delete(s.id); state.open.add(s.id); el.classList.add('open'); relayout(); }
+      });
+      el.querySelector('.card').addEventListener('click', e => {
+        if (e.target.closest('a')) return;
+        e.stopPropagation();
+        el.classList.toggle('expanded');
+      });
+      ['mousedown', 'touchstart', 'pointerdown', 'wheel', 'dblclick'].forEach(t => el.querySelector('.card').addEventListener(t, e => e.stopPropagation(), { passive: true }));
+      return el;
+    }
+
+    // カードの向きを決めて重なりを減らす（画面座標で貪欲に配置）
+    const CARD_W = 236, CARD_H = 56;
+    function placeCards(items) {
+      const rects = [];
+      const W = $('stage').clientWidth, H = $('stage').clientHeight;
+      const dirs = { ne: [34, -26 - CARD_H], nw: [-34 - CARD_W, -26 - CARD_H], se: [34, 26], sw: [-34 - CARD_W, 26] };
+      items.sort((a, b) => b.s.priority - a.s.priority).forEach(({ el, x, y }) => {
+        if (!el.classList.contains('open') || x == null) return;
+        let best = 'ne', bestScore = Infinity;
+        for (const [d, [dx, dy]] of Object.entries(dirs)) {
+          const r = { x: x + dx, y: y + dy, w: CARD_W, h: CARD_H };
+          let score = 0;
+          rects.forEach(q => { const ox = Math.max(0, Math.min(r.x + r.w, q.x + q.w) - Math.max(r.x, q.x)); const oy = Math.max(0, Math.min(r.y + r.h, q.y + q.h) - Math.max(r.y, q.y)); score += ox * oy; });
+          if (r.x < 8 || r.x + r.w > W - 8) score += 20000;
+          if (r.y < 90 || r.y + r.h > H - 10) score += 12000;
+          if (d === 'ne') score -= 1;
+          if (score < bestScore) { bestScore = score; best = d; }
+        }
+        el.dataset.dir = best;
+        const [dx, dy] = dirs[best];
+        rects.push({ x: x + dx, y: y + dy, w: CARD_W, h: CARD_H });
+      });
+    }
+
+    // ── 地球儀（世界） ──
+    async function initGlobe() {
+      const topo = await fetch('https://unpkg.com/world-atlas@2.0.2/countries-110m.json').then(r => r.json()).catch(() => null);
+      state.countries = topo ? topojson.feature(topo, topo.objects.countries).features : [];
+      const g = Globe({ animateIn: true })($('globe'))
+        .backgroundColor('rgba(0,0,0,0)')
+        .showAtmosphere(true).atmosphereColor('#3a8cff').atmosphereAltitude(0.2)
+        .polygonsData(state.countries)
+        .polygonCapColor(d => d.id === '392' ? 'rgba(255,200,40,0.55)' : 'rgba(28, 62, 120, 0.85)')
+        .polygonSideColor(() => 'rgba(20, 50, 110, 0.35)')
+        .polygonStrokeColor(d => d.id === '392' ? '#ffd34d' : 'rgba(120, 195, 255, 0.55)')
+        .polygonAltitude(d => d.id === '392' ? 0.012 : 0.006)
+        .polygonsTransitionDuration(0)
+        .arcStartLat(d => d.lat).arcStartLng(d => d.lng).arcEndLat(NASU.lat).arcEndLng(NASU.lng)
+        .arcColor(() => ['rgba(53,200,242,0.15)', 'rgba(53,200,242,1)'])
+        .arcStroke(d => d.stroke).arcAltitudeAutoScale(0.45)
+        .arcDashLength(0.45).arcDashGap(0.25).arcDashInitialGap(() => Math.random()).arcDashAnimateTime(2600)
+        .ringsData([NASU]).ringColor(() => t => `rgba(255,200,40,${1 - t})`).ringMaxRadius(5).ringPropagationSpeed(2.5).ringRepeatPeriod(1400)
+        .htmlAltitude(0.015)
+        .htmlElement(d => {
+          if (d.home) return homeEl(d);
+          const el = markerEl(d.s, 'ne');
+          if (isOpen(d.s, visibleSignals('world'))) el.classList.add('open');
+          return el;
+        })
+        .htmlElementVisibilityModifier((el, vis) => { el.style.opacity = vis ? 1 : 0; el.style.pointerEvents = vis ? '' : 'none'; });
+      const mat = g.globeMaterial();
+      mat.color.set('#061433'); mat.emissive && mat.emissive.set('#030a1c'); mat.shininess = 8;
+      g.controls().autoRotate = true; g.controls().autoRotateSpeed = 0.35; g.controls().enableDamping = true;
+      g.controls().addEventListener('start', () => { g.controls().autoRotate = false; });
+      g.controls().addEventListener('end', () => { if (state.view === 'world') relayoutGlobe(); });
+      g.pointOfView({ lat: 30, lng: 150, altitude: 2.3 });
+      state.globe = g;
+      resize();
+      updateArcs();
+    }
+    function homeEl(d) {
+      const el = document.createElement('div');
+      el.className = 'home';
+      el.innerHTML = `<div class="ring"></div><div class="tag">📍 那須塩原 ${d.count ? `· ${d.count}件 ›` : '›'}</div>`;
+      el.querySelector('.tag').addEventListener('click', () => setView('japan'));
+      return el;
+    }
+    function renderGlobe() {
+      if (!state.globe) return;
+      const list = visibleSignals('world');
+      const local = visibleSignals('japan').length;
+      const items = list.map(s => ({ lat: s.lat, lng: s.lng, s }));
+      items.push({ lat: NASU.lat, lng: NASU.lng, home: true, count: local });
+      state.globe.htmlElementsData(items);
+      setTimeout(relayoutGlobe, 250);
+    }
+    function relayoutGlobe() {
+      const g = state.globe; if (!g) return;
+      const els = [...document.querySelectorAll('#globe .mk')];
+      const list = visibleSignals('world');
+      placeCards(els.map(el => {
+        const s = list.find(x => x.id === el.dataset.id); if (!s) return { el };
+        const p = g.getScreenCoords(s.lat, s.lng, 0.015);
+        return { el, s, x: p?.x, y: p?.y };
+      }).filter(o => o.s));
+    }
+    function updateArcs() {
+      if (!state.globe) return;
+      const since = new Date(); since.setFullYear(since.getFullYear() - 1);
+      const by = {};
+      state.guests.forEach(r => {
+        const c = String(r.country || '').trim();
+        if (!c || /^(日本|japan|jp)$/i.test(c) || !COUNTRY[c] || !r.checkIn || pd(r.checkIn) < since) return;
+        const n = (Number(r.adults) || 0) + (Number(r.children) || 0) || 1;
+        by[c] = (by[c] || 0) + n;
+      });
+      const max = Math.max(1, ...Object.values(by));
+      const arcs = Object.entries(by).map(([c, n]) => ({ name: c, n, lat: COUNTRY[c][1], lng: COUNTRY[c][2], stroke: 0.35 + 1.3 * n / max }));
+      state.globe.arcsData(arcs);
+      const top = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 3);
+      const leg = $('arcLegend');
+      if (top.length) { leg.style.display = ''; leg.innerHTML = `<b>━ 光の線</b>＝SERIEの海外宿泊客（12か月）　` + top.map(([c, n]) => `${esc(c)} ${n}人`).join('・'); }
+      else leg.style.display = 'none';
+    }
+
+    // ── 地図（日本・那須） ──
+    function initMap() {
+      const m = L.map('map', { zoomControl: false, attributionControl: true, worldCopyJump: true, minZoom: 4, maxZoom: 14 });
+      L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', {
+        maxZoom: 18, minZoom: 2,
+        attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院</a>',
+      }).addTo(m);
+      L.control.zoom({ position: 'bottomright' }).addTo(m);
+      state.layer = L.layerGroup().addTo(m);
+      m.on('zoomend moveend', () => { if (state.view !== 'world') relayoutMap(); });
+      m.setView([37.4, 138.6], 5);
+      state.map = m;
+    }
+    function renderMap() {
+      const m = state.map, layer = state.layer;
+      if (!m) return;
+      layer.clearLayers();
+      // 拠点（金色の輪）
+      (state.data.bases || []).filter(b => state.biz[b.biz]).forEach(b => {
+        const c = getComputedStyle(document.documentElement).getPropertyValue('--' + b.biz).trim();
+        L.circleMarker([b.lat, b.lng], { radius: state.view === 'local' ? 16 : 9, color: '#ffc828', weight: 2.5, fillColor: c, fillOpacity: .25, interactive: true })
+          .bindTooltip(`🏠 ${esc(b.name)}<br><small>${esc(b.place)}</small>`, { direction: 'top', className: '' }).addTo(layer);
+      });
+      if (state.view === 'local') L.circle([NASU.lat, NASU.lng], { radius: 15000, color: '#ffc828', weight: 2, opacity: .7, fill: false, dashArray: '6 8', interactive: false }).addTo(layer);
+      const list = visibleSignals();
+      list.forEach(s => {
+        const el = markerEl(s, 'ne');
+        if (isOpen(s, list)) el.classList.add('open');
+        const icon = L.divIcon({ html: el, className: '', iconSize: [0, 0], iconAnchor: [0, 0] });
+        L.marker([s.lat, s.lng], { icon, riseOnHover: true, zIndexOffset: s.priority * 10 }).addTo(layer);
+      });
+      requestAnimationFrame(relayoutMap);
+    }
+    function relayoutMap() {
+      const m = state.map; const list = visibleSignals();
+      const els = [...document.querySelectorAll('#map .mk')];
+      placeCards(els.map(el => {
+        const s = list.find(x => x.id === el.dataset.id); if (!s) return { el };
+        const p = m.latLngToContainerPoint([s.lat, s.lng]);
+        return { el, s, x: p.x, y: p.y };
+      }).filter(o => o.s));
+    }
+    function relayout() { state.view === 'world' ? relayoutGlobe() : relayoutMap(); }
+
+    // ── ビュー切替 ──
+    function setView(v, first) {
+      const prev = state.view;
+      state.view = v;
+      state.open.clear(); state.closed.clear();
+      document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+      const stage = $('stage');
+      if (v === 'world') {
+        stage.dataset.view = 'world';
+        renderGlobe();
+        state.globe.pointOfView({ lat: 30, lng: 150, altitude: 2.3 }, first ? 0 : 1400);
+        setTimeout(() => { state.globe.controls().autoRotate = true; }, 1600);
+      } else {
+        const go = () => {
+          stage.dataset.view = v;
+          state.map.invalidateSize();
+          renderMap();
+          if (v === 'japan') state.map.flyTo([37.3, 138.8], window.innerWidth < 640 ? 5 : 6, { duration: prev === 'world' ? .8 : 1.2 });
+          else state.map.flyTo([36.85, 139.95], window.innerWidth < 640 ? 9 : 10, { duration: 1.4 });
+        };
+        if (prev === 'world' && !first) {
+          state.globe.controls().autoRotate = false;
+          state.globe.pointOfView({ lat: 37, lng: 139, altitude: 0.35 }, 1100);
+          if (v === 'local') state.map.setView([37.3, 138.8], 6, { animate: false });
+          else state.map.setView([37.3, 138.8], 4, { animate: false });
+          setTimeout(go, 1000);
+        } else go();
+      }
+      renderHud();
+    }
+    function initViewSeg() {
+      document.querySelectorAll('#viewSeg button').forEach(b => b.addEventListener('click', () => { if (b.dataset.v !== state.view) setView(b.dataset.v); }));
+    }
+    function initChips() {
+      $('bizChips').innerHTML = Object.entries(BIZ).map(([k, b]) => `<button class="chip" data-k="${k}" style="--c:${b.color}"><i></i>${esc(b.full)}</button>`).join('');
+      document.querySelectorAll('#bizChips .chip').forEach(c => c.addEventListener('click', () => {
+        const k = c.dataset.k;
+        state.biz[k] = !state.biz[k];
+        if (!Object.values(state.biz).some(Boolean)) state.biz[k] = true;
+        c.classList.toggle('off', !state.biz[k]);
+        state.view === 'world' ? renderGlobe() : renderMap();
+        renderHud(); renderActions();
+      }));
+    }
+    function renderHud() {
+      const n = visibleSignals().filter(s => s.kind !== 'news').length;
+      const bizN = Object.values(state.biz).filter(Boolean).length;
+      const label = { world: '世界', japan: '日本', local: '那須・栃木' }[state.view];
+      $('banner').innerHTML = `${bizN}事業 · <b>${n}</b> シグナル`;
+      $('hudSub').firstChild.textContent = `${label}のマーケット ・ THIS WEEK`;
+      const u = state.data.updated ? new Date(state.data.updated) : null;
+      $('updated').textContent = u ? `更新 ${u.getMonth()+1}/${u.getDate()} ${String(u.getHours()).padStart(2,'0')}:${String(u.getMinutes()).padStart(2,'0')}` : '';
+      const err = (state.data.errors || []).length;
+      $('footNote').innerHTML = err ? `<span class="warnline">⚠ 一部のデータを取得できませんでした（前回分を表示）</span>` : '';
+    }
+    function resize() {
+      const st = $('stage');
+      if (state.globe) state.globe.width(st.clientWidth).height(st.clientHeight);
+      if (state.map) state.map.invalidateSize();
+      relayout();
+    }
+
+    // ── 下のパネル ──
+    function renderPanels() { renderActions(); renderFx(); renderWeather(); renderHolidays(); renderNews(); renderGuests(); renderSources(); }
+
+    function renderActions() {
+      const list = (state.data.signals || []).filter(s => s.kind !== 'news' && s.action && state.biz[s.biz] && s.priority >= 4)
+        .sort((a, b) => b.priority - a.priority).slice(0, 8);
+      $('actions').innerHTML = list.length ? list.map(s => `<li data-id="${s.id}">
+        <span class="bz-tag" style="--c:${BIZ[s.biz].color}">${esc(BIZ[s.biz].name)}</span>
+        <div><div class="a-main">${esc(s.action)}</div><div class="a-why">${esc(s.label)}：${esc(s.value)}</div></div></li>`).join('')
+        : '<li class="empty">今週のアクションはありません</li>';
+      document.querySelectorAll('#actions li[data-id]').forEach(li => li.addEventListener('click', () => focusSignal(li.dataset.id)));
+    }
+    function focusSignal(id) {
+      const s = state.data.signals.find(x => x.id === id); if (!s) return;
+      const v = s.scope === 'world' ? 'world' : s.scope === 'japan' ? 'japan' : 'local';
+      $('stage').scrollIntoView({ behavior: 'smooth' });
+      const after = () => {
+        state.closed.delete(id); state.open.add(id);
+        if (v === 'world') { renderGlobe(); state.globe.controls().autoRotate = false; state.globe.pointOfView({ lat: s.lat, lng: s.lng, altitude: 1.8 }, 1200); setTimeout(relayoutGlobe, 1300); }
+        else { renderMap(); state.map.flyTo([s.lat, s.lng], v === 'local' ? 11 : 7, { duration: 1 }); }
+        setTimeout(() => document.querySelector(`.mk[data-id="${id}"]`)?.classList.add('open', 'expanded'), v === 'world' ? 200 : 1100);
+      };
+      if (state.view !== v) { setView(v); setTimeout(after, state.view === 'world' ? 300 : 1300); } else after();
+    }
+
+    function renderFx() {
+      const fx = state.data.fx || [];
+      $('fxTable').innerHTML = fx.length ? fx.map(f => {
+        const c = f.chg30, cls = c >= 1 ? 'up' : c <= -1 ? 'down' : 'flat';
+        const unit = f.code === 'KRW' ? 100 : 1;
+        return `<tr><td>${flagImg(f.flag)}${esc(f.name)}</td><td style="color:var(--muted)">${unit} ${esc(f.code)}</td>
+          <td class="num">¥${(f.jpy * unit).toLocaleString('ja-JP', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+          <td class="chg ${cls}">${c > 0 ? '▲' : c < 0 ? '▼' : ''} ${c > 0 ? '+' : ''}${c.toFixed(1)}%</td></tr>`;
+      }).join('') + `<tr><td colspan="4" style="color:var(--muted);font-size:11px;border:0">${esc(fx[0].asOf)} 時点（欧州中央銀行の参照レート。台湾ドルは対象外）</td></tr>`
+        : '<tr><td class="empty">為替データがありません</td></tr>';
+    }
+    function renderWeather() {
+      const w = state.data.weather || [];
+      $('weather').innerHTML = w.map(d => {
+        const dt = pd(d.date), we = dt.getDay() === 0 || dt.getDay() === 6;
+        const o = d.outdoor === '◎' ? 'g' : d.outdoor === '△' ? 'm' : 'b';
+        return `<div class="${we ? 'we' : ''}"><div class="d">${dt.getMonth()+1}/${dt.getDate()}(${WD[dt.getDay()]})</div>
+          <div class="o ${o}">${d.outdoor}</div><div>${esc(d.label)}</div><div class="num">${Math.round(d.tmax)}° / ${Math.round(d.tmin)}°</div><div>☂ ${d.pop}%</div>${d.snow >= 1 ? `<div style="color:#cfe6ff">❄ ${Math.round(d.snow)}cm</div>` : ''}</div>`;
+      }).join('') || '<div class="empty">天気データがありません</div>';
+      const snow = w.reduce((a, d) => a + (d.snow || 0), 0);
+      $('wxNote').textContent = snow >= 1 ? `7日間で計 約${Math.round(snow)}cmの降雪予報。SERIEの予約者に雪道・スタッドレス案内を。` : '';
+    }
+    function renderHolidays() {
+      const runs = state.data.longWeekends || [], hol = state.data.holidays || [];
+      const today = state.data.today ? pd(state.data.today) : new Date();
+      let h = '';
+      if (runs.length) {
+        const r = runs[0], days = Math.round((pd(r.start) - today) / 86400000);
+        h += `<div class="longwk"><div style="font-size:12px;color:var(--ink-2)">次の連休まで あと${days}日</div>
+          <div class="big">${md(r.start)} 〜 ${md(r.end)}　${r.days}連休</div>
+          <div style="font-size:12px;color:var(--ink-2)">${esc((r.names || []).join('・') || '週末')}</div></div>`;
+        if (runs[1]) h += `<div class="note" style="margin:0 0 10px">その次：${md(runs[1].start)}〜${md(runs[1].end)}（${runs[1].days}連休 ${esc((runs[1].names||[]).join('・'))}）</div>`;
+      }
+      h += `<ul class="hol">${hol.slice(0, 5).map(x => { const d = pd(x.date); return `<li><span>${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})</span><span>${esc(x.name)}</span></li>`; }).join('')}</ul>`;
+      $('holidays').innerHTML = h;
+    }
+    function renderNews() {
+      $('newsTabs').innerHTML = Object.entries(BIZ).map(([k, b]) => `<button data-k="${k}" style="--c:${b.color}" class="${state.newsTab === k ? 'on' : ''}">${esc(b.full)}</button>`).join('');
+      document.querySelectorAll('#newsTabs button').forEach(b => b.addEventListener('click', () => { state.newsTab = b.dataset.k; renderNews(); }));
+      const list = (state.data.news || {})[state.newsTab] || [];
+      $('news').innerHTML = list.length ? list.slice(0, 8).map(n => `<li><a href="${esc(n.url)}" target="_blank" rel="noopener">${n.lang === 'en' ? '🌐 ' : ''}${esc(n.title)}</a>
+        <div class="meta">${esc(n.date)}　${esc(n.source)}</div></li>`).join('') : '<li class="empty">ニュースはありません</li>';
+    }
+    function renderGuests() {
+      const since = new Date(); since.setFullYear(since.getFullYear() - 1);
+      const by = {}; let total = 0;
+      state.guests.forEach(r => {
+        if (!r.checkIn || pd(r.checkIn) < since) return;
+        let c = String(r.country || '').trim();
+        if (/^(japan|jp|日本国?)$/i.test(c)) c = '日本';
+        if (!c || r.needsReview) c = '要確認';
+        const n = (Number(r.adults) || 0) + (Number(r.children) || 0) || 1;
+        by[c] = (by[c] || 0) + n; total += n;
+      });
+      const rows = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 10);
+      const max = Math.max(1, ...rows.map(r => r[1]));
+      $('guestBars').innerHTML = rows.length ? rows.map(([c, n]) => `<div class="hb"><span>${COUNTRY[c] ? flagImg(COUNTRY[c][0]).replace('<img', '<img style="width:18px;height:12px;margin-right:6px;vertical-align:-1px;border-radius:2px"') : c === '日本' ? flagImg('jp').replace('<img', '<img style="width:18px;height:12px;margin-right:6px;vertical-align:-1px;border-radius:2px"') : ''}${esc(c)}</span>
+        <div class="bar"><i style="width:${(n / max * 100).toFixed(1)}%"></i></div><span class="v">${n}人 ${Math.round(n / total * 100)}%</span></div>`).join('')
+        : '<div class="empty">直近12か月の宿泊記録はまだありません</div>';
+    }
+    function renderSources() {
+      const d = state.data;
+      $('sources').innerHTML = `データ出典：${(d.sources || []).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join('　/　')}　/　宿泊客：経営ダッシュボードの宿泊記録<br>
+        毎朝 6:30 に market_agent.py が自動更新。季節の打ち手は毎年の傾向にもとづく目安です。${(d.errors || []).length ? `<br><span class="warnline">取得エラー：${esc(d.errors.join(' / '))}</span>` : ''}`;
+    }
+  </script>
+</body>
+</html>

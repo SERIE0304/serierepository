@@ -1,0 +1,64 @@
+name: マーケットマップ自動更新（毎朝6:30）
+
+# 為替・天気・祝日・ニュースを集めて task-app/market-data.json を更新し、
+# 経営ダッシュボード（GitHub Pages）を再公開します。
+# ※ 毎朝の自動実行は、このファイルが main ブランチにあるときに動きます。
+
+on:
+  schedule:
+    # 毎朝 6:30 JST (UTC 21:30)
+    - cron: '30 21 * * *'
+  workflow_dispatch:  # 手動実行ボタン
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: market-intel
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: マーケット情報を集めてダッシュボードに反映
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: integrate/both-sites
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: マーケット情報を収集
+        run: cd agents && python market_agent.py
+      - name: 変更をコミット
+        id: commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add task-app/market-data.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"; echo "変更なし"; exit 0
+          fi
+          git commit -m "chore: マーケットマップのデータを更新"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin integrate/both-sites && git push origin HEAD:integrate/both-sites && break
+            sleep $((i * 5))
+          done
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      # GITHUB_TOKEN の push では他のワークフローが動かないため、公開ワークフローを直接起動
+      - name: GitHub Pages を再公開
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy-pages.yml --ref integrate/both-sites --repo "${{ github.repository }}"
+      - name: 失敗時にLINEへアラート
+        if: failure()
+        env:
+          LINE_CHANNEL_TOKEN: ${{ secrets.LINE_CHANNEL_TOKEN }}
+        run: |
+          [ -z "$LINE_CHANNEL_TOKEN" ] && exit 0
+          curl -s -X POST https://api.line.me/v2/bot/message/push \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer $LINE_CHANNEL_TOKEN" \
+            -d "{\"to\":\"U206a030c1759f1ed8f4c684d03d11915\",\"messages\":[{\"type\":\"text\",\"text\":\"⚠️マーケットマップの自動更新でエラーが発生しました。\n詳細: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}\"}]}"

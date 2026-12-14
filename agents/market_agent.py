@@ -1,0 +1,450 @@
+"""
+🌏 market_agent.py — マーケットインテル（世界 → 日本 → 那須）データ収集
+
+毎朝 GitHub Actions で実行し、経営ダッシュボードの「マーケットマップ」
+(task-app/market.html) が読む task-app/market-data.json を作ります。
+
+APIキー不要の公開データだけを使います:
+  - 為替 ............ Frankfurter（欧州中央銀行の参照レート）
+  - 天気 ............ Open-Meteo（那須塩原の7日予報）
+  - 祝日 ............ holidays-jp（内閣府の祝日データ）
+  - ニュース ........ Google ニュース RSS
+
+実行: cd agents && python market_agent.py
+"""
+import json
+import os
+import re
+import sys
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import date, datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+
+JST = timezone(timedelta(hours=9))
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'task-app', 'market-data.json')
+UA = {'User-Agent': 'Mozilla/5.0 (market-intel bot)'}
+
+# 拠点
+NASU = (36.9617, 140.0461)        # 那須塩原（SERIE・黒磯）
+KUROISO = (37.0270, 140.0570)
+OTAWARA = (36.8713, 140.0153)     # Honey LaRva 大田原
+TOKYO = (35.6812, 139.7671)
+
+# ── 地名 → 座標（ニュースを地図に置くため） ──
+JP_PLACES = [
+    ('黒磯', KUROISO), ('那須塩原', NASU), ('塩原', (36.97, 139.82)), ('那須', (37.02, 140.12)),
+    ('大田原', OTAWARA), ('矢板', (36.81, 139.92)), ('さくら市', (36.69, 139.97)),
+    ('日光', (36.72, 139.70)), ('鬼怒川', (36.83, 139.72)), ('宇都宮', (36.555, 139.883)),
+    ('鹿沼', (36.57, 139.74)), ('真岡', (36.44, 140.01)), ('益子', (36.47, 140.10)),
+    ('小山', (36.31, 139.80)), ('栃木市', (36.38, 139.73)), ('佐野', (36.31, 139.58)),
+    ('足利', (36.34, 139.45)), ('白河', (37.13, 140.21)), ('郡山', (37.40, 140.36)),
+    ('福島', (37.75, 140.47)), ('水戸', (36.37, 140.47)), ('茨城', (36.34, 140.45)),
+    ('群馬', (36.39, 139.06)), ('高崎', (36.32, 139.00)), ('前橋', (36.39, 139.06)),
+    ('さいたま', (35.86, 139.65)), ('埼玉', (35.86, 139.65)), ('横浜', (35.44, 139.64)),
+    ('千葉', (35.61, 140.12)), ('渋谷', (35.66, 139.70)), ('新宿', (35.69, 139.70)),
+    ('東京', TOKYO), ('仙台', (38.27, 140.87)), ('大阪', (34.69, 135.50)),
+    ('京都', (35.01, 135.77)), ('名古屋', (35.18, 136.91)), ('福岡', (33.59, 130.40)),
+    ('札幌', (43.06, 141.35)), ('北海道', (43.06, 141.35)), ('沖縄', (26.21, 127.68)),
+    ('栃木', (36.555, 139.883)),
+]
+WORLD_PLACES = [
+    (r'\b(U\.?S\.?|USA|America|American|Las Vegas|New York|California)\b|アメリカ|米国', 'us', (39.0, -98.0)),
+    (r'\b(UK|Britain|British|England|London)\b|イギリス|英国', 'gb', (53.0, -1.5)),
+    (r'\b(Australia|Australian|Sydney|Melbourne)\b|オーストラリア|豪州', 'au', (-25.0, 134.0)),
+    (r'\b(Korea|Korean|Seoul)\b|韓国', 'kr', (36.5, 127.8)),
+    (r'\b(China|Chinese|Beijing|Shanghai)\b|中国', 'cn', (35.0, 104.0)),
+    (r'\b(Taiwan|Taipei)\b|台湾', 'tw', (23.7, 121.0)),
+    (r'\b(Hong Kong)\b|香港', 'hk', (22.3, 114.2)),
+    (r'\b(Thailand|Thai|Bangkok)\b|タイ(?!トル|ム|プ|ヤ|ミング)', 'th', (15.0, 101.0)),
+    (r'\b(Singapore)\b|シンガポール', 'sg', (1.35, 103.8)),
+    (r'\b(Philippines|Filipino|Manila)\b|フィリピン', 'ph', (12.9, 121.8)),
+    (r'\b(Vietnam)\b|ベトナム', 'vn', (14.1, 108.3)),
+    (r'\b(France|French|Paris)\b|フランス', 'fr', (46.6, 2.4)),
+    (r'\b(Germany|German|Berlin)\b|ドイツ', 'de', (51.2, 10.4)),
+    (r'\b(Canada|Canadian)\b|カナダ', 'ca', (56.1, -106.3)),
+    (r'\b(Mexico|Mexican)\b|メキシコ', 'mx', (23.6, -102.5)),
+    (r'\b(Saudi|Riyadh)\b|サウジ', 'sa', (23.9, 45.1)),
+    (r'\b(Japan|Japanese|Tokyo)\b', 'jp', TOKYO),
+]
+
+# 為替（ECB参照レートで取れる通貨のみ。台湾ドルは対象外）
+FX = [
+    ('USD', 'us', 'アメリカ', (39.0, -98.0)),
+    ('EUR', 'eu', 'ユーロ圏', (50.0, 10.0)),
+    ('GBP', 'gb', 'イギリス', (53.0, -1.5)),
+    ('AUD', 'au', 'オーストラリア', (-25.0, 134.0)),
+    ('KRW', 'kr', '韓国', (36.5, 127.8)),
+    ('HKD', 'hk', '香港', (22.3, 114.2)),
+    ('CNY', 'cn', '中国', (35.0, 104.0)),
+    ('SGD', 'sg', 'シンガポール', (1.35, 103.8)),
+    ('THB', 'th', 'タイ', (15.0, 101.0)),
+]
+
+NEWS_QUERIES = {
+    'serie': [
+        ('ja', '那須 観光 OR 那須塩原 観光 OR 黒磯 OR 塩原温泉'),
+        ('ja', '訪日外国人 栃木 OR インバウンド 那須 OR インバウンド 日光'),
+        ('en', 'Japan travel tourists record'),
+    ],
+    'larva': [
+        ('ja', 'ボクシング フィットネス ジム'),
+        ('ja', '大田原 健康 OR 那須塩原 健康 OR 栃木 フィットネス'),
+        ('en', 'boxing fitness gym trend'),
+    ],
+    'panda': [
+        ('ja', 'キッチンカー 出店募集 栃木 OR マルシェ 出店者募集 栃木'),
+        ('ja', '那須塩原 イベント OR 大田原 イベント OR 宇都宮 イベント'),
+        ('ja', 'キッチンカー 出店募集 東京 OR マルシェ 出店者募集 東京'),
+    ],
+}
+
+# 月ごとの定番シーズン（各事業の打ち手）
+SEASON = {
+    'serie': {
+        1: ('冬休み・スキー', 'ハンターマウンテン・マウントジーンズ等のスキー客。連泊プランを前面に'),
+        2: ('スキー・春節', '春節（中華圏の旧正月）で台湾・香港・中国の予約が増える時期。英語/中国語の案内を整備'),
+        3: ('春休み・卒業旅行', '学生グループ向けの人数割を用意'),
+        4: ('桜・新年度', '黒磯・那須の桜。週末は料金を強めに'),
+        5: ('GW', 'GWは最高値の期間。最低2泊を設定'),
+        6: ('閑散期', '平日の長期滞在・ワーケーション割で稼働を埋める'),
+        7: ('避暑シーズン', '高原の避暑需要。家族向け・ペット可の訴求'),
+        8: ('お盆・避暑ピーク', '年間ピーク。料金は強気に、直前割は不要'),
+        9: ('シルバーウィーク', '連休の並び次第で単価アップ'),
+        10: ('紅葉', '那須・塩原の紅葉。週末は満室狙いで早めに料金を上げる'),
+        11: ('紅葉後半', '平日は需要が落ちるので平日割で調整'),
+        12: ('年末年始', '年末年始は最高値。12月前半は閑散なので早割を'),
+    },
+    'larva': {
+        1: ('新年の目標', '1年でいちばん入会が多い月。体験無料キャンペーンを集中投下'),
+        2: ('継続フォロー', '1月入会者が辞めやすい時期。声かけ・成果測定を'),
+        3: ('新生活準備', '転勤・進学の入れ替え。退会防止と新規の両にらみ'),
+        4: ('新生活', '新社会人・学生向けの学割/新生活割'),
+        5: ('夏前ダイエット', '「夏までに」訴求が最も効く時期'),
+        6: ('夏前ダイエット', 'ビフォーアフター投稿でSNS集客'),
+        7: ('夏休み', 'キッズボクシング・親子体験の好機'),
+        8: ('夏休み', '学生の短期集中コース'),
+        9: ('運動の秋', '健康診断の結果が出る時期。法人・健康経営向け提案'),
+        10: ('スポーツの秋', '自治体の健康イベント・スポーツフェスに出展'),
+        11: ('忘年会前', '「年末までに−3kg」企画'),
+        12: ('年末', '1月の入会ピークに向けて年内に告知と予約受付を開始'),
+    },
+    'panda': {
+        1: ('初詣・新春', '初詣・新春市の出店。温かいカステラ訴求'),
+        2: ('冬のイベント', '雪まつり・冬花火系イベント'),
+        3: ('春のイベント準備', '4〜5月のマルシェ出店申込の締切が集中'),
+        4: ('お花見・春マルシェ', '週末マルシェのピーク開始'),
+        5: ('GW', '大型イベントが集中。連日出店で売上の山を作る'),
+        6: ('梅雨', '屋内・屋根付き会場を優先'),
+        7: ('夏祭り', '夏祭り・花火大会の出店募集は5〜6月締切が多い'),
+        8: ('夏祭りピーク', '夜祭り向けに光る看板・SNS告知'),
+        9: ('秋のイベント', '秋祭り・収穫祭'),
+        10: ('秋祭りピーク', 'ハロウィン・収穫祭。キャラ商品が強い時期'),
+        11: ('秋マルシェ', 'クリスマスマーケットの出店申込'),
+        12: ('クリスマス・年末', 'クリスマスマーケット・年末イベント'),
+    },
+}
+
+
+def fetch(url, timeout=20):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=timeout) as res:
+        return res.read()
+
+
+def fetch_json(url):
+    return json.loads(fetch(url).decode('utf-8'))
+
+
+def ymd(d):
+    return d.strftime('%Y-%m-%d')
+
+
+def md(d):
+    return f'{d.month}/{d.day}'
+
+
+WD = '月火水木金土日'
+
+
+# ── 為替 ──
+def get_fx(today):
+    start = today - timedelta(days=35)
+    codes = ','.join(c for c, *_ in FX)
+    data = fetch_json(f'https://api.frankfurter.app/{ymd(start)}..?from=JPY&to={codes}')
+    rates = data['rates']
+    days = sorted(rates)
+    last = days[-1]
+    target = ymd(today - timedelta(days=30))
+    base = next((d for d in days if d >= target), days[0])
+    out = []
+    for code, flag, name, pos in FX:
+        now, then = rates[last].get(code), rates[base].get(code)
+        if not now or not then:
+            continue
+        jpy, jpy0 = 1 / now, 1 / then
+        out.append({
+            'code': code, 'flag': flag, 'name': name, 'lat': pos[0], 'lng': pos[1],
+            'jpy': round(jpy, 4 if jpy < 1 else 2), 'chg30': round((jpy - jpy0) / jpy0 * 100, 2),
+            'asOf': last,
+        })
+    return out
+
+
+# ── 天気（那須塩原） ──
+WMO = {0: '快晴', 1: '晴れ', 2: '晴れ時々曇', 3: '曇り', 45: '霧', 48: '霧', 51: '霧雨', 53: '霧雨', 55: '霧雨',
+       56: '着氷性の霧雨', 57: '着氷性の霧雨', 61: '小雨', 63: '雨', 65: '大雨', 66: '着氷性の雨', 67: '着氷性の雨',
+       71: '小雪', 73: '雪', 75: '大雪', 77: '雪', 80: 'にわか雨', 81: 'にわか雨', 82: '激しいにわか雨',
+       85: 'にわか雪', 86: '強いにわか雪', 95: '雷雨', 96: '雷雨', 99: '雷雨'}
+
+
+def get_weather():
+    q = urllib.parse.urlencode({
+        'latitude': NASU[0], 'longitude': NASU[1], 'timezone': 'Asia/Tokyo', 'forecast_days': 7,
+        'daily': 'weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum',
+    })
+    d = fetch_json(f'https://api.open-meteo.com/v1/forecast?{q}')['daily']
+    out = []
+    for i, day in enumerate(d['time']):
+        code = d['weathercode'][i]
+        pop = d['precipitation_probability_max'][i] or 0
+        out.append({
+            'date': day, 'code': code, 'label': WMO.get(code, '—'),
+            'tmax': d['temperature_2m_max'][i], 'tmin': d['temperature_2m_min'][i],
+            'pop': pop, 'snow': d['snowfall_sum'][i] or 0,
+            'outdoor': '◎' if pop < 30 and code <= 3 else ('△' if pop < 60 and code < 65 else '×'),
+        })
+    return out
+
+
+# ── 祝日・連休 ──
+def get_holidays(today):
+    raw = fetch_json('https://holidays-jp.github.io/api/v1/date.json')
+    hol = {k: v for k, v in raw.items() if k >= ymd(today)}
+
+    def off(d):
+        if d.weekday() >= 5 or ymd(d) in hol:
+            return True
+        return (d.month == 12 and d.day >= 29) or (d.month == 1 and d.day <= 3)  # 年末年始
+
+    runs, d, end = [], today, today + timedelta(days=75)
+    while d <= end:
+        if off(d):
+            s = d
+            while off(d + timedelta(days=1)):
+                d += timedelta(days=1)
+            n = (d - s).days + 1
+            if n >= 3:
+                names = sorted({hol[ymd(s + timedelta(days=i))] for i in range(n) if ymd(s + timedelta(days=i)) in hol})
+                runs.append({'start': ymd(s), 'end': ymd(d), 'days': n, 'names': names})
+        d += timedelta(days=1)
+    upcoming = [{'date': k, 'name': v} for k, v in sorted(hol.items())][:8]
+    return upcoming, runs
+
+
+# ── ニュース ──
+def geotag(text):
+    for name, pos in JP_PLACES:
+        if name in text:
+            return {'scope': 'japan' if name in ('東京', '大阪', '京都', '名古屋', '福岡', '札幌', '北海道', '沖縄', '仙台',
+                                                 '横浜', '千葉', 'さいたま', '埼玉', '渋谷', '新宿') else 'local',
+                    'place': name, 'lat': pos[0], 'lng': pos[1]}
+    for pat, flag, pos in WORLD_PLACES:
+        if re.search(pat, text):
+            return {'scope': 'japan' if flag == 'jp' else 'world', 'place': flag, 'flag': flag, 'lat': pos[0], 'lng': pos[1]}
+    return None
+
+
+def get_news(lang, query, limit=6):
+    hl = {'ja': 'hl=ja&gl=JP&ceid=JP:ja', 'en': 'hl=en-US&gl=US&ceid=US:en'}[lang]
+    url = f'https://news.google.com/rss/search?q={urllib.parse.quote(query + " when:14d")}&{hl}'
+    root = ET.fromstring(fetch(url))
+    items = []
+    for it in root.iter('item'):
+        title = (it.findtext('title') or '').strip()
+        src = (it.findtext('source') or '').strip()
+        if src and title.endswith(' - ' + src):
+            title = title[: -len(src) - 3]
+        try:
+            pub = parsedate_to_datetime(it.findtext('pubDate')).astimezone(JST)
+        except Exception:
+            pub = None
+        items.append({'title': title, 'url': it.findtext('link') or '', 'source': src,
+                      'date': pub.strftime('%Y-%m-%d') if pub else '', 'lang': lang})
+        if len(items) >= limit:
+            break
+    return items
+
+
+# ── シグナル生成 ──
+def build_signals(today, fx, weather, holidays, runs, news):
+    S = []
+
+    def add(**kw):
+        kw.setdefault('priority', 5)
+        kw['id'] = f"s{len(S) + 1}"
+        S.append(kw)
+
+    # 為替 → SERIE（インバウンド）
+    for f in fx:
+        c = f['chg30']
+        tone = 'up' if c >= 1 else ('down' if c <= -1 else 'info')
+        unit = '100' if f['code'] in ('KRW',) else '1'
+        val = f['jpy'] * (100 if unit == '100' else 1)
+        head = '円安' if c >= 1 else ('円高' if c <= -1 else '横ばい')
+        add(biz='serie', scope='world', lat=f['lat'], lng=f['lng'], flag=f['flag'], place=f['name'],
+            kind='fx', tone=tone, label=f"{f['name']} {unit}{f['code']}",
+            value=f"¥{val:,.2f}  {head} {c:+.1f}%",
+            detail=f"30日前比 {c:+.1f}%（{f['asOf']} 時点）。円安ほど{f['name']}からの旅行者にとって日本が割安になります。",
+            action=('海外OTA向け料金を上げ気味に。英語ページの露出を強化' if tone == 'up'
+                    else '割安感が弱まるので、早割・連泊割で価格の魅力を補う' if tone == 'down'
+                    else '大きな変化なし。通常どおり'),
+            priority=(9 if f['code'] == 'USD' else 7 if abs(c) >= 2 else 3))
+
+    # 連休 → SERIE 料金 / パンダ 出店
+    if runs:
+        r = runs[0]
+        s, e = date.fromisoformat(r['start']), date.fromisoformat(r['end'])
+        name = '・'.join(r['names']) or '連休'
+        until = (s - today).days
+        add(biz='serie', scope='japan', lat=TOKYO[0], lng=TOKYO[1], flag='jp', place='日本',
+            kind='holiday', tone='warn', label=f'次の連休まで{until}日',
+            value=f"{md(s)}〜{md(e)}  {r['days']}連休",
+            detail=f"{name}。首都圏からの国内客が動く期間です。",
+            action='連休中は料金を+20〜30%、最低2泊に。直前割は出さない', priority=9)
+        add(biz='panda', scope='japan', lat=TOKYO[0] - 0.25, lng=TOKYO[1] + 0.35, flag='jp', place='首都圏',
+            kind='holiday', tone='warn', label='連休イベント',
+            value=f"{md(s)}〜{md(e)} 出店チャンス",
+            detail=f"{r['days']}連休。各地でイベント・マルシェが増える期間です。",
+            action='連休中のイベント出店枠を今週中に確認・申込', priority=6)
+
+    # 天気 → パンダ（屋外販売）/ SERIE（雪）
+    wk = [w for w in weather if date.fromisoformat(w['date']).weekday() >= 5]
+    if wk:
+        txt = ' '.join(f"{WD[date.fromisoformat(w['date']).weekday()]}{w['outdoor']}" for w in wk)
+        best = min(wk, key=lambda w: w['pop'])
+        good = any(w['outdoor'] == '◎' for w in wk)
+        add(biz='panda', scope='local', lat=NASU[0] - 0.05, lng=NASU[1] - 0.13, flag='jp', place='那須塩原',
+            kind='weather', tone='up' if good else 'warn', label='今週末の出店天気',
+            value=f"{txt}",
+            detail=' / '.join(f"{md(date.fromisoformat(w['date']))} {w['label']} 降水{w['pop']}% {w['tmax']:.0f}℃" for w in wk),
+            action=(f"{md(date.fromisoformat(best['date']))}({WD[date.fromisoformat(best['date']).weekday()]})の屋外出店を優先"
+                    if good else '屋根付き・屋内会場を優先。雨天中止の連絡先を確認'), priority=8)
+    snow = sum(w['snow'] for w in weather)
+    cold = min(w['tmin'] for w in weather)
+    if snow >= 1:
+        add(biz='serie', scope='local', lat=KUROISO[0] + 0.06, lng=KUROISO[1] + 0.05, flag='jp', place='那須',
+            kind='weather', tone='info', label='降雪予報（7日間）', value=f"積雪 計{snow:.0f}cm",
+            detail='那須・塩原エリアに雪の予報。スキー客と、雪道を避けたいキャンセルの両方が起きます。',
+            action='スキー場アクセス・スタッドレス案内を予約者に送る', priority=7)
+    elif cold <= -3:
+        add(biz='panda', scope='local', lat=NASU[0] + 0.1, lng=NASU[1] - 0.2, flag='jp', place='那須塩原',
+            kind='weather', tone='info', label='冷え込み', value=f"最低 {cold:.0f}℃",
+            detail='朝晩の冷え込みが強い週。', action='「焼きたて・あったか」を看板とSNSで強調', priority=4)
+
+    # 季節の打ち手
+    m = today.month
+    for biz, pos, place in (('serie', KUROISO, '黒磯'), ('larva', OTAWARA, '大田原'), ('panda', NASU, '那須塩原')):
+        t, a = SEASON[biz][m]
+        add(biz=biz, scope='local', lat=pos[0], lng=pos[1], flag='jp', place=place, kind='season', tone='info',
+            label=f'{m}月のシーズン', value=t, detail=a, action=a, priority=6 if biz == 'larva' else 4)
+    nm = m % 12 + 1
+    t, a = SEASON['larva'][nm]
+    add(biz='larva', scope='local', lat=OTAWARA[0] - 0.06, lng=OTAWARA[1] + 0.12, flag='jp', place='大田原',
+        kind='season', tone='warn', label=f'来月（{nm}月）に備える', value=t, detail=a,
+        action=f'{nm}月の「{t}」に向けて今月中に告知を開始', priority=8)
+
+    # ニュース → 位置が分かるものは地図に
+    seen = set()
+    for biz, items in news.items():
+        for n in items:
+            g = geotag(n['title'])
+            key = n['title'][:30]
+            if not g or key in seen:
+                continue
+            seen.add(key)
+            add(biz=biz, scope=g['scope'], lat=g['lat'], lng=g['lng'], flag=g.get('flag', 'jp'), place=g['place'],
+                kind='news', tone='info', label=f"ニュース・{n['source'] or g['place']}", value=n['title'],
+                detail=f"{n['date']} {n['source']}", url=n['url'], priority=2)
+    return S
+
+
+def main():
+    today = datetime.now(JST).date()
+    print(f'🌏 マーケットインテル収集中… {today}')
+    errors = []
+
+    def safe(name, fn, default):
+        try:
+            v = fn()
+            print(f'  ✓ {name}')
+            return v
+        except Exception as e:  # 1つ失敗しても他は出す
+            print(f'  ✗ {name}: {e}', file=sys.stderr)
+            errors.append(f'{name}: {e}')
+            return default
+
+    fx = safe('為替', lambda: get_fx(today), [])
+    weather = safe('天気', get_weather, [])
+    holidays, runs = safe('祝日', lambda: get_holidays(today), ([], []))
+    news = {}
+    for biz, qs in NEWS_QUERIES.items():
+        items = []
+        for lang, q in qs:
+            items += safe(f'ニュース[{biz}] {q}', lambda: get_news(lang, q), [])
+        uniq, seen = [], set()
+        for n in sorted(items, key=lambda x: x['date'], reverse=True):
+            if n['title'] not in seen:
+                seen.add(n['title'])
+                uniq.append(n)
+        news[biz] = uniq[:12]
+
+    signals = build_signals(today, fx, weather, holidays, runs, news)
+
+    # 前回のデータが残っていて今回取れなかった項目は前回分を使う
+    prev = {}
+    if os.path.exists(OUT):
+        try:
+            with open(OUT, encoding='utf-8') as f:
+                prev = json.load(f)
+        except Exception:
+            prev = {}
+    data = {
+        'updated': datetime.now(JST).isoformat(timespec='minutes'),
+        'today': ymd(today),
+        'bases': [
+            {'biz': 'serie', 'name': 'Lodgers Bldg SERIE', 'place': '那須塩原市 黒磯', 'lat': KUROISO[0], 'lng': KUROISO[1]},
+            {'biz': 'larva', 'name': 'Honey LaRva 大田原', 'place': '大田原市', 'lat': OTAWARA[0], 'lng': OTAWARA[1]},
+            {'biz': 'larva', 'name': 'Honey LaRva 那須塩原', 'place': '那須塩原市', 'lat': NASU[0], 'lng': NASU[1]},
+            {'biz': 'panda', 'name': 'なんだパンダ（移動販売）', 'place': '栃木・東京', 'lat': NASU[0] - 0.02, 'lng': NASU[1] + 0.03},
+        ],
+        'fx': fx or prev.get('fx', []),
+        'weather': weather or prev.get('weather', []),
+        'holidays': holidays or prev.get('holidays', []),
+        'longWeekends': runs or prev.get('longWeekends', []),
+        'news': {k: (v or prev.get('news', {}).get(k, [])) for k, v in news.items()},
+        'signals': signals,
+        'errors': errors,
+        'sources': [
+            {'name': '為替: Frankfurter（欧州中央銀行 参照レート）', 'url': 'https://www.frankfurter.app/'},
+            {'name': '天気: Open-Meteo', 'url': 'https://open-meteo.com/'},
+            {'name': '祝日: 内閣府データ（holidays-jp）', 'url': 'https://holidays-jp.github.io/'},
+            {'name': 'ニュース: Google ニュース', 'url': 'https://news.google.com/'},
+        ],
+    }
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(OUT, 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+    print(f'✅ {len(signals)}件のシグナルを書き出しました → task-app/market-data.json')
+    if errors:
+        print(f'⚠️ 取得できなかった項目: {len(errors)}件')
+    try:
+        from activity_logger import log_activity
+        log_activity('market_agent', 'マーケットインテル更新', f'{len(signals)}件')
+    except Exception:
+        pass
+
+
+if __name__ == '__main__':
+    main()
