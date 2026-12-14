@@ -160,7 +160,7 @@
     .panel.third { grid-column: span 4; }
     .panel.two3 { grid-column: span 8; }
     .panel h3 { margin: 0 0 4px; font-size: 15px; display: flex; align-items: center; gap: 8px; }
-    .panel h3 .en { font-family: 'Oswald'; font-size: 11px; letter-spacing: .16em; color: var(--muted); font-weight: 500; }
+    .panel h3 .en { font-size: 11px; letter-spacing: .06em; color: var(--muted); font-weight: 500; }
     .panel .note { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
     .bz-tag { display: inline-block; font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 4px; background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); white-space: nowrap; }
     .actions { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
@@ -249,7 +249,7 @@
 
       <div class="hud-title">
         <div class="banner" id="banner">3事業 · <b>0</b> シグナル</div>
-        <div class="hud-sub" id="hudSub">THIS WEEK'S MARKET<small id="updated"></small></div>
+        <div class="hud-sub" id="hudSub">今週のマーケット<small id="updated"></small></div>
       </div>
 
       <div class="mobile-top">
@@ -280,35 +280,35 @@
     <main class="wrap">
       <div class="grid">
         <section class="panel two3">
-          <h3>今週のアクション <span class="en">ACTIONS</span></h3>
+          <h3>今週のアクション <span class="en">優先度順</span></h3>
           <p class="note">地図上のシグナルから、今週やるべきことを優先度順に並べています。タップで地図の場所へ移動します。</p>
           <ul class="actions" id="actions"></ul>
         </section>
         <section class="panel third">
-          <h3>次の連休 <span class="en">HOLIDAYS</span></h3>
+          <h3>次の連休 <span class="en">祝日・連休</span></h3>
           <p class="note">SERIEの料金・パンダの出店計画に。</p>
           <div id="holidays"></div>
         </section>
 
         <section class="panel">
-          <h3>為替ボード <span class="en">FX · JPY</span></h3>
+          <h3>為替ボード <span class="en">円相場</span></h3>
           <p class="note">1通貨あたりの円。<span style="color:var(--up)">緑＝円安</span>（その国の旅行者に日本が割安）、<span style="color:var(--down)">赤＝円高</span>。30日前比。</p>
           <table class="fx-table" id="fxTable"></table>
         </section>
         <section class="panel">
-          <h3>那須塩原 7日間の天気 <span class="en">WEATHER</span></h3>
+          <h3>那須塩原 7日間の天気 <span class="en">屋外出店の目安</span></h3>
           <p class="note">◎＝屋外出店に最適　△＝要注意　×＝屋内推奨。赤枠は土日。</p>
           <div class="wx" id="weather"></div>
           <div id="wxNote" class="note" style="margin:10px 0 0"></div>
         </section>
 
         <section class="panel">
-          <h3>SERIE 宿泊客の出身国 <span class="en">INBOUND · 12 MONTHS</span></h3>
+          <h3>SERIE 宿泊客の出身国 <span class="en">直近12か月</span></h3>
           <p class="note">経営ダッシュボードの宿泊記録（直近12か月・人数）。地球儀の光の線はここから描いています。</p>
           <div class="hbars" id="guestBars"></div>
         </section>
         <section class="panel">
-          <h3>ニュース <span class="en">NEWS · 14 DAYS</span></h3>
+          <h3>ニュース <span class="en">直近14日</span></h3>
           <div class="tabs" id="newsTabs"></div>
           <ul class="news" id="news"></ul>
         </section>
@@ -670,7 +670,7 @@
       const bizN = Object.values(state.biz).filter(Boolean).length;
       const label = { world: '世界', japan: '日本', local: '那須・栃木' }[state.view];
       $('banner').innerHTML = `${bizN}事業 · <b>${n}</b> シグナル`;
-      $('hudSub').firstChild.textContent = `${label}のマーケット ・ THIS WEEK`;
+      $('hudSub').firstChild.textContent = `${label}のマーケット ・ 今週`;
       const u = state.data.updated ? new Date(state.data.updated) : null;
       $('updated').textContent = u ? `更新 ${u.getMonth()+1}/${u.getDate()} ${String(u.getHours()).padStart(2,'0')}:${String(u.getMinutes()).padStart(2,'0')}` : '';
       const err = (state.data.errors || []).length;
@@ -748,7 +748,7 @@
       $('newsTabs').innerHTML = Object.entries(BIZ).map(([k, b]) => `<button data-k="${k}" style="--c:${b.color}" class="${state.newsTab === k ? 'on' : ''}">${esc(b.full)}</button>`).join('');
       document.querySelectorAll('#newsTabs button').forEach(b => b.addEventListener('click', () => { state.newsTab = b.dataset.k; renderNews(); }));
       const list = (state.data.news || {})[state.newsTab] || [];
-      $('news').innerHTML = list.length ? list.slice(0, 8).map(n => `<li><a href="${esc(n.url)}" target="_blank" rel="noopener">${n.lang === 'en' ? '🌐 ' : ''}${esc(n.title)}</a>
+      $('news').innerHTML = list.length ? list.slice(0, 8).map(n => `<li><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a>
         <div class="meta">${esc(n.date)}　${esc(n.source)}</div></li>`).join('') : '<li class="empty">ニュースはありません</li>';
     }
     function renderGuests() {
