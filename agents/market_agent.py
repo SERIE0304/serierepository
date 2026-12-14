@@ -17,6 +17,7 @@ import os
 import re
 import sys
 import urllib.parse
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
@@ -185,10 +186,17 @@ SEASON = {
 }
 
 
-def fetch(url, timeout=20, accept=None):
+def fetch(url, timeout=20, accept=None, tries=3):
+    import time
     req = urllib.request.Request(url, headers={**UA, **({'Accept': accept} if accept else {})})
-    with urllib.request.urlopen(req, timeout=timeout) as res:
-        return res.read()
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as res:
+                return res.read()
+        except urllib.error.HTTPError as e:   # 混雑（429/503）は少し待って再試行
+            if e.code not in (429, 500, 502, 503) or i == tries - 1:
+                raise
+            time.sleep(5 * (i + 1))
 
 
 def fetch_json(url):
