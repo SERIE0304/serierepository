@@ -114,6 +114,12 @@
     .mk .dot::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 2px solid var(--c); opacity: 0; animation: ping 2.4s ease-out infinite; }
     .mk.small .dot { left: -4px; top: -4px; width: 8px; height: 8px; }
     .mk.small .dot::after { animation: none; }
+    .mk.rival { --c: #c9d3e6 !important; }
+    .mk.rival .dot { width: 10px; height: 10px; left: -5px; top: -5px; background: #0b1020; border: 2.5px solid #c9d3e6; box-shadow: 0 0 0 2px rgba(246,185,26,.55); }
+    .mk.rival .dot::after { animation: none; }
+    .mk.rival[data-warn] .dot { border-color: var(--down); box-shadow: 0 0 0 2px rgba(255,107,107,.5), 0 0 12px var(--down); }
+    .mk.rival[data-warn] .dot::after { animation: ping 2.4s ease-out infinite; border-color: var(--down); }
+    .mk.rival .card .ico { background: #c9d3e6; }
     .mk.venue .dot { border-radius: 3px; transform: rotate(45deg); background: #1a0610; border: 2.5px solid var(--c); }
     .mk.venue .dot::after { animation: none; }
     .mk.venue.open .dot { background: var(--c); }
@@ -218,6 +224,7 @@
     .venue-card .vb { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
     .venue-card .vb a, .venue-card .vb button { font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: rgba(255,255,255,.04); text-decoration: none; cursor: pointer; color: var(--ink); }
     .venue-card .vb .tel { border-color: var(--panda); color: var(--panda); }
+    button.mini { font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line); background: rgba(255,255,255,.04); cursor: pointer; }
     .top-badge { display: inline-block; font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 4px; background: var(--panda); color: #fff; margin-left: 6px; vertical-align: 1px; }
     @media (max-width: 900px) {
       .panel, .panel.third, .panel.two3 { grid-column: span 12; }
@@ -333,6 +340,12 @@
           <div class="venues" id="venues"></div>
         </section>
 
+        <section class="panel wide">
+          <h3>競合ジム chocoZAP <span class="en">○ 地図の白い丸</span></h3>
+          <p class="note" id="rivalNote"></p>
+          <table class="fx-table" id="rivals"></table>
+        </section>
+
         <section class="panel">
           <h3>SERIE 宿泊客の出身国 <span class="en">直近12か月</span></h3>
           <p class="note">経営ダッシュボードの宿泊記録（直近12か月・人数）。地球儀の光の線はここから描いています。</p>
@@ -378,6 +391,7 @@
       weather: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 0-9h-1.3A7 7 0 1 0 4 15.3"/><path d="M8 19h9.5"/></svg>',
       season: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.9L22 9.3l-5.5 4.7L18.2 21 12 17.3 5.8 21l1.7-7L2 9.3l7.1-.4z"/></svg>',
       venue: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8M10 21v-5h4v5"/></svg>',
+      rival: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>',
       news: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></svg>',
     };
     // 宿泊記録の国名 → 座標・国旗
@@ -478,9 +492,10 @@
     }
     function markerEl(s, dir) {
       const el = document.createElement('div');
-      el.className = 'mk' + (s.kind === 'news' ? ' small' : '') + (s.kind === 'venue' ? ' venue' : '');
+      el.className = 'mk' + (s.kind === 'news' ? ' small' : '') + (s.kind === 'venue' ? ' venue' : '') + (s.kind === 'rival' ? ' rival' : '');
       el.dataset.id = s.id; el.dataset.dir = dir || 'ne';
       if (s.kind === 'venue' && s.priority >= 8) el.dataset.top = '1';
+      if (s.kind === 'rival' && s.tone === 'warn') el.dataset.warn = '1';
       el.style.setProperty('--c', BIZ[s.biz].color);
       el.innerHTML = `<span class="dot" title="${esc(s.label)}"></span><span class="lead"></span>
         <div class="card"><div class="card-in">
@@ -520,6 +535,7 @@
           rects.forEach(q => { const ox = Math.max(0, Math.min(r.x + r.w, q.x + q.w) - Math.max(r.x, q.x)); const oy = Math.max(0, Math.min(r.y + r.h, q.y + q.h) - Math.max(r.y, q.y)); score += ox * oy; });
           if (r.x < 8 || r.x + r.w > W - 8) score += 20000;
           if (r.y < 90 || r.y + r.h > H - 10) score += 12000;
+          if (r.y < 165 && r.x + r.w > W - 420) score += 12000;   // 右上の操作ボタンを避ける
           if (d === 'ne') score -= 1;
           if (score < bestScore) { bestScore = score; best = d; }
         }
@@ -719,7 +735,22 @@
     }
 
     // ── 下のパネル ──
-    function renderPanels() { renderActions(); renderFx(); renderWeather(); renderHolidays(); renderNews(); renderGuests(); renderVenues(); renderSources(); }
+    function renderPanels() { renderActions(); renderFx(); renderWeather(); renderHolidays(); renderNews(); renderGuests(); renderVenues(); renderRivals(); renderSources(); }
+    function renderRivals() {
+      const r = state.data.rivals;
+      if (!r || !(r.stores || []).length) { $('rivalNote').textContent = 'chocoZAPの店舗データがありません'; $('rivals').innerHTML = ''; return; }
+      const sig = Object.fromEntries((state.data.signals || []).filter(s => s.kind === 'rival').map(s => [s.value.replace(/（.*$/, ''), s]));
+      $('rivalNote').textContent = `那須塩原から${r.radiusKm}km以内のchocoZAP ${r.stores.length}店（栃木県内は計${r.totalTochigi}店）。距離は近いほうのLaRva店舗からの直線距離${state.data.larvaApprox ? '（LaRvaの店舗位置は市の中心付近の仮位置のため目安）' : ''}。`;
+      $('rivals').innerHTML = `<tr style="color:var(--muted);font-size:11.5px"><td>店舗</td><td>住所</td><td>LaRvaから</td><td>開店日</td><td></td></tr>` + r.stores.map(x => {
+        const s = sig[x.name];
+        const op = x.opening ? md(x.opening) + (x.opening.slice(0, 4) !== (state.data.today || '').slice(0, 4) ? ` (${x.opening.slice(0, 4)})` : '') : '—';
+        return `<tr><td style="font-weight:700">${esc(x.name)}${x.upcoming ? ' <span class="top-badge">開店予定</span>' : s && s.tone === 'warn' ? ' <span class="top-badge">最近オープン</span>' : ''}</td>
+          <td style="text-align:left;color:var(--ink-2);font-size:12px">${esc(x.address)}</td>
+          <td class="num" style="text-align:right">${esc(x.nearLarva)}店 ${x.distKm}km</td><td class="num" style="text-align:right">${op}</td>
+          <td style="text-align:right">${s ? `<button class="mini" data-id="${s.id}">地図</button>` : ''}</td></tr>`;
+      }).join('');
+      document.querySelectorAll('#rivals button[data-id]').forEach(b => b.addEventListener('click', () => focusSignal(b.dataset.id)));
+    }
     function renderVenues() {
       const vs = (state.data.signals || []).filter(s => s.kind === 'venue').sort((a, b) => b.priority - a.priority || b.stars - a.stars);
       $('venueNote').textContent = vs.length

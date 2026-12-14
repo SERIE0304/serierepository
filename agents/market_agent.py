@@ -147,14 +147,14 @@ SEASON = {
 }
 
 
-def fetch(url, timeout=20):
-    req = urllib.request.Request(url, headers=UA)
+def fetch(url, timeout=20, accept=None):
+    req = urllib.request.Request(url, headers={**UA, **({'Accept': accept} if accept else {})})
     with urllib.request.urlopen(req, timeout=timeout) as res:
         return res.read()
 
 
 def fetch_json(url):
-    return json.loads(fetch(url).decode('utf-8'))
+    return json.loads(fetch(url, accept='application/json').decode('utf-8'))
 
 
 def ymd(d):
@@ -376,8 +376,56 @@ def get_venues():
     return [v for v in venues if 'lat' in v], generated
 
 
+# ── 競合ジム chocoZAP（公式サイトの店舗検索データ）──
+CHOCOZAP_API = 'https://api.public.chococore.chocozap.jp/v1/studios?prefecture_id={pref}&page={page}&per_page=100'
+CHOCOZAP_PREFS = (9, 7)          # 栃木県・福島県
+CHOCOZAP_RADIUS_KM = 45          # 那須塩原からこの距離以内を地図に出す
+LARVA_STORES = (('大田原', OTAWARA), ('那須塩原', NASU))
+LARVA_APPROX = True             # LaRva の座標は市の中心付近の仮位置（正確な住所が分かったら直す）
+
+
+def km(a, b):
+    import math
+    la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 6371 * 2 * math.asin(math.sqrt(h))
+
+
+def get_chocozap(today):
+    stores, total_tochigi = [], 0
+    for pref in CHOCOZAP_PREFS:
+        page = 1
+        while True:
+            d = fetch_json(CHOCOZAP_API.format(pref=pref, page=page))
+            for st in d.get('studios', []):
+                pr = st.get('studio_profile') or {}
+                op = st.get('studio_operation') or {}
+                if pr.get('latitude') is None:
+                    continue
+                if pref == 9:
+                    total_tochigi += 1
+                pos = (pr['latitude'], pr['longitude'])
+                if km(pos, NASU) > CHOCOZAP_RADIUS_KM:
+                    continue
+                near = min(((n, km(pos, p)) for n, p in LARVA_STORES), key=lambda x: x[1])
+                opening = (op.get('grand_opening_at') or '')[:10]
+                stores.append({
+                    'name': pr.get('name', ''), 'address': pr.get('address', ''), 'access': pr.get('access', ''),
+                    'lat': round(pos[0], 5), 'lng': round(pos[1], 5), 'opening': opening,
+                    'upcoming': bool(opening) and opening > ymd(today),
+                    'alwaysOpen': bool(op.get('always_open')),
+                    'nearLarva': near[0], 'distKm': round(near[1], 1),
+                })
+            pg = d.get('pagination') or {}
+            if page * pg.get('per_page', 100) >= pg.get('total_count', 0):
+                break
+            page += 1
+    stores.sort(key=lambda x: x['distKm'])
+    return {'stores': stores, 'totalTochigi': total_tochigi, 'radiusKm': CHOCOZAP_RADIUS_KM}
+
+
 # ── シグナル生成 ──
-def build_signals(today, fx, weather, holidays, runs, news, venues=()):
+def build_signals(today, fx, weather, holidays, runs, news, venues=(), rivals=None):
     S = []
 
     def add(**kw):
@@ -465,6 +513,26 @@ def build_signals(today, fx, weather, holidays, runs, news, venues=()):
                     else f"{v['name']}に出店相談" if v.get('top') else ''),
             tel=v['tel'], url=v['url'], priority=8 if v.get('top') else 1)
 
+    # 競合ジム chocoZAP
+    if rivals and rivals.get('stores'):
+        for r in rivals['stores']:
+            soon = r['upcoming'] or (r['opening'] and (today - date.fromisoformat(r['opening'])).days <= 45)
+            add(biz='larva', scope='local', lat=r['lat'], lng=r['lng'], flag='jp', place=r['address'], kind='rival',
+                tone='warn' if soon else 'info',
+                label=('chocoZAP 新規オープン' if r['upcoming'] else 'chocoZAP 最近オープン' if soon else '競合 chocoZAP'),
+                value=f"{r['name']}" + (f"（{md(date.fromisoformat(r['opening']))} 開店）" if soon else ''),
+                detail=f"{r['address']}　LaRva {r['nearLarva']}店から約{r['distKm']}km{'（LaRvaの位置は仮）' if LARVA_APPROX else ''}。{r['access']}",
+                action=(f"chocoZAP {r['name']}の開店に合わせ、LaRva{r['nearLarva']}店の体験会・紹介キャンペーンを告知"
+                        if soon and r['distKm'] <= 15 else ''),
+                priority=8 if soon and r['distKm'] <= 15 else 3 if r['distKm'] <= 5 else 1)
+        close = [r for r in rivals['stores'] if r['distKm'] <= 10]
+        add(biz='larva', scope='local', lat=OTAWARA[0] + 0.05, lng=OTAWARA[1] - 0.16, flag='jp', place='大田原・那須塩原',
+            kind='rival', tone='info', label='競合 chocoZAP（LaRvaから10km以内）',
+            value=f"{len(close)}店　栃木県内 計{rivals['totalTochigi']}店",
+            detail='24時間・低価格のコンビニジム。' + '、'.join(f"{r['name']}（{r['nearLarva']}店から{r['distKm']}km）" for r in close[:6]),
+            action='「トレーナーが教える」「ボクシングで楽しく続く」をchocoZAPとの違いとして打ち出す',
+            priority=7)
+
     # ニュース → 位置が分かるものは地図に
     seen = set()
     for biz, items in news.items():
@@ -511,7 +579,13 @@ def main():
         news[biz] = uniq[:12]
 
     venues, venues_date = safe('パンダ営業候補地', get_venues, ([], ''))
-    signals = build_signals(today, fx, weather, holidays, runs, news, venues)
+    rivals = safe('競合ジム chocoZAP', lambda: get_chocozap(today), None)
+    if rivals is None and os.path.exists(OUT):
+        try:
+            rivals = json.load(open(OUT, encoding='utf-8')).get('rivals')
+        except Exception:
+            rivals = None
+    signals = build_signals(today, fx, weather, holidays, runs, news, venues, rivals)
 
     # 前回のデータが残っていて今回取れなかった項目は前回分を使う
     prev = {}
@@ -538,6 +612,8 @@ def main():
         'signals': signals,
         'venues': venues,
         'venuesDate': venues_date,
+        'rivals': rivals,
+        'larvaApprox': LARVA_APPROX,
         'errors': errors,
         'sources': [
             {'name': '為替: Frankfurter（欧州中央銀行 参照レート）', 'url': 'https://www.frankfurter.app/'},
@@ -545,6 +621,7 @@ def main():
             {'name': '祝日: 内閣府データ（holidays-jp）', 'url': 'https://holidays-jp.github.io/'},
             {'name': 'ニュース: Google ニュース', 'url': 'https://news.google.com/'},
             {'name': '候補地の位置: 国土地理院 住所検索', 'url': 'https://msearch.gsi.go.jp/'},
+            {'name': '競合ジム: chocoZAP 公式サイトの店舗検索', 'url': 'https://chocozap.jp/studios/search/area/9'},
         ],
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
