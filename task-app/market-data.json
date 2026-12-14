@@ -1,0 +1,1006 @@
+{
+ "updated": "2026-12-14T12:28+09:00",
+ "today": "2026-12-14",
+ "bases": [
+  {
+   "biz": "serie",
+   "name": "Lodgers Bldg SERIE",
+   "place": "那須塩原市 黒磯",
+   "lat": 37.027,
+   "lng": 140.057
+  },
+  {
+   "biz": "larva",
+   "name": "Honey LaRva 大田原",
+   "place": "大田原市",
+   "lat": 36.8713,
+   "lng": 140.0153
+  },
+  {
+   "biz": "larva",
+   "name": "Honey LaRva 那須塩原",
+   "place": "那須塩原市",
+   "lat": 36.9617,
+   "lng": 140.0461
+  },
+  {
+   "biz": "panda",
+   "name": "なんだパンダ（移動販売）",
+   "place": "栃木・東京",
+   "lat": 36.9417,
+   "lng": 140.0761
+  }
+ ],
+ "fx": [
+  {
+   "code": "USD",
+   "flag": "us",
+   "name": "アメリカ",
+   "lat": 39.0,
+   "lng": -98.0,
+   "jpy": 161.2,
+   "chg30": 1.01,
+   "asOf": "2026-12-11"
+  },
+  {
+   "code": "EUR",
+   "flag": "eu",
+   "name": "ユーロ圏",
+   "lat": 50.0,
+   "lng": 10.0,
+   "jpy": 174.42,
+   "chg30": -0.77,
+   "asOf": "2026-12-11"
+  },
+  {
+   "code": "GBP",
+   "flag": "gb",
+   "name": "イギリス",
+   "lat": 53.0,
+   "lng": -1.5,
+   "jpy": 208.87,
+   "chg30": -0.84,
+   "asOf": "2026-12-11"
+  },
+  {
+   "code": "AUD",
+   "flag": "au",
+   "name": "オーストラリア",
+   "lat": -25.0,
+   "lng": 134.0,
+   "jpy": 105.32,
+   "chg30": -2.33,
+   "asOf": "2026-12-11"
+  },
+  {
+   "code": "KRW",
+   "flag": "kr",
+   "name": "韓国",
+   "lat": 36.5,
+   "lng": 127.8,
+   "jpy": 0.1216,
+   "chg30": 1.72,
+   "asOf": "2026-12-11"
+  },
+  {
+   "code": "HKD",
+   "flag": "hk",
+   "name": "香港",
+   "lat": 22.3,
+   "lng": 114.2,
+   "jpy": 20.58,
+   "chg30": 1.19,
+   "asOf": "2026-12-11"
+  },
+  {
+   "code": "CNY",
+   "flag": "cn",
+   "name": "中国",
+   "lat": 35.0,
+   "lng": 104.0,
+   "jpy": 24.13,
+   "chg30": 0.79,
+   "asOf": "2026-12-11"
+  },
+  {
+   "code": "SGD",
+   "flag": "sg",
+   "name": "シンガポール",
+   "lat": 1.35,
+   "lng": 103.8,
+   "jpy": 124.37,
+   "chg30": 0.44,
+   "asOf": "2026-12-11"
+  },
+  {
+   "code": "THB",
+   "flag": "th",
+   "name": "タイ",
+   "lat": 15.0,
+   "lng": 101.0,
+   "jpy": 4.75,
+   "chg30": 0.79,
+   "asOf": "2026-12-11"
+  }
+ ],
+ "weather": [
+  {
+   "date": "2026-12-14",
+   "code": 61,
+   "label": "小雨",
+   "tmax": 4.7,
+   "tmin": 2.8,
+   "pop": 100,
+   "snow": 0,
+   "outdoor": "×"
+  },
+  {
+   "date": "2026-12-15",
+   "code": 2,
+   "label": "晴れ時々曇",
+   "tmax": 4.9,
+   "tmin": -0.7,
+   "pop": 2,
+   "snow": 0,
+   "outdoor": "◎"
+  },
+  {
+   "date": "2026-12-16",
+   "code": 1,
+   "label": "晴れ",
+   "tmax": 6.5,
+   "tmin": -2.2,
+   "pop": 7,
+   "snow": 0,
+   "outdoor": "◎"
+  },
+  {
+   "date": "2026-12-17",
+   "code": 81,
+   "label": "にわか雨",
+   "tmax": 8.3,
+   "tmin": -0.4,
+   "pop": 85,
+   "snow": 0,
+   "outdoor": "×"
+  },
+  {
+   "date": "2026-12-18",
+   "code": 3,
+   "label": "曇り",
+   "tmax": 13.1,
+   "tmin": 5.8,
+   "pop": 16,
+   "snow": 0,
+   "outdoor": "◎"
+  },
+  {
+   "date": "2026-12-19",
+   "code": 3,
+   "label": "曇り",
+   "tmax": 9.3,
+   "tmin": 3.1,
+   "pop": 38,
+   "snow": 0,
+   "outdoor": "△"
+  },
+  {
+   "date": "2026-12-20",
+   "code": 75,
+   "label": "大雪",
+   "tmax": 5.3,
+   "tmin": 0.6,
+   "pop": 98,
+   "snow": 13.16,
+   "outdoor": "×"
+  }
+ ],
+ "holidays": [
+  {
+   "date": "2027-01-01",
+   "name": "元日"
+  },
+  {
+   "date": "2027-01-11",
+   "name": "成人の日"
+  },
+  {
+   "date": "2027-02-11",
+   "name": "建国記念の日"
+  },
+  {
+   "date": "2027-02-23",
+   "name": "天皇誕生日"
+  },
+  {
+   "date": "2027-03-21",
+   "name": "春分の日"
+  },
+  {
+   "date": "2027-03-22",
+   "name": "春分の日 振替休日"
+  },
+  {
+   "date": "2027-04-29",
+   "name": "昭和の日"
+  },
+  {
+   "date": "2027-05-03",
+   "name": "憲法記念日"
+  }
+ ],
+ "longWeekends": [
+  {
+   "start": "2026-12-29",
+   "end": "2027-01-03",
+   "days": 6,
+   "names": [
+    "元日"
+   ]
+  },
+  {
+   "start": "2027-01-09",
+   "end": "2027-01-11",
+   "days": 3,
+   "names": [
+    "成人の日"
+   ]
+  }
+ ],
+ "news": {
+  "serie": [
+   {
+    "title": "栃木・那須の観光PRアイテムに「ガチャ」 ご当地キャラの木製グッズ 環境保全も貢献",
+    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9mUmw3eWZGNVlmdUFDbGRxblQ4TExVdXZUTjI2V0V1bU5QTTduRzZRcmRrY016M0E0LXZxYVBpT0kwN21pWjBqMDR5bGpSajJtSXM1bG1XdTB4am5HX183ejN6anBMeTJjZ1AtZC1YWkZ2YzRTSFE?oc=5",
+    "source": "産経ニュース",
+    "date": "2026-12-14",
+    "lang": "ja"
+   },
+   {
+    "title": "【観光トピック】那須町観光協会 観光客向け「会員パス」をリリース 再訪や町内周遊促進狙う",
+    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFAyOThfTWtQaXdHMkEzU21XV3JoTUZjcFg5bktIN21yOWxIYmFyVm83VHRudlJKZFRaS1E5bFoyYXFBdkJrb2VrVW13VXc0MjBYREx6Yg?oc=5",
+    "source": "観光経済新聞",
+    "date": "2026-12-12",
+    "lang": "ja"
+   },
+   {
+    "title": "高級品・ブランド品消費は一般訪日客の11倍。アメックスが明かす、高単価インバウンドの呼び込み方",
+    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE0wa2RPa25PNmRZZlphTWoxNWxMMHZza0NiU1d3a2V5YVVrLVUtYnUwR1ZHT3dFN3ZCQmFpU1huWmFEVnFSTnhFcVJweTdLWkhjMTlseXJGMnd1OTRwUDJLZ2NhOVpMUE9JU1lSWm5kTklPbkF4TmhGWlN6WWlvdw?oc=5",
+    "source": "Business Insider Japan",
+    "date": "2026-12-11",
+    "lang": "ja"
+   },
+   {
+    "title": "Incheon airport sets new annual int'l passenger record, eyes world's No. 2 spot",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1rWnFVbnBuTHBZRjBKNXFXVlNZZWxwdEh0TXZQWVdyaDRWei1HTEdidHlqMjNsdThPWHhBaS1sMkZmVlVsMmozcWVaanVGbFROZWh6OUJNa2FWZw?oc=5",
+    "source": "Japan Wire by Kyodo News",
+    "date": "2026-12-11",
+    "lang": "en"
+   },
+   {
+    "title": "Increasingly popular winter destination gets direct US flights after 42.7M visitor boom",
+    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE02RURHX2tSTEd4Z1g3MGp4aUZ2NWdDNlhpcUZkSnRIOTVFRUpYX3ZzYVMtRmxQVnhUejExV25pNWNJRFZGeTc0dzVFSmRxNE8yM3ZhY2tWS3RuRnJQOHlzRENIeTlCaG9uQ09ITnVKYUtnRnVBSGVKM0ln0gF_QVVfeXFMTXdPYlhiMWs3TWNEc2xEeW9sUVhKSXVabUpfZ0tXLWQ2cUs5MURiNV9DSzB3aUIwdWRISFlxbjljdjVhZnppckJadXdhVm9EdE1oR3RlWUdlQ0ZOMDY4c29mZEE0RHlWUDFIR0dzcnBhX3BzV2xRUjJ2MTdLbXc0Zw?oc=5",
+    "source": "KTVU",
+    "date": "2026-12-11",
+    "lang": "en"
+   },
+   {
+    "title": "Canadians may soon have to pay more than locals to get around popular Asian city",
+    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1TTXRad05tREdRVmZ3em5KNHZjYmVqRkZTcE5CWHpSMWQ1QmNfeDBfYXoxNlFpQllBWmswa1ExQnp6ZjA3OGttS2pZN0xKeFhXamI0RnRVSU52b0N3emFrUmJZYTBQclJZRHBmaTJHeFo5ajRkZ0R0Sg?oc=5",
+    "source": "Daily Hive",
+    "date": "2026-12-10",
+    "lang": "en"
+   },
+   {
+    "title": "「なす観光ナビ」を正式公開 観光情報と公共交通情報を一体化（BCN）",
+    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5vN1VEbElOdXlDX2k3NVNFRjZ5TUVBVzF6MWtkeXdiVHI4MDBIVnQzYWlzazZnYWZrMmxFVDRmTUstUXZtY3FROVpTR18waGhyWkUxV0JfODgxNUdWcUlaOW94S21HU01XbmZaRG56bkJLR1hwN2RGbmoxTElUNXc?oc=5",
+    "source": "Yahoo!ニュース",
+    "date": "2026-12-09",
+    "lang": "ja"
+   },
+   {
+    "title": "地域と共生 観光Ｗ受賞",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBoV2NKN0MyOXA2MlcxTjg4NlBfZk96OW1nN05kc3ZwZVRLNVN3RDlydnVBYVAyRk43UEZpc1h2aTNqTDdGRmpkdDZUMW5mZ0c3NFUzNUNzQ09Ybzg?oc=5",
+    "source": "下野新聞社",
+    "date": "2026-12-08",
+    "lang": "ja"
+   },
+   {
+    "title": "China is opening up to the world, 30 days at a time",
+    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPVHE1RXdYVlNRUmZZcF9UWURzckpIQkNKSGhHUlNLUExWTHRTVUloaGhzeW5oVmhmMzZPOUZxMnlMWWRoaWstdVNOQjg1MHVaZWVfVVhWMnh0bjUwUTJDdnhMZ0JtM25sZVFERDcwNDA1ZFlYcFJFTXBKU2ptajhmd2ozS2dINHdDQ1l5QXhqeFRNV1lCVVZVaA?oc=5",
+    "source": "The Economist",
+    "date": "2026-12-08",
+    "lang": "en"
+   },
+   {
+    "title": "那須塩原の観光移動がスマートに。バス・鉄道・観光スポットをつなぐ「なす観光ナビ」公開！",
+    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBMdHpGNVB2WnBzOERGdTh2Nk04WlEzelNqLU5qVXdSUkRyVVB3d3I4R3NXQnpiRk0xU040UEFEclFMRlp0S1JoZS1NWFB0aHFXdFJueWptaW5yaDlnbWtZTjVn?oc=5",
+    "source": "Excite エキサイト",
+    "date": "2026-12-07",
+    "lang": "ja"
+   },
+   {
+    "title": "【独自調査】2026年最新：外国人に人気のホテル・旅館ランキング［なんば・心斎橋編］1位は「アパホテル＆リゾート〈大阪なんば駅前タワー〉」！ #インバウンド #MEO",
+    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1MZ0dKXzlxcUNzZlM0Q1pWWDVUT1lXcXJnajFkM01NNDB6T1p5c2xBenNJcTV5NGY2YjF3ckxzZkxCUXBSV0VSVEdBRHRMWXJKT0oyWEFWODNaYkRVb0EzY3hlajdXNWlGcks4dTNwWFhnX2VxM3ZnOW14dw?oc=5",
+    "source": "産経ニュース",
+    "date": "2026-12-07",
+    "lang": "ja"
+   },
+   {
+    "title": "Yen's Slide Creates Two-Speed Tourism Market: Inbound Visitors Hit Monthly Record While Japanese Domestic Travel Cools",
+    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5zNy1XUjBJX1JXVzZfR3FPWWVJZmt6eTYxbnRCUmVJZEV2V2dCbE5fZnRTb2ZWb1p3SnRFUk94Ny05SGRoWmVGZ1BGNnluSUhJLWRUa1BCcnhWUXc4U3ZrMzRXR0pvLVE0SnBBbEhsTnE1LXhpWEE?oc=5",
+    "source": "BigGo Finance",
+    "date": "2026-12-05",
+    "lang": "en"
+   }
+  ],
+  "larva": [
+   {
+    "title": "Anytime Fitness Strikes Global Deal With Netflix",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPRzBIbVNkSllsQWhmY19rQU91N2FFREJqNmFYazg5Znk4cGdOcEtlcHFPbmc0SXQ3TlVwTEE1ZlczNnZOal9mbkZKTXF0amRqdE9Ccm1EbXhVQTRZUEhPYWZtd3pRQmRZRzJkeFctNWY2ZWhLX25xV0JmR1FSTmo5M3RVRDdGcHdhNVlUaFBSb3dNV25sUTFGTEFvcGVfakZyNnM5OHk2dlI0TGtYV2ZEcjFFT0gyUnQ0?oc=5",
+    "source": "Athletech News",
+    "date": "2026-12-10",
+    "lang": "en"
+   },
+   {
+    "title": "【ボクシング ショートインタビュー】宮崎をボクシングのメッカに　藤中周作会長が描く地域密着の夢",
+    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1Dck1JYTl0NnN4TjBUUzc3ZEtxbDhxeXNsaGVKWkFCa1ZQc2tfRVk1am9abE1YbGI2c0Jidl9LUEFJbTIxRWtrdDgyLUV0N05YNnpnYVdFUXdGZ0FleHcw0gFkQVVfeXFMT2c3SlF6dFdVUUN5OVBJRFlWS21TeDRwS0MtTUNJd3owZWFOVjJZUTZvczNGa0pIWVh1QzlNT3l4OVZER0VfR042UXRjRlNWWVV4b1VVSkV5NzhmOHRhSGlkLUM0Qg?oc=5",
+    "source": "ボクシングモバイル",
+    "date": "2026-12-08",
+    "lang": "ja"
+   },
+   {
+    "title": "NEXT☆LEVEL 12.6 岡山 倉敷スポーツ公園（結果）：アマキックボクシングNEXT☆LEVEL中四国 57",
+    "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1SS0RRUllxeUdWWjF1TlRqamIyUUtPRjV3V2FYMzRmX2pjWTZKX2ltMHhHOEYxLUxfSE5LX29sOTRNUzdjclJaNVRjakdwb0U5R1BmSndKMl9RU1kzdk1Sa1ltTQ?oc=5",
+    "source": "BOUTREVIEW",
+    "date": "2026-12-08",
+    "lang": "ja"
+   },
+   {
+    "title": "Los Campeones gym acquires Apple Valley property for 11th location",
+    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOelFvU0dzR180SXhfTHdBUXgzTi04TmJibVZrZ0hibEZlS0NEbVdzbVdKUnp4UkVsT2txSENScF9TYWlHVkNmbXZDMTE1RDRJX0h0WncyT0Q2amJXSENyWjNYbWtRT0MwU19iRnJlcThOMkJnZnNKVUVIUG5EdUdLbzhlbmJRR1gzS2UydlJyRW90QVhTNHc?oc=5",
+    "source": "The Business Journals",
+    "date": "2026-12-08",
+    "lang": "en"
+   },
+   {
+    "title": "【無料体験会12月13日（日）開始】「ZEAL BOXING FITNESS 方南町店」が2027年1月6日（水）グランドオープン！",
+    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1oY0lid1VxTDVscnJVTW5IVWwtclhxZG9pbC1veGdtMUY3RnZhUW43U210Yk9YNGd4SXNCclUybFhnV25sbENyaklrZ1h0T2JBcS10U1ZaYTRlNktfMEkweG0yNHNLWjJzd2c?oc=5",
+    "source": "PR TIMES",
+    "date": "2026-12-07",
+    "lang": "ja"
+   },
+   {
+    "title": "41歳の世界ランカー・中川健太が来年の世界獲りに意欲 新たな“ロールモデル”は老練ダニエル・サラゴサ",
+    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPeHZjTUpKd2dGUkJTZDRLSkJmaGFidXlfZUpISFVwWWUtWWkwLUtnbnAwUDlmQkp0MVVPSWhxdGlsbDY0eTJpdmMxQUJOWDhMRXI2U0FVOUowTzBqWTAtNXB4bXNfRW5VVVBTNjdYM2xORE5NaHprY0JrVHlBZjd0a194MTNIajBJ?oc=5",
+    "source": "Yahoo!ニュース",
+    "date": "2026-12-07",
+    "lang": "ja"
+   },
+   {
+    "title": "【ボクシング】初の世界戦実現へ…下町俊貴が前日計量をパス「明日はさらに集中する」 6日に米国でIBF世界挑戦者決定戦",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPcUxLcTMwQWlnWlFMWlF2VzczQmVvUm1wYV9VNTdhLTJWeUZBV3dDMVRIR2REeDhxdVo3YU5oajljOGVWeWpFR2dqVWctUGpQSkRFQVEtbm81Mmx0MVRkTXgwMUlaeWJBWmROYk1lTm95Y0JlRlQ0TkVnTXhybTVlUjU0VjVfY21xMmhhYk5GUmlweW80?oc=5",
+    "source": "サンスポ",
+    "date": "2026-12-05",
+    "lang": "ja"
+   },
+   {
+    "title": "Need a Gift for a Fitness Lover? Try One of These 45 Thoughtful Ideas",
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPemJxdGk3STZVdEFXNWs1U3N6WTIzSXczZENtbmRlcWFJai1PdFdpRmpxZEhBZzltdFQ5VjV6bFRQdkwyQjRKNXkxMHpCOEFQR2dCN185ZlRHaHRJdFRHVWhaa0dIbGRyN3Vwa0FtMDFoVHBqX3RCRkVIdjZ3bzBCU0RHa25zdw?oc=5",
+    "source": "Harper's BAZAAR",
+    "date": "2026-12-03",
+    "lang": "en"
+   },
+   {
+    "title": "帝拳とDAZNがパートナーシップ契約「DAZN Boxing Pass」中谷潤人がアンバサダー",
+    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9taXU5R2hENndTT2N0eGFoVTd0ZjVpOUhwWDZTaGdQazVFVk5RRTNncG5FOG1lNVpRb290NnZqUlluM0lacnFoMk12VXlmM252US0wUHBDRkJPbHEzcURGZEpHU0c3c3ViUEM5RnVSUm1sUkFlbWdj0gF_QVVfeXFMUDZ5Y3FobEZTUks1UDBDSzJaeF9GX3hVdnllb1daQldaMUhZNWdGS0p3ajFHWFBGMWg5YVh4dk1LS081eVB0czVPWlYyMzZsOFdBRHJibTN4eVNoekpZNERkczZBSkFvLVI1bmZKeG9hcVM5Z015b24zYmo5XzdXVQ?oc=5",
+    "source": "日刊スポーツ",
+    "date": "2026-12-01",
+    "lang": "ja"
+   }
+  ],
+  "panda": [
+   {
+    "title": "日向サンパークでクリスマスマーケット 6日間で117店出店、連夜花火も｜日向経済新聞",
+    "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE4zZThIQ2pUeDlvTUh5eHBNd2NreUN1cHNZd2Rjd0xOS2tPV21oYVp5TmFPWWwtbG44Rjlr?oc=5",
+    "source": "Howl.Link",
+    "date": "2026-12-14",
+    "lang": "ja"
+   },
+   {
+    "title": "キッチンカーのプラットフォーム「モビマル」を運営するシンクロ・フード、島根県松江市と災害時のキッチンカー派遣に関する防災協定を締結",
+    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA5TFZvYTJWM3ozZXNsd2hmcWVJVHcyV2lFcnVyZXlvOWNtUERHZXdXUHNlZldvbHJGLTk5MF9ZdGJ0VlJqUXh2TGxkZzVUdHFFaHk4WnJGUVc0WDNsRzNmaWlRc0ZIVG9Gc3c?oc=5",
+    "source": "PR TIMES",
+    "date": "2026-12-11",
+    "lang": "ja"
+   },
+   {
+    "title": "【那須塩原市】黒磯の街をキャンドルの灯りが彩ります。2026年12月12日に「キャンドルナイトvol.37」が開催されます。",
+    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNMXROYWo2bWdsVTNMQjBJX0p1c2F5VXV5eGpmVElkM2tZMGJ5SlNpQlBJQXMyWGtBMWZSNWNMdjZMb0c3c09JSk42Z0tDY3hONGdHV0ViS251V0hpUlVzSVpLUVpTZG9RU2pHNVl5eWhrNHdocUZzS05MZl9nZzhuaFBSbnc?oc=5",
+    "source": "地域ニュースサイト号外NET",
+    "date": "2026-12-11",
+    "lang": "ja"
+   },
+   {
+    "title": "KAZO環境フェスタ2027",
+    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1XTlFZcXRLdDhFSVl0S3I1dWg5MzJlSms3S3FLdl9ELWExSlpTRk1rU25nVHZfQ2pzUk00V3NCeVZ4YXE3dEx2S0JKNEJPOExYNFBiR2paYnpSRDRNOVJPTUp2VVlkTGc?oc=5",
+    "source": "加須市",
+    "date": "2026-12-11",
+    "lang": "ja"
+   },
+   {
+    "title": "錦糸公園とオリナスで「すみだキッズ春フェス」 開催に向け子ども店長募集",
+    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9Md3o0blVSd1EydUhHOHBpRTE4VEM1b01TVVdGV3I4OFJuUm5RZGktVHRXV3dGRjhlS1VCb0NTTWVRUTdublJ4dUduUW5NV2F6c0E?oc=5",
+    "source": "すみだ経済新聞",
+    "date": "2026-12-11",
+    "lang": "ja"
+   },
+   {
+    "title": "【栃木県イベント情報】高根沢の革工房も出店！食品ロスや古着のリユースを体験！12/12(土)・13(日)「GOOD CYCLE FES UTSUNOMIYA 2026」開催",
+    "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5CdW1vTDAwX3FsSl83dWE0MlZUYmFzT2VIMmxuenI5bC1CdkFqQW1xbzRENFZta1gtWnVlbFJ4QnVHT2JYQ01IelEzTHFub1BFNF9B?oc=5",
+    "source": "STRAIGHT PRESS",
+    "date": "2026-12-10",
+    "lang": "ja"
+   },
+   {
+    "title": "大道芸などイベント満喫",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBsTEdvQWFDWjRkOGU1U2ZzQmV1MHdvYlM4eVBKTE1HZkN5RU9DejJGY0RQMGJXamVzcTJZTXYxeFg0d3E2QXBxVnkyNGZzNnJ4MnV1a0pEX1Zocms?oc=5",
+    "source": "下野新聞社",
+    "date": "2026-12-10",
+    "lang": "ja"
+   },
+   {
+    "title": "栃木県の今週末のイベント《12月12日～13日》宇都宮蚤の市／グッドサイクルフェス／クラフトビール祭り",
+    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBqN1BsWjFmUWVyVmZmZTNyNzVGVHh6SU9sV2ZNZUhtTmV5OHoxWVRuVjlDNEM5NDFfcG9uVEVkdzRRZE9nemVTaHZJVDhkSXYw?oc=5",
+    "source": "きたかんナビ",
+    "date": "2026-12-10",
+    "lang": "ja"
+   },
+   {
+    "title": "【那須塩原市】黒磯駅が開業140周年。2026年12月12日に記念イベント開催。貴賓室の特別公開や懐かしの駅弁の販売も。",
+    "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5rNUkyRmxLSXRSYVFtR1dOeGxuNlFSTTNOVVJSaTJ2RFNTU1VNVzRfd0hYVThubnRyVzZTMlQydmp2dG5KV1lQd2NSeHVILXBYR1lRdnpuNV9JZTBJRkV2ZEhCUlQwaS10OVFYVExPbUJReHM?oc=5",
+    "source": "地域ニュースサイト号外NET",
+    "date": "2026-12-10",
+    "lang": "ja"
+   },
+   {
+    "title": "サンタの衣装着た100人がボウリング楽しむ 栃木 那須塩原",
+    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBvd2lYRlEyNi1nTUROaGRvWjdOa0JPX1NRTUhGY09uaDcxbDMyYlZRQTlqWWhqdm1QcnpoS2k4NkQwUmZ2WGIzbnQ5ZUd3U2t2dzAyb0dGdGJfRzFNb3U4?oc=5",
+    "source": "NHKニュース",
+    "date": "2026-12-08",
+    "lang": "ja"
+   },
+   {
+    "title": "色とりどりの光に包まれて 那須塩原・くるるでイルミネーション、来年2月まで",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5wcEo2dndkNFdneVIzZ3g1b0pOTHNnaDVIcHBSQ3VUeGRRbHNNdGZGUTAxb01IYmEtdmo3aUU3cXJGbG4zWTA2Y3lScWYxQXB3LUtVWGFNVVB1Ymc?oc=5",
+    "source": "下野新聞社",
+    "date": "2026-12-08",
+    "lang": "ja"
+   },
+   {
+    "title": "心躍るクリスマスを、WHATAWONで。12月19日・20日、冬のときめきを彩るマルシェ＆キッチンカー出店者募集！",
+    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1LRGpFc21HMC03emp1NmRwb0F3Ti1jaDJ6OHp0TlVqT2YzQXlILXd6WDNuNDA4clVZdHJraVRKVEJuYWxrbTJsYkR2ejE3bnJDbFZfdTh5M0NfcG1MRmFJRFlvTmZfU2RvWFE?oc=5",
+    "source": "PR TIMES",
+    "date": "2026-12-03",
+    "lang": "ja"
+   }
+  ]
+ },
+ "signals": [
+  {
+   "biz": "serie",
+   "scope": "world",
+   "lat": 39.0,
+   "lng": -98.0,
+   "flag": "us",
+   "place": "アメリカ",
+   "kind": "fx",
+   "tone": "up",
+   "label": "アメリカ 1USD",
+   "value": "¥161.20  円安 +1.0%",
+   "detail": "30日前比 +1.0%（2026-12-11 時点）。円安ほどアメリカからの旅行者にとって日本が割安になります。",
+   "action": "海外OTA向け料金を上げ気味に。英語ページの露出を強化",
+   "priority": 9,
+   "id": "s1"
+  },
+  {
+   "biz": "serie",
+   "scope": "world",
+   "lat": 50.0,
+   "lng": 10.0,
+   "flag": "eu",
+   "place": "ユーロ圏",
+   "kind": "fx",
+   "tone": "info",
+   "label": "ユーロ圏 1EUR",
+   "value": "¥174.42  横ばい -0.8%",
+   "detail": "30日前比 -0.8%（2026-12-11 時点）。円安ほどユーロ圏からの旅行者にとって日本が割安になります。",
+   "action": "大きな変化なし。通常どおり",
+   "priority": 3,
+   "id": "s2"
+  },
+  {
+   "biz": "serie",
+   "scope": "world",
+   "lat": 53.0,
+   "lng": -1.5,
+   "flag": "gb",
+   "place": "イギリス",
+   "kind": "fx",
+   "tone": "info",
+   "label": "イギリス 1GBP",
+   "value": "¥208.87  横ばい -0.8%",
+   "detail": "30日前比 -0.8%（2026-12-11 時点）。円安ほどイギリスからの旅行者にとって日本が割安になります。",
+   "action": "大きな変化なし。通常どおり",
+   "priority": 3,
+   "id": "s3"
+  },
+  {
+   "biz": "serie",
+   "scope": "world",
+   "lat": -25.0,
+   "lng": 134.0,
+   "flag": "au",
+   "place": "オーストラリア",
+   "kind": "fx",
+   "tone": "down",
+   "label": "オーストラリア 1AUD",
+   "value": "¥105.32  円高 -2.3%",
+   "detail": "30日前比 -2.3%（2026-12-11 時点）。円安ほどオーストラリアからの旅行者にとって日本が割安になります。",
+   "action": "割安感が弱まるので、早割・連泊割で価格の魅力を補う",
+   "priority": 7,
+   "id": "s4"
+  },
+  {
+   "biz": "serie",
+   "scope": "world",
+   "lat": 36.5,
+   "lng": 127.8,
+   "flag": "kr",
+   "place": "韓国",
+   "kind": "fx",
+   "tone": "up",
+   "label": "韓国 100KRW",
+   "value": "¥12.16  円安 +1.7%",
+   "detail": "30日前比 +1.7%（2026-12-11 時点）。円安ほど韓国からの旅行者にとって日本が割安になります。",
+   "action": "海外OTA向け料金を上げ気味に。英語ページの露出を強化",
+   "priority": 3,
+   "id": "s5"
+  },
+  {
+   "biz": "serie",
+   "scope": "world",
+   "lat": 22.3,
+   "lng": 114.2,
+   "flag": "hk",
+   "place": "香港",
+   "kind": "fx",
+   "tone": "up",
+   "label": "香港 1HKD",
+   "value": "¥20.58  円安 +1.2%",
+   "detail": "30日前比 +1.2%（2026-12-11 時点）。円安ほど香港からの旅行者にとって日本が割安になります。",
+   "action": "海外OTA向け料金を上げ気味に。英語ページの露出を強化",
+   "priority": 3,
+   "id": "s6"
+  },
+  {
+   "biz": "serie",
+   "scope": "world",
+   "lat": 35.0,
+   "lng": 104.0,
+   "flag": "cn",
+   "place": "中国",
+   "kind": "fx",
+   "tone": "info",
+   "label": "中国 1CNY",
+   "value": "¥24.13  横ばい +0.8%",
+   "detail": "30日前比 +0.8%（2026-12-11 時点）。円安ほど中国からの旅行者にとって日本が割安になります。",
+   "action": "大きな変化なし。通常どおり",
+   "priority": 3,
+   "id": "s7"
+  },
+  {
+   "biz": "serie",
+   "scope": "world",
+   "lat": 1.35,
+   "lng": 103.8,
+   "flag": "sg",
+   "place": "シンガポール",
+   "kind": "fx",
+   "tone": "info",
+   "label": "シンガポール 1SGD",
+   "value": "¥124.37  横ばい +0.4%",
+   "detail": "30日前比 +0.4%（2026-12-11 時点）。円安ほどシンガポールからの旅行者にとって日本が割安になります。",
+   "action": "大きな変化なし。通常どおり",
+   "priority": 3,
+   "id": "s8"
+  },
+  {
+   "biz": "serie",
+   "scope": "world",
+   "lat": 15.0,
+   "lng": 101.0,
+   "flag": "th",
+   "place": "タイ",
+   "kind": "fx",
+   "tone": "info",
+   "label": "タイ 1THB",
+   "value": "¥4.75  横ばい +0.8%",
+   "detail": "30日前比 +0.8%（2026-12-11 時点）。円安ほどタイからの旅行者にとって日本が割安になります。",
+   "action": "大きな変化なし。通常どおり",
+   "priority": 3,
+   "id": "s9"
+  },
+  {
+   "biz": "serie",
+   "scope": "japan",
+   "lat": 35.6812,
+   "lng": 139.7671,
+   "flag": "jp",
+   "place": "日本",
+   "kind": "holiday",
+   "tone": "warn",
+   "label": "次の連休まで15日",
+   "value": "12/29〜1/3  6連休",
+   "detail": "元日。首都圏からの国内客が動く期間です。",
+   "action": "連休中は料金を+20〜30%、最低2泊に。直前割は出さない",
+   "priority": 9,
+   "id": "s10"
+  },
+  {
+   "biz": "panda",
+   "scope": "japan",
+   "lat": 35.4312,
+   "lng": 140.1171,
+   "flag": "jp",
+   "place": "首都圏",
+   "kind": "holiday",
+   "tone": "warn",
+   "label": "連休イベント",
+   "value": "12/29〜1/3 出店チャンス",
+   "detail": "6連休。各地でイベント・マルシェが増える期間です。",
+   "action": "連休中のイベント出店枠を今週中に確認・申込",
+   "priority": 6,
+   "id": "s11"
+  },
+  {
+   "biz": "panda",
+   "scope": "local",
+   "lat": 36.9117,
+   "lng": 139.9161,
+   "flag": "jp",
+   "place": "那須塩原",
+   "kind": "weather",
+   "tone": "warn",
+   "label": "今週末の出店天気",
+   "value": "土△ 日×",
+   "detail": "12/19 曇り 降水38% 9℃ / 12/20 大雪 降水98% 5℃",
+   "action": "屋根付き・屋内会場を優先。雨天中止の連絡先を確認",
+   "priority": 8,
+   "id": "s12"
+  },
+  {
+   "biz": "serie",
+   "scope": "local",
+   "lat": 37.087,
+   "lng": 140.107,
+   "flag": "jp",
+   "place": "那須",
+   "kind": "weather",
+   "tone": "info",
+   "label": "降雪予報（7日間）",
+   "value": "積雪 計13cm",
+   "detail": "那須・塩原エリアに雪の予報。スキー客と、雪道を避けたいキャンセルの両方が起きます。",
+   "action": "スキー場アクセス・スタッドレス案内を予約者に送る",
+   "priority": 7,
+   "id": "s13"
+  },
+  {
+   "biz": "serie",
+   "scope": "local",
+   "lat": 37.027,
+   "lng": 140.057,
+   "flag": "jp",
+   "place": "黒磯",
+   "kind": "season",
+   "tone": "info",
+   "label": "12月のシーズン",
+   "value": "年末年始",
+   "detail": "年末年始は最高値。12月前半は閑散なので早割を",
+   "action": "年末年始は最高値。12月前半は閑散なので早割を",
+   "priority": 4,
+   "id": "s14"
+  },
+  {
+   "biz": "larva",
+   "scope": "local",
+   "lat": 36.8713,
+   "lng": 140.0153,
+   "flag": "jp",
+   "place": "大田原",
+   "kind": "season",
+   "tone": "info",
+   "label": "12月のシーズン",
+   "value": "年末",
+   "detail": "1月の入会ピークに向けて年内に告知と予約受付を開始",
+   "action": "1月の入会ピークに向けて年内に告知と予約受付を開始",
+   "priority": 6,
+   "id": "s15"
+  },
+  {
+   "biz": "panda",
+   "scope": "local",
+   "lat": 36.9617,
+   "lng": 140.0461,
+   "flag": "jp",
+   "place": "那須塩原",
+   "kind": "season",
+   "tone": "info",
+   "label": "12月のシーズン",
+   "value": "クリスマス・年末",
+   "detail": "クリスマスマーケット・年末イベント",
+   "action": "クリスマスマーケット・年末イベント",
+   "priority": 4,
+   "id": "s16"
+  },
+  {
+   "biz": "larva",
+   "scope": "local",
+   "lat": 36.811299999999996,
+   "lng": 140.1353,
+   "flag": "jp",
+   "place": "大田原",
+   "kind": "season",
+   "tone": "warn",
+   "label": "来月（1月）に備える",
+   "value": "新年の目標",
+   "detail": "1年でいちばん入会が多い月。体験無料キャンペーンを集中投下",
+   "action": "1月の「新年の目標」に向けて今月中に告知を開始",
+   "priority": 8,
+   "id": "s17"
+  },
+  {
+   "biz": "serie",
+   "scope": "local",
+   "lat": 37.02,
+   "lng": 140.12,
+   "flag": "jp",
+   "place": "那須",
+   "kind": "news",
+   "tone": "info",
+   "label": "ニュース・産経ニュース",
+   "value": "栃木・那須の観光PRアイテムに「ガチャ」 ご当地キャラの木製グッズ 環境保全も貢献",
+   "detail": "2026-12-14 産経ニュース",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9mUmw3eWZGNVlmdUFDbGRxblQ4TExVdXZUTjI2V0V1bU5QTTduRzZRcmRrY016M0E0LXZxYVBpT0kwN21pWjBqMDR5bGpSajJtSXM1bG1XdTB4am5HX183ejN6anBMeTJjZ1AtZC1YWkZ2YzRTSFE?oc=5",
+   "priority": 2,
+   "id": "s18"
+  },
+  {
+   "biz": "serie",
+   "scope": "local",
+   "lat": 37.02,
+   "lng": 140.12,
+   "flag": "jp",
+   "place": "那須",
+   "kind": "news",
+   "tone": "info",
+   "label": "ニュース・観光経済新聞",
+   "value": "【観光トピック】那須町観光協会 観光客向け「会員パス」をリリース 再訪や町内周遊促進狙う",
+   "detail": "2026-12-12 観光経済新聞",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFAyOThfTWtQaXdHMkEzU21XV3JoTUZjcFg5bktIN21yOWxIYmFyVm83VHRudlJKZFRaS1E5bFoyYXFBdkJrb2VrVW13VXc0MjBYREx6Yg?oc=5",
+   "priority": 2,
+   "id": "s19"
+  },
+  {
+   "biz": "serie",
+   "scope": "world",
+   "lat": 39.0,
+   "lng": -98.0,
+   "flag": "us",
+   "place": "us",
+   "kind": "news",
+   "tone": "info",
+   "label": "ニュース・KTVU",
+   "value": "Increasingly popular winter destination gets direct US flights after 42.7M visitor boom",
+   "detail": "2026-12-11 KTVU",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE02RURHX2tSTEd4Z1g3MGp4aUZ2NWdDNlhpcUZkSnRIOTVFRUpYX3ZzYVMtRmxQVnhUejExV25pNWNJRFZGeTc0dzVFSmRxNE8yM3ZhY2tWS3RuRnJQOHlzRENIeTlCaG9uQ09ITnVKYUtnRnVBSGVKM0ln0gF_QVVfeXFMTXdPYlhiMWs3TWNEc2xEeW9sUVhKSXVabUpfZ0tXLWQ2cUs5MURiNV9DSzB3aUIwdWRISFlxbjljdjVhZnppckJadXdhVm9EdE1oR3RlWUdlQ0ZOMDY4c29mZEE0RHlWUDFIR0dzcnBhX3BzV2xRUjJ2MTdLbXc0Zw?oc=5",
+   "priority": 2,
+   "id": "s20"
+  },
+  {
+   "biz": "serie",
+   "scope": "world",
+   "lat": 35.0,
+   "lng": 104.0,
+   "flag": "cn",
+   "place": "cn",
+   "kind": "news",
+   "tone": "info",
+   "label": "ニュース・The Economist",
+   "value": "China is opening up to the world, 30 days at a time",
+   "detail": "2026-12-08 The Economist",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPVHE1RXdYVlNRUmZZcF9UWURzckpIQkNKSGhHUlNLUExWTHRTVUloaGhzeW5oVmhmMzZPOUZxMnlMWWRoaWstdVNOQjg1MHVaZWVfVVhWMnh0bjUwUTJDdnhMZ0JtM25sZVFERDcwNDA1ZFlYcFJFTXBKU2ptajhmd2ozS2dINHdDQ1l5QXhqeFRNV1lCVVZVaA?oc=5",
+   "priority": 2,
+   "id": "s21"
+  },
+  {
+   "biz": "serie",
+   "scope": "local",
+   "lat": 36.9617,
+   "lng": 140.0461,
+   "flag": "jp",
+   "place": "那須塩原",
+   "kind": "news",
+   "tone": "info",
+   "label": "ニュース・Excite エキサイト",
+   "value": "那須塩原の観光移動がスマートに。バス・鉄道・観光スポットをつなぐ「なす観光ナビ」公開！",
+   "detail": "2026-12-07 Excite エキサイト",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBMdHpGNVB2WnBzOERGdTh2Nk04WlEzelNqLU5qVXdSUkRyVVB3d3I4R3NXQnpiRk0xU040UEFEclFMRlp0S1JoZS1NWFB0aHFXdFJueWptaW5yaDlnbWtZTjVn?oc=5",
+   "priority": 2,
+   "id": "s22"
+  },
+  {
+   "biz": "serie",
+   "scope": "japan",
+   "lat": 34.69,
+   "lng": 135.5,
+   "flag": "jp",
+   "place": "大阪",
+   "kind": "news",
+   "tone": "info",
+   "label": "ニュース・産経ニュース",
+   "value": "【独自調査】2026年最新：外国人に人気のホテル・旅館ランキング［なんば・心斎橋編］1位は「アパホテル＆リゾート〈大阪なんば駅前タワー〉」！ #インバウンド #MEO",
+   "detail": "2026-12-07 産経ニュース",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1MZ0dKXzlxcUNzZlM0Q1pWWDVUT1lXcXJnajFkM01NNDB6T1p5c2xBenNJcTV5NGY2YjF3ckxzZkxCUXBSV0VSVEdBRHRMWXJKT0oyWEFWODNaYkRVb0EzY3hlajdXNWlGcks4dTNwWFhnX2VxM3ZnOW14dw?oc=5",
+   "priority": 2,
+   "id": "s23"
+  },
+  {
+   "biz": "serie",
+   "scope": "japan",
+   "lat": 35.6812,
+   "lng": 139.7671,
+   "flag": "jp",
+   "place": "jp",
+   "kind": "news",
+   "tone": "info",
+   "label": "ニュース・BigGo Finance",
+   "value": "Yen's Slide Creates Two-Speed Tourism Market: Inbound Visitors Hit Monthly Record While Japanese Domestic Travel Cools",
+   "detail": "2026-12-05 BigGo Finance",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5zNy1XUjBJX1JXVzZfR3FPWWVJZmt6eTYxbnRCUmVJZEV2V2dCbE5fZnRTb2ZWb1p3SnRFUk94Ny05SGRoWmVGZ1BGNnluSUhJLWRUa1BCcnhWUXc4U3ZrMzRXR0pvLVE0SnBBbEhsTnE1LXhpWEE?oc=5",
+   "priority": 2,
+   "id": "s24"
+  },
+  {
+   "biz": "larva",
+   "scope": "world",
+   "lat": 39.0,
+   "lng": -98.0,
+   "flag": "us",
+   "place": "us",
+   "kind": "news",
+   "tone": "info",
+   "label": "ニュース・サンスポ",
+   "value": "【ボクシング】初の世界戦実現へ…下町俊貴が前日計量をパス「明日はさらに集中する」 6日に米国でIBF世界挑戦者決定戦",
+   "detail": "2026-12-05 サンスポ",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPcUxLcTMwQWlnWlFMWlF2VzczQmVvUm1wYV9VNTdhLTJWeUZBV3dDMVRIR2REeDhxdVo3YU5oajljOGVWeWpFR2dqVWctUGpQSkRFQVEtbm81Mmx0MVRkTXgwMUlaeWJBWmROYk1lTm95Y0JlRlQ0TkVnTXhybTVlUjU0VjVfY21xMmhhYk5GUmlweW80?oc=5",
+   "priority": 2,
+   "id": "s25"
+  },
+  {
+   "biz": "panda",
+   "scope": "local",
+   "lat": 37.027,
+   "lng": 140.057,
+   "flag": "jp",
+   "place": "黒磯",
+   "kind": "news",
+   "tone": "info",
+   "label": "ニュース・地域ニュースサイト号外NET",
+   "value": "【那須塩原市】黒磯の街をキャンドルの灯りが彩ります。2026年12月12日に「キャンドルナイトvol.37」が開催されます。",
+   "detail": "2026-12-11 地域ニュースサイト号外NET",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNMXROYWo2bWdsVTNMQjBJX0p1c2F5VXV5eGpmVElkM2tZMGJ5SlNpQlBJQXMyWGtBMWZSNWNMdjZMb0c3c09JSk42Z0tDY3hONGdHV0ViS251V0hpUlVzSVpLUVpTZG9RU2pHNVl5eWhrNHdocUZzS05MZl9nZzhuaFBSbnc?oc=5",
+   "priority": 2,
+   "id": "s26"
+  },
+  {
+   "biz": "panda",
+   "scope": "local",
+   "lat": 36.555,
+   "lng": 139.883,
+   "flag": "jp",
+   "place": "栃木",
+   "kind": "news",
+   "tone": "info",
+   "label": "ニュース・STRAIGHT PRESS",
+   "value": "【栃木県イベント情報】高根沢の革工房も出店！食品ロスや古着のリユースを体験！12/12(土)・13(日)「GOOD CYCLE FES UTSUNOMIYA 2026」開催",
+   "detail": "2026-12-10 STRAIGHT PRESS",
+   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5CdW1vTDAwX3FsSl83dWE0MlZUYmFzT2VIMmxuenI5bC1CdkFqQW1xbzRENFZta1gtWnVlbFJ4QnVHT2JYQ01IelEzTHFub1BFNF9B?oc=5",
+   "priority": 2,
+   "id": "s27"
+  },
+  {
+   "biz": "panda",
+   "scope": "local",
+   "lat": 36.555,
+   "lng": 139.883,
+   "flag": "jp",
+   "place": "宇都宮",
+   "kind": "news",
+   "tone": "info",
+   "label": "ニュース・きたかんナビ",
+   "value": "栃木県の今週末のイベント《12月12日～13日》宇都宮蚤の市／グッドサイクルフェス／クラフトビール祭り",
+   "detail": "2026-12-10 きたかんナビ",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBqN1BsWjFmUWVyVmZmZTNyNzVGVHh6SU9sV2ZNZUhtTmV5OHoxWVRuVjlDNEM5NDFfcG9uVEVkdzRRZE9nemVTaHZJVDhkSXYw?oc=5",
+   "priority": 2,
+   "id": "s28"
+  },
+  {
+   "biz": "panda",
+   "scope": "local",
+   "lat": 37.027,
+   "lng": 140.057,
+   "flag": "jp",
+   "place": "黒磯",
+   "kind": "news",
+   "tone": "info",
+   "label": "ニュース・地域ニュースサイト号外NET",
+   "value": "【那須塩原市】黒磯駅が開業140周年。2026年12月12日に記念イベント開催。貴賓室の特別公開や懐かしの駅弁の販売も。",
+   "detail": "2026-12-10 地域ニュースサイト号外NET",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5rNUkyRmxLSXRSYVFtR1dOeGxuNlFSTTNOVVJSaTJ2RFNTU1VNVzRfd0hYVThubnRyVzZTMlQydmp2dG5KV1lQd2NSeHVILXBYR1lRdnpuNV9JZTBJRkV2ZEhCUlQwaS10OVFYVExPbUJReHM?oc=5",
+   "priority": 2,
+   "id": "s29"
+  },
+  {
+   "biz": "panda",
+   "scope": "local",
+   "lat": 36.9617,
+   "lng": 140.0461,
+   "flag": "jp",
+   "place": "那須塩原",
+   "kind": "news",
+   "tone": "info",
+   "label": "ニュース・NHKニュース",
+   "value": "サンタの衣装着た100人がボウリング楽しむ 栃木 那須塩原",
+   "detail": "2026-12-08 NHKニュース",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBvd2lYRlEyNi1nTUROaGRvWjdOa0JPX1NRTUhGY09uaDcxbDMyYlZRQTlqWWhqdm1QcnpoS2k4NkQwUmZ2WGIzbnQ5ZUd3U2t2dzAyb0dGdGJfRzFNb3U4?oc=5",
+   "priority": 2,
+   "id": "s30"
+  },
+  {
+   "biz": "panda",
+   "scope": "local",
+   "lat": 36.9617,
+   "lng": 140.0461,
+   "flag": "jp",
+   "place": "那須塩原",
+   "kind": "news",
+   "tone": "info",
+   "label": "ニュース・下野新聞社",
+   "value": "色とりどりの光に包まれて 那須塩原・くるるでイルミネーション、来年2月まで",
+   "detail": "2026-12-08 下野新聞社",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5wcEo2dndkNFdneVIzZ3g1b0pOTHNnaDVIcHBSQ3VUeGRRbHNNdGZGUTAxb01IYmEtdmo3aUU3cXJGbG4zWTA2Y3lScWYxQXB3LUtVWGFNVVB1Ymc?oc=5",
+   "priority": 2,
+   "id": "s31"
+  }
+ ],
+ "errors": [],
+ "sources": [
+  {
+   "name": "為替: Frankfurter（欧州中央銀行 参照レート）",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "name": "天気: Open-Meteo",
+   "url": "https://open-meteo.com/"
+  },
+  {
+   "name": "祝日: 内閣府データ（holidays-jp）",
+   "url": "https://holidays-jp.github.io/"
+  },
+  {
+   "name": "ニュース: Google ニュース",
+   "url": "https://news.google.com/"
+  }
+ ]
+}
