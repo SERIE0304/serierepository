@@ -29,6 +29,7 @@ UA = {'User-Agent': 'Mozilla/5.0 (market-intel bot)'}
 # 拠点
 NASU = (36.9617, 140.0461)        # 那須塩原（SERIE・黒磯）
 KUROISO = (36.9731, 140.0555)     # 那須塩原市中央町3-12（SERIE・Honey LaRva 黒磯店）
+URA = (36.9731 - 0.004, 140.0555 + 0.004)   # レストラン Ura no kado（SERIEと同じ建物。地図で重ならないよう少しずらす）
 OTAWARA = (36.8697, 140.0255)     # Honey LaRva 大田原店（大田原市山の手1-7-7）
 TOKYO = (35.6812, 139.7671)
 
@@ -98,7 +99,30 @@ NEWS_QUERIES = {
         ('ja', '那須塩原 イベント OR 大田原 イベント OR 宇都宮 イベント'),
         ('ja', 'キッチンカー 出店募集 東京 OR マルシェ 出店者募集 東京'),
     ],
+    'ura': [
+        ('ja', '那須塩原 グルメ OR 黒磯 カフェ OR 黒磯 レストラン OR 那須 ランチ'),
+        ('ja', '黒磯 イベント OR 那須塩原 イベント OR 那須 イベント'),
+        ('ja', '外食 トレンド OR 飲食店 トレンド OR 外食産業'),
+    ],
 }
+
+# 食材の値動き（ニュースの見出しから「高騰」「値下がり」を数える）
+FOOD_QUERIES = [
+    '野菜 価格 高騰 OR 野菜 値下がり', 'コメ 価格 OR 米 価格', '卵 価格 OR 鶏卵 相場',
+    '牛肉 価格 OR 豚肉 価格 OR 鶏肉 価格', '鮮魚 価格 OR 魚 高騰 OR 水産物 価格', '食材 値上げ OR 食品 値上げ',
+]
+FOOD_ITEMS = [
+    ('野菜', r'野菜|キャベツ|白菜|レタス|トマト|玉ねぎ|タマネギ|大根|にんじん|ニンジン|じゃがいも|ジャガイモ|ねぎ|ネギ|きゅうり|ブロッコリー'),
+    ('米', r'(?<!欧)(?<!日)米(?!国|軍|政|大統領|株|中|紙)|コメ|新米'),
+    ('卵', r'卵|鶏卵|たまご'),
+    ('牛肉', r'牛肉|和牛'), ('豚肉', r'豚肉'), ('鶏肉', r'鶏肉|鶏もも|鶏むね|鶏モモ|鶏ムネ'),
+    ('魚介', r'鮮魚|魚|鮭|サケ|サンマ|ブリ|サバ|マグロ|カキ|ホタテ|エビ|カニ|水産'),
+    ('小麦・油', r'小麦|パスタ|食用油|油脂'),
+    ('乳製品', r'牛乳|バター|チーズ|乳製品'),
+    ('調味料', r'醤油|しょうゆ|味噌|みそ|砂糖|調味料'),
+]
+FOOD_UP = r'高騰|値上げ|値上がり|高値|上昇|最高値|品薄|不作|高止まり'
+FOOD_DOWN = r'値下げ|値下がり|下落|安値|安く|豊作|落ち着|価格低下|割安'
 
 # 月ごとの定番シーズン（各事業の打ち手）
 SEASON = {
@@ -143,6 +167,20 @@ SEASON = {
         10: ('秋祭りピーク', 'ハロウィン・収穫祭。キャラ商品が強い時期'),
         11: ('秋マルシェ', 'クリスマスマーケットの出店申込'),
         12: ('クリスマス・年末', 'クリスマスマーケット・年末イベント'),
+    },
+    'ura': {
+        1: ('新年会', '新年会の団体予約。少人数の「新年会プラン」を用意'),
+        2: ('閑散期', '平日限定メニュー・バレンタインのデザートで来店理由を作る'),
+        3: ('歓送迎会', '歓送迎会の予約受付。幹事向けの案内をSNS・店頭に'),
+        4: ('歓迎会・お花見', '歓迎会とお花見のテイクアウト'),
+        5: ('GW観光', 'GWは観光客が増える。SERIE宿泊客にも案内'),
+        6: ('梅雨の閑散期', '雨の日割・平日ランチ強化'),
+        7: ('夏休み観光', '家族連れ・観光客向けのメニュー表示（英語メニューも）'),
+        8: ('お盆・帰省', '帰省客の集まり・家族会の予約'),
+        9: ('秋の行楽', '旬の食材（新米・きのこ）フェア'),
+        10: ('紅葉観光', '紅葉の観光客。週末ランチの回転を上げる'),
+        11: ('忘年会予約', '忘年会の予約受付をスタート。早割で枠を埋める'),
+        12: ('忘年会・クリスマス', '忘年会・クリスマスのコース。年末年始の営業日を告知'),
     },
 }
 
@@ -424,8 +462,37 @@ def get_chocozap(today):
     return {'stores': stores, 'totalTochigi': total_tochigi, 'radiusKm': CHOCOZAP_RADIUS_KM}
 
 
+def get_food_prices():
+    items = []
+    for q in FOOD_QUERIES:
+        try:
+            items += get_news('ja', q, limit=12)
+        except Exception as e:
+            print(f'  ✗ 食材ニュース {q}: {e}', file=sys.stderr)
+    seen, uniq = set(), []
+    for n in items:
+        if n['title'] not in seen:
+            seen.add(n['title'])
+            uniq.append(n)
+    out = []
+    for name, pat in FOOD_ITEMS:
+        # 見出しを句読点で区切り、その食材と「高騰／値下がり」が同じ区切りに出たものだけ数える
+        def segs(t):
+            return [x for x in re.split(r'[、。，,!！?？…「」『』【】()（）\s／/|]+', t) if re.search(pat, x)]
+        hits = [n for n in uniq if segs(n['title'])]
+        up = [n for n in hits if any(re.search(FOOD_UP, x) for x in segs(n['title']))]
+        down = [n for n in hits if any(re.search(FOOD_DOWN, x) for x in segs(n['title'])) and n not in up]
+        if not up and not down:
+            continue
+        trend = 'up' if len(up) > len(down) else 'down' if len(down) > len(up) else 'mixed'
+        top = sorted(up if trend == 'up' else down if trend == 'down' else hits, key=lambda x: x['date'], reverse=True)[:3]
+        out.append({'item': name, 'trend': trend, 'up': len(up), 'down': len(down), 'headlines': top})
+    out.sort(key=lambda x: -(x['up'] + x['down']))
+    return {'items': out, 'news': sorted(uniq, key=lambda x: x['date'], reverse=True)[:15]}
+
+
 # ── シグナル生成 ──
-def build_signals(today, fx, weather, holidays, runs, news, venues=(), rivals=None):
+def build_signals(today, fx, weather, holidays, runs, news, venues=(), rivals=None, food=None):
     S = []
 
     def add(**kw):
@@ -492,7 +559,7 @@ def build_signals(today, fx, weather, holidays, runs, news, venues=(), rivals=No
 
     # 季節の打ち手
     m = today.month
-    for biz, pos, place in (('serie', KUROISO, '黒磯'), ('larva', OTAWARA, '大田原'), ('panda', NASU, '那須塩原')):
+    for biz, pos, place in (('serie', KUROISO, '黒磯'), ('larva', OTAWARA, '大田原'), ('panda', NASU, '那須塩原'), ('ura', URA, '黒磯')):
         t, a = SEASON[biz][m]
         add(biz=biz, scope='local', lat=pos[0], lng=pos[1], flag='jp', place=place, kind='season', tone='info',
             label=f'{m}月のシーズン', value=t, detail=a, action=a, priority=6 if biz == 'larva' else 4)
@@ -501,6 +568,23 @@ def build_signals(today, fx, weather, holidays, runs, news, venues=(), rivals=No
     add(biz='larva', scope='local', lat=OTAWARA[0] - 0.06, lng=OTAWARA[1] + 0.12, flag='jp', place='大田原',
         kind='season', tone='warn', label=f'来月（{nm}月）に備える', value=t, detail=a,
         action=f'{nm}月の「{t}」に向けて今月中に告知を開始', priority=8)
+
+    t, a = SEASON['ura'][nm]
+    add(biz='ura', scope='local', lat=URA[0] - 0.035, lng=URA[1] + 0.09, flag='jp', place='黒磯',
+        kind='season', tone='warn', label=f'来月（{nm}月）に備える', value=t, detail=a,
+        action=f'{nm}月の「{t}」に向けて今月中に案内を開始', priority=7)
+
+    # Ura no kado 食材の値動き
+    if food and food.get('items'):
+        ups = [f['item'] for f in food['items'] if f['trend'] == 'up']
+        downs = [f['item'] for f in food['items'] if f['trend'] == 'down']
+        val = '　'.join(x for x in ((f"▲高騰 {'・'.join(ups[:4])}" if ups else ''), (f"▼値下がり {'・'.join(downs[:3])}" if downs else '')) if x)
+        add(biz='ura', scope='japan', lat=35.6455, lng=139.7850, flag='jp', place='豊洲・全国', kind='food',
+            tone='warn' if ups else 'info', label='食材の値動き（直近14日のニュース）', value=val or '目立った値動きなし',
+            detail=' / '.join(f"{f['item']}：{f['headlines'][0]['title']}" for f in food['items'][:3]),
+            action=(f"{'・'.join(ups[:3])}を多く使うメニューの価格・量を見直し" + (f"、{'・'.join(downs[:2])}でおすすめメニューを" if downs else '')
+                    if ups else f"{'・'.join(downs[:2])}が値下がり。おすすめメニューに使う" if downs else ''),
+            priority=8 if ups else 5)
 
     # パンダ 営業候補地
     for v in venues:
@@ -577,6 +661,12 @@ def main():
                 seen.add(n['title'])
                 uniq.append(n)
         news[biz] = uniq[:12]
+    food = safe('食材の値動き', get_food_prices, None)
+    if food is None and os.path.exists(OUT):
+        try:
+            food = json.load(open(OUT, encoding='utf-8')).get('food')
+        except Exception:
+            food = None
 
     venues, venues_date = safe('パンダ営業候補地', get_venues, ([], ''))
     rivals = safe('競合ジム chocoZAP', lambda: get_chocozap(today), None)
@@ -585,7 +675,7 @@ def main():
             rivals = json.load(open(OUT, encoding='utf-8')).get('rivals')
         except Exception:
             rivals = None
-    signals = build_signals(today, fx, weather, holidays, runs, news, venues, rivals)
+    signals = build_signals(today, fx, weather, holidays, runs, news, venues, rivals, food)
 
     # 前回のデータが残っていて今回取れなかった項目は前回分を使う
     prev = {}
@@ -602,6 +692,7 @@ def main():
             {'biz': 'serie', 'name': 'Lodgers Bldg SERIE', 'place': '那須塩原市中央町3-12', 'lat': KUROISO[0] + 0.004, 'lng': KUROISO[1] - 0.004},
             {'biz': 'larva', 'name': 'Honey LaRva 大田原店', 'place': '大田原市山の手1-7-7', 'lat': OTAWARA[0], 'lng': OTAWARA[1]},
             {'biz': 'larva', 'name': 'Honey LaRva 黒磯店', 'place': '那須塩原市中央町3-12', 'lat': KUROISO[0], 'lng': KUROISO[1]},
+            {'biz': 'ura', 'name': 'レストラン Ura no kado', 'place': '那須塩原市中央町3-12', 'lat': URA[0], 'lng': URA[1]},
             {'biz': 'panda', 'name': 'なんだパンダ（移動販売）', 'place': '栃木・東京', 'lat': NASU[0] - 0.02, 'lng': NASU[1] + 0.03},
         ],
         'fx': fx or prev.get('fx', []),
@@ -613,6 +704,7 @@ def main():
         'venues': venues,
         'venuesDate': venues_date,
         'rivals': rivals,
+        'food': food,
         'larvaApprox': LARVA_APPROX,
         'errors': errors,
         'sources': [
