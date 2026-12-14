@@ -348,7 +348,7 @@
             <button class="mini" id="memberOpen" style="padding:9px 14px;font-size:13px;border-color:var(--larva);color:var(--larva)">＋ 住所リストを貼り付けて更新</button>
           </div>
           <div id="memberForm" style="display:none;margin-top:12px">
-            <p class="note" style="margin-bottom:8px">1行に1人ずつ住所を貼り付けてください。行の先頭か最後に「大田原」「那須塩原」と書くと店舗別にも集計します（例：<code>那須塩原市住吉町6-21 那須塩原</code>）。Excelの住所の列をそのままコピーしても大丈夫です。<br>前回の登録は<b>置き換え</b>になります（追加ではありません）。</p>
+            <p class="note" style="margin-bottom:8px">1行に1人ずつ住所を貼り付けてください。行の先頭か最後に「大田原」「黒磯」と書くと店舗別にも集計します（例：<code>那須塩原市住吉町6-21 黒磯</code>）。Excelの住所の列をそのままコピーしても大丈夫です。<br>前回の登録は<b>置き換え</b>になります（追加ではありません）。</p>
             <textarea id="memberInput" rows="8" style="width:100%;border-radius:10px;border:1px solid var(--line);background:#071026;color:var(--ink);padding:10px;font:inherit;font-size:13px" placeholder="栃木県那須塩原市住吉町6-21&#10;大田原市美原1-5-22 大田原&#10;那須郡那須町高久乙…"></textarea>
             <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
               <button class="mini" id="memberRun" style="padding:9px 14px;font-size:13px;background:var(--larva);color:#1a1200;border-color:var(--larva)">地区ごとにまとめて保存</button>
@@ -769,11 +769,11 @@
     // ── 下のパネル ──
     function renderPanels() { renderActions(); renderFx(); renderWeather(); renderHolidays(); renderNews(); renderGuests(); renderVenues(); renderRivals(); renderMembers(); renderSources(); }
     // ── LaRva 会員の地域 ──
-    const LARVA_POS = { '大田原': [36.8713, 140.0153], '那須塩原': [36.9617, 140.0461] };
+    const LARVA_POS = { '大田原': [36.8697, 140.0255], '黒磯': [36.9731, 140.0555] };   // 山の手1-7-7 / 中央町3-12
     function toAreaKey(line) {
       let t = String(line || '').normalize('NFKC').replace(/[\t,，"]+/g, ' ').replace(/\s+/g, ' ').trim();
       let store = '';
-      t = t.replace(/(^|\s)(大田原|那須塩原)(店)?(?=\s|$)/g, (m, a, b) => { store = b; return ' '; }).trim();
+      t = t.replace(/(^|\s)(大田原|那須塩原|黒磯)(店)?(?=\s|$)/g, (m, a, b) => { store = b === '大田原' ? '大田原' : '黒磯'; return ' '; }).trim();
       t = t.replace(/〒?\s*\d{3}-?\d{4}\s*/, '');
       const toks = t.split(' ');   // 氏名などが前にあっても、市・郡が出てくる所から読む
       const at = toks.findIndex(x => /[市郡]/.test(x)) >= 0 ? toks.findIndex(x => /[市郡]/.test(x)) : toks.findIndex(x => /[町村]/.test(x));
@@ -844,7 +844,7 @@
         </div>
         <div class="hbars">${areas.slice(0, 12).map(a => `<div class="hb"><span style="font-size:12px">${esc(areaLabel(a.name))}</span><div class="bar"><i style="width:${(a.n / max * 100).toFixed(1)}%;background:linear-gradient(90deg,#b07a00,var(--larva))"></i></div><span class="v">${a.n}人</span></div>`).join('')}</div>
         ${m.unresolved ? `<p class="note" style="margin:10px 0 0">読み取れなかった住所：${m.unresolved}件${(m.missAreas || []).length ? `（${esc(m.missAreas.slice(0, 6).join('、'))}…）` : ''}</p>` : ''}
-        <p class="note" style="margin:6px 0 0">「店から○km」はLaRva店舗の仮位置（市の中心付近）からの直線距離の目安です。</p>`;
+        <p class="note" style="margin:6px 0 0">「店から○km」は大田原店（山の手1-7-7）・黒磯店（中央町3-12）の近いほうからの直線距離です。</p>`;
     }
 
     function renderRivals() {

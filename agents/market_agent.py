@@ -28,8 +28,8 @@ UA = {'User-Agent': 'Mozilla/5.0 (market-intel bot)'}
 
 # 拠点
 NASU = (36.9617, 140.0461)        # 那須塩原（SERIE・黒磯）
-KUROISO = (37.0270, 140.0570)
-OTAWARA = (36.8713, 140.0153)     # Honey LaRva 大田原
+KUROISO = (36.9731, 140.0555)     # 那須塩原市中央町3-12（SERIE・Honey LaRva 黒磯店）
+OTAWARA = (36.8697, 140.0255)     # Honey LaRva 大田原店（大田原市山の手1-7-7）
 TOKYO = (35.6812, 139.7671)
 
 # ── 地名 → 座標（ニュースを地図に置くため） ──
@@ -380,8 +380,8 @@ def get_venues():
 CHOCOZAP_API = 'https://api.public.chococore.chocozap.jp/v1/studios?prefecture_id={pref}&page={page}&per_page=100'
 CHOCOZAP_PREFS = (9, 7)          # 栃木県・福島県
 CHOCOZAP_RADIUS_KM = 45          # 那須塩原からこの距離以内を地図に出す
-LARVA_STORES = (('大田原', OTAWARA), ('那須塩原', NASU))
-LARVA_APPROX = True             # LaRva の座標は市の中心付近の仮位置（正確な住所が分かったら直す）
+LARVA_STORES = (('大田原', OTAWARA), ('黒磯', KUROISO))
+LARVA_APPROX = False            # 店舗の住所から位置を取得済み
 
 
 def km(a, b):
@@ -599,9 +599,9 @@ def main():
         'updated': datetime.now(JST).isoformat(timespec='minutes'),
         'today': ymd(today),
         'bases': [
-            {'biz': 'serie', 'name': 'Lodgers Bldg SERIE', 'place': '那須塩原市 黒磯', 'lat': KUROISO[0], 'lng': KUROISO[1]},
-            {'biz': 'larva', 'name': 'Honey LaRva 大田原', 'place': '大田原市', 'lat': OTAWARA[0], 'lng': OTAWARA[1]},
-            {'biz': 'larva', 'name': 'Honey LaRva 那須塩原', 'place': '那須塩原市', 'lat': NASU[0], 'lng': NASU[1]},
+            {'biz': 'serie', 'name': 'Lodgers Bldg SERIE', 'place': '那須塩原市中央町3-12', 'lat': KUROISO[0] + 0.004, 'lng': KUROISO[1] - 0.004},
+            {'biz': 'larva', 'name': 'Honey LaRva 大田原店', 'place': '大田原市山の手1-7-7', 'lat': OTAWARA[0], 'lng': OTAWARA[1]},
+            {'biz': 'larva', 'name': 'Honey LaRva 黒磯店', 'place': '那須塩原市中央町3-12', 'lat': KUROISO[0], 'lng': KUROISO[1]},
             {'biz': 'panda', 'name': 'なんだパンダ（移動販売）', 'place': '栃木・東京', 'lat': NASU[0] - 0.02, 'lng': NASU[1] + 0.03},
         ],
         'fx': fx or prev.get('fx', []),
