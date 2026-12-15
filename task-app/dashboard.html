@@ -7,9 +7,10 @@
   <link rel="icon" href="logo.jpeg" type="image/jpeg">
   <link rel="apple-touch-icon" href="logo.jpeg">
   <meta name="robots" content="noindex">
+  <script>try { if (localStorage.getItem('dash-style') !== 'classic') document.documentElement.classList.add('st'); } catch (e) { document.documentElement.classList.add('st'); }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@500;600;700&family=Dela+Gothic+One&family=Anton&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
@@ -401,6 +402,126 @@
       .market-top { height: 76vh; min-height: 440px; }
       .mt-down { bottom: 10px; padding: 8px 16px; font-size: 13px; }
     }
+    /* ════════ 赤×黒×白の幾何学スタイル（html.st のとき） ════════ */
+    html.st {
+      color-scheme: dark;
+      --page: #0c0c0c;
+      --surface: #151515;
+      --surface-2: #1f1f1f;
+      --ink: #ffffff;
+      --ink-2: #dcdcdc;
+      --muted: #a0a0a0;
+      --grid: #2b2b2b;
+      --axis: #4a4a4a;
+      --border: rgba(255, 255, 255, 0.18);
+      --accent: #ff1f3d;
+      --accent-soft: rgba(255, 31, 61, 0.18);
+      --c1: #ff2a3d; --c2: #ffffff; --c3: #ffd21f; --c4: #3ad1ff;
+      --c5: #ff8ab0; --c6: #5ee07a; --c7: #b48cff; --c8: #ff9a3c;
+      --c-other: #6b6b6b;
+      --good: #5ee07a; --good-ink: #5ee07a; --critical: #ff3b52; --warning: #ffd21f;
+      --st-red: #e60012;
+      --st-black: #0c0c0c;
+      --shadow: none;
+    }
+    html.st body {
+      background:
+        radial-gradient(circle at 1px 1px, rgba(255,255,255,0.06) 1px, transparent 1.4px) 0 0 / 14px 14px,
+        repeating-linear-gradient(-35deg, transparent 0 46px, rgba(230,0,18,0.06) 46px 48px),
+        var(--page);
+    }
+    html.st .st-display, html.st .hero h1, html.st .card-title, html.st .kpi-label, html.st .login-card h2 { font-family: 'Dela Gothic One', 'Noto Sans JP', sans-serif; font-weight: 400; }
+    html.st .num-font, html.st .kpi-value, html.st .month-switch .label { font-family: 'Anton', 'Inter', 'Noto Sans JP', sans-serif; letter-spacing: .02em; }
+
+    /* ヒーロー：赤地に黒いギザギザ */
+    html.st .hero { background: var(--st-red); padding-bottom: 96px; }
+    html.st .hero::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+      background:
+        linear-gradient(115deg, transparent 0 58%, #0c0c0c 58% 63%, transparent 63% 66%, #0c0c0c 66% 100%),
+        radial-gradient(circle at 1.5px 1.5px, rgba(0,0,0,0.28) 1.4px, transparent 1.8px) 0 0 / 10px 10px;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+    html.st .hero::after {
+      background: #0c0c0c; mask-image: none; -webkit-mask-image: none;
+      clip-path: polygon(0 86%, 14% 78%, 22% 92%, 38% 80%, 47% 95%, 63% 82%, 74% 96%, 88% 84%, 100% 90%, 100% 100%, 0 100%);
+    }
+    html.st .hero .wrap { position: relative; z-index: 2; }
+    html.st .brand-title { font-family: 'Dela Gothic One', 'Noto Sans JP', sans-serif; font-weight: 400; letter-spacing: .04em; }
+    html.st .brand-sub { color: rgba(255,255,255,.85); font-family: 'Anton', sans-serif; letter-spacing: .18em; }
+    html.st .brand img { border-radius: 2px; transform: rotate(-6deg); box-shadow: 3px 3px 0 #0c0c0c, 0 0 0 2px #fff; }
+    html.st .eyebrow { display: inline-block; background: #0c0c0c; color: #fff; padding: 2px 10px; transform: skew(-12deg); font-family: 'Anton', 'Noto Sans JP', sans-serif; letter-spacing: .16em; }
+    html.st .hero h1 { font-size: 34px; display: inline-block; margin-top: 10px; padding: 4px 16px 6px; background: #fff; color: #0c0c0c; transform: rotate(-2.5deg) skew(-6deg); box-shadow: 6px 6px 0 #0c0c0c; }
+    html.st .hero .sub { display: inline-block; margin-top: 12px; background: #0c0c0c; color: #fff; padding: 3px 10px; transform: rotate(-1deg); }
+    html.st .ghost-btn, html.st .live { border-radius: 0; background: #0c0c0c; border: 2px solid #fff; color: #fff; transform: skew(-10deg); }
+    html.st .ghost-btn > *, html.st .live > * { transform: skew(10deg); }
+    html.st .ghost-btn:hover { background: #fff; color: #0c0c0c; }
+    html.st .month-switch { border-radius: 0; background: #0c0c0c; border: 2px solid #fff; transform: skew(-10deg); }
+    html.st .month-switch button { border-radius: 0; }
+    html.st .month-switch .label { font-size: 17px; }
+
+    /* KPI：白いカードを傾けて、赤い影 */
+    html.st .kpi {
+      background: #fff; color: #0c0c0c; border: 3px solid #0c0c0c; border-radius: 0;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
+      box-shadow: none; position: relative;
+    }
+    html.st .kpi:nth-child(odd) { transform: rotate(-1.2deg); }
+    html.st .kpi:nth-child(even) { transform: rotate(1deg) translateY(6px); }
+    html.st .kpi::after { content: ''; position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; background: var(--st-red); clip-path: polygon(100% 0, 0 100%, 100% 100%); }
+    html.st .kpi-label { color: #0c0c0c; font-size: 13px; }
+    html.st .kpi-ico { border-radius: 0; background: #0c0c0c; color: #fff; transform: rotate(-8deg); }
+    html.st .kpi-value { font-size: 40px; font-weight: 400; color: #0c0c0c; text-shadow: 3px 3px 0 rgba(230,0,18,.85); }
+    html.st .kpi-value small { color: #333; text-shadow: none; }
+    html.st .kpi-foot { color: #555; }
+    html.st .kpi .delta-up { color: #0a8a2a; } html.st .kpi .delta-down, html.st .kpi .warn-text { color: var(--st-red); }
+
+    /* カード：黒地・白枠・角を斜めに切る */
+    html.st .card, html.st .db-alert {
+      border-radius: 0; background: rgba(18,18,18,.96); border: 2px solid #fff;
+      clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+      position: relative;
+    }
+    html.st .card::before { content: ''; position: absolute; right: 0; top: 0; width: 22px; height: 22px; background: var(--st-red); clip-path: polygon(0 0, 100% 100%, 100% 0); }
+    html.st .card-title { display: inline-flex; background: var(--st-red); color: #fff; padding: 3px 14px 4px 12px; transform: skew(-12deg); box-shadow: 4px 4px 0 #000, 4px 4px 0 1px #fff; font-size: 15px; letter-spacing: .03em; }
+    html.st .card-title > * { transform: skew(12deg); }
+    html.st .card-title .badge { background: #0c0c0c; color: #fff; border: 1px solid #fff; border-radius: 0; }
+    html.st .seg-ctl { border-radius: 0; background: transparent; border: 0; gap: 4px; }
+    html.st .seg-ctl button { border-radius: 0; background: #0c0c0c; border: 2px solid #fff; color: #fff; transform: skew(-12deg); font-weight: 700; }
+    html.st .seg-ctl button.active { background: var(--st-red); border-color: var(--st-red); color: #fff; box-shadow: 3px 3px 0 #fff; }
+    html.st .tag, html.st .pill, html.st .badge, html.st .tag-review { border-radius: 0; }
+    html.st .staff, html.st .task-item, html.st .mini-task, html.st .report, html.st .g-form, html.st .notice { border-radius: 0; }
+    html.st .staff { border: 2px solid #fff; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); }
+    html.st .staff::before { height: 5px; }
+    html.st .av { border-radius: 0; clip-path: polygon(10% 0, 100% 8%, 90% 100%, 0 92%); }
+    html.st .hbar-fill, html.st .who-bar span { border-radius: 0; clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+    html.st .occ-grid td.cell { border-radius: 0; }
+    html.st .tl-date b { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 18px; color: var(--accent); }
+    html.st .tip { border-radius: 0; border: 2px solid #fff; background: #0c0c0c; box-shadow: 5px 5px 0 var(--st-red); }
+    html.st .btn-sm, html.st .g-form input, html.st .g-form select { border-radius: 0; }
+    html.st .btn-sm.primary, html.st .btn-primary { border-radius: 0; background: var(--st-red); color: #fff; transform: skew(-8deg); box-shadow: 4px 4px 0 #fff; }
+    html.st .btn-primary { font-family: 'Dela Gothic One', 'Noto Sans JP', sans-serif; font-weight: 400; letter-spacing: .08em; }
+    html.st .footer { color: #777; }
+
+    /* ログイン・読み込み */
+    html.st .login { background:
+        linear-gradient(120deg, transparent 0 55%, #0c0c0c 55% 61%, transparent 61% 64%, #0c0c0c 64%),
+        radial-gradient(circle at 1.5px 1.5px, rgba(0,0,0,.25) 1.4px, transparent 1.8px) 0 0 / 10px 10px, var(--st-red); }
+    html.st .login-card { border-radius: 0; background: #0c0c0c; border: 3px solid #fff; transform: rotate(-1.5deg); box-shadow: 10px 10px 0 #fff;
+      clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%); }
+    html.st .login-card img { border-radius: 0; transform: rotate(-6deg); box-shadow: 3px 3px 0 var(--st-red); }
+    html.st .login-card input { border-radius: 0; background: #1a1a1a; border: 2px solid #fff; color: #fff; }
+    html.st .spinner { border-radius: 0; border-color: #333; border-top-color: var(--st-red); }
+
+    /* トップの地図の下ボタン */
+    html.st .market-top { background: #0c0c0c; }
+    html.st .mt-down { border-radius: 0; background: var(--st-red); border: 2px solid #fff; color: #fff; transform: translateX(-50%) skew(-12deg); box-shadow: 5px 5px 0 #0c0c0c, 5px 5px 0 2px #fff;
+      font-family: 'Dela Gothic One', 'Noto Sans JP', sans-serif; font-weight: 400; letter-spacing: .06em; }
+    @media (max-width: 560px) {
+      html.st .hero h1 { font-size: 24px; }
+      html.st .kpi-value { font-size: 30px; }
+      html.st .kpi:nth-child(even) { transform: rotate(1deg); }
+    }
   </style>
 </head>
 <body>
@@ -750,6 +871,20 @@
       try { saved = localStorage.getItem('dash-theme'); } catch (e) {}
       if (saved) document.documentElement.setAttribute('data-theme', saved);
       $('themeBtn').addEventListener('click', () => {
+        // 赤黒デザイン → 元のデザイン（ライト）→ 元のデザイン（ダーク）→ 赤黒デザイン
+        const root = document.documentElement;
+        if (root.classList.contains('st')) {
+          root.classList.remove('st'); root.setAttribute('data-theme', 'light');
+          try { localStorage.setItem('dash-style', 'classic'); localStorage.setItem('dash-theme', 'light'); } catch (e) {}
+          $('marketFrame').contentWindow?.postMessage({ style: 'classic' }, '*');
+          return;
+        }
+        if (root.getAttribute('data-theme') === 'dark') {
+          root.classList.add('st');
+          try { localStorage.setItem('dash-style', 'st'); } catch (e) {}
+          $('marketFrame').contentWindow?.postMessage({ style: 'st' }, '*');
+          return;
+        }
         const cur = document.documentElement.getAttribute('data-theme')
           || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         const next = cur === 'dark' ? 'light' : 'dark';

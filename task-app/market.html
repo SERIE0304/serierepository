@@ -10,9 +10,10 @@
   <meta name="theme-color" content="#050a18">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@500;600;700&family=Dela+Gothic+One&family=Anton&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script>const EMBED = new URLSearchParams(location.search).has('embed'); if (EMBED) document.documentElement.classList.add('embed');</script>
+  <script>const EMBED = new URLSearchParams(location.search).has('embed'); if (EMBED) document.documentElement.classList.add('embed');
+    try { if (localStorage.getItem('dash-style') !== 'classic') document.documentElement.classList.add('st'); } catch (e) { document.documentElement.classList.add('st'); }</script>
   <style>
     :root {
       color-scheme: dark;
@@ -275,6 +276,71 @@
       .chip .cs { display: inline; }
     }
     .mobile-top { display: none; position: absolute; right: 12px; top: 12px; z-index: 600; gap: 6px; }
+    /* ════════ 赤×黒×白の幾何学スタイル（html.st のとき） ════════ */
+    html.st { --bg: #0c0c0c; --panel: rgba(12,12,12,.92); --panel-solid: #0c0c0c; --line: rgba(255,255,255,.22); --ink-2: #dcdcdc; --muted: #a3a3a3; --banner: #e60012; --gold: #ff1f3d; --serie: #3ad1ff; }
+    html.st body { background: #0c0c0c; }
+    html.st .stage {
+      background:
+        linear-gradient(118deg, transparent 0 70%, rgba(230,0,18,.92) 70% 74%, transparent 74% 76%, rgba(230,0,18,.92) 76% 100%),
+        linear-gradient(118deg, rgba(230,0,18,.92) 0 9%, transparent 9% 11%, rgba(230,0,18,.55) 11% 13%, transparent 13%),
+        radial-gradient(circle at 1.5px 1.5px, rgba(255,255,255,.07) 1.3px, transparent 1.7px) 0 0 / 12px 12px,
+        radial-gradient(ellipse at 50% 55%, #3a0007 0%, #0c0c0c 60%);
+    }
+    html.st[data-view] .stage, html.st .stage[data-view="japan"], html.st .stage[data-view="local"] { background: #0c0c0c; }
+    html.st .leaflet-tile-pane { filter: invert(1) grayscale(1) brightness(.6) contrast(1.35) sepia(.55) hue-rotate(-45deg) saturate(2.4); }
+    html.st #map, html.st .leaflet-container { background: #0c0c0c; }
+    html.st .banner { font-family: 'Dela Gothic One', 'Noto Sans JP', sans-serif; font-weight: 400; background: #e60012; border: 0; box-shadow: 7px 7px 0 #000, 7px 7px 0 2px #fff; transform: rotate(-4deg) skew(-8deg); clip-path: none; padding: 6px 22px 8px 16px; }
+    html.st .banner b { color: #fff; background: #000; padding: 0 8px; margin: 0 2px; display: inline-block; transform: rotate(4deg); font-family: 'Anton', sans-serif; font-weight: 400; }
+    html.st .hud-sub { display: inline-block; margin-top: 14px; background: #fff; color: #0c0c0c; padding: 2px 12px; transform: skew(-12deg); font-family: 'Dela Gothic One', 'Noto Sans JP', sans-serif; font-weight: 400; letter-spacing: .06em; }
+    html.st .hud-sub small { color: #e60012; font-family: 'Anton', 'Noto Sans JP', sans-serif; }
+    html.st .seg, html.st .icon-btn, html.st .chip { border-radius: 0; background: #0c0c0c; border: 2px solid #fff; backdrop-filter: none; }
+    html.st .seg { transform: skew(-10deg); padding: 3px; }
+    html.st .seg button { border-radius: 0; color: #fff; font-family: 'Dela Gothic One', 'Noto Sans JP', sans-serif; font-weight: 400; }
+    html.st .seg button.on { background: #e60012; box-shadow: 3px 3px 0 #fff; }
+    html.st .icon-btn { color: #fff; transform: skew(-10deg); }
+    html.st .icon-btn:hover { background: #fff; color: #0c0c0c; }
+    html.st .chip { transform: skew(-10deg); color: #fff; }
+    html.st .chip i { border-radius: 0; transform: rotate(45deg); }
+    html.st .chip.off { opacity: .35; }
+    html.st .hud-foot .arc-legend { border-radius: 0; background: #0c0c0c; border: 2px solid #fff; }
+    html.st .hud-foot .arc-legend b { color: #fff; }
+    /* カード */
+    html.st .mk .card { border-radius: 0; background: #0c0c0c; border: 2px solid #fff; box-shadow: 5px 5px 0 var(--c); transform: skew(-6deg);
+      clip-path: none; }
+    html.st .card .ico { border-radius: 0; background: var(--c); clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%); width: 44px; }
+    html.st .card .val { text-shadow: none; font-family: 'Anton', 'Noto Sans JP', sans-serif; font-weight: 400; font-size: 17px; letter-spacing: .02em; }
+    html.st .card .val.news { font-family: 'Noto Sans JP'; font-weight: 700; font-size: 12.5px; }
+    html.st .card .lbl .bz { background: var(--c); color: #0c0c0c; padding: 0 5px; font-family: 'Anton', sans-serif; letter-spacing: .06em; }
+    html.st .mk .dot { border-radius: 0; transform: rotate(45deg); box-shadow: 0 0 0 3px #0c0c0c, 0 0 0 4.5px #fff; }
+    html.st .mk .dot::after { border-radius: 0; }
+    html.st .mk .lead { background: #fff; height: 2px; }
+    html.st .home .ring { border-color: #fff; box-shadow: 0 0 0 4px #e60012, 0 0 24px rgba(230,0,18,.7); border-radius: 0; transform: rotate(45deg) scale(.8); }
+    html.st .home .tag { border-radius: 0; background: #e60012; color: #fff; transform: skew(-12deg); box-shadow: 4px 4px 0 #fff; font-family: 'Dela Gothic One', 'Noto Sans JP', sans-serif; font-weight: 400; }
+    /* 下のパネル */
+    html.st .wrap { background: radial-gradient(circle at 1.5px 1.5px, rgba(255,255,255,.05) 1.3px, transparent 1.7px) 0 0 / 14px 14px; }
+    html.st .panel { border-radius: 0; background: #121212; border: 2px solid #fff; position: relative;
+      clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px)); }
+    html.st .panel::before { content: ''; position: absolute; right: 0; top: 0; width: 22px; height: 22px; background: #e60012; clip-path: polygon(0 0, 100% 100%, 100% 0); }
+    html.st .panel h3 { display: inline-flex; background: #e60012; color: #fff; padding: 3px 14px 4px; transform: skew(-12deg); box-shadow: 4px 4px 0 #000, 4px 4px 0 1px #fff; font-family: 'Dela Gothic One', 'Noto Sans JP', sans-serif; font-weight: 400; margin-bottom: 10px; }
+    html.st .panel h3 .en { color: #fff; background: #000; padding: 0 6px; font-family: 'Noto Sans JP'; font-weight: 700; }
+    html.st .actions li, html.st .venue-card, html.st .food-card, html.st .wx > div, html.st .longwk, html.st .tabs button, html.st button.mini, html.st .venue-card .vb a, html.st .venue-card .vb button, html.st .bz-tag, html.st .top-badge { border-radius: 0; }
+    html.st .actions li { border: 1px solid rgba(255,255,255,.3); border-left: 6px solid #e60012; }
+    html.st .actions li:hover { background: #1d1d1d; border-color: #fff; border-left-color: #e60012; }
+    html.st .bz-tag { transform: skew(-10deg); background: var(--c); color: #0c0c0c; border: 0; }
+    html.st .tabs button { transform: skew(-10deg); border: 2px solid #fff; color: #fff; }
+    html.st .tabs button.on { background: var(--c); color: #0c0c0c; border-color: var(--c); }
+    html.st .longwk { background: #e60012; border: 0; transform: rotate(-1deg); box-shadow: 5px 5px 0 #fff; }
+    html.st .longwk .big { color: #fff; font-family: 'Anton', 'Noto Sans JP', sans-serif; font-weight: 400; font-size: 26px; }
+    html.st .longwk div { color: #fff !important; }
+    html.st .hb .bar { border-radius: 0; } html.st .hb .bar i { border-radius: 0; background: linear-gradient(90deg, #8a000b, #ff1f3d) !important; }
+    html.st .top-badge { background: #e60012; transform: skew(-10deg); }
+    html.st .venue-card.top { border-color: #e60012; box-shadow: 5px 5px 0 #e60012; }
+    html.st .center-view { background:
+        linear-gradient(120deg, transparent 0 55%, #0c0c0c 55% 61%, transparent 61% 64%, #0c0c0c 64%), #e60012; }
+    html.st .login-card { border-radius: 0; background: #0c0c0c; border: 3px solid #fff; box-shadow: 10px 10px 0 #fff; transform: rotate(-1.5deg); }
+    html.st .login-card input { border-radius: 0; border: 2px solid #fff; background: #1a1a1a; }
+    html.st .btn-primary { border-radius: 0; background: #e60012; transform: skew(-8deg); box-shadow: 4px 4px 0 #fff; }
+    @media (max-width: 640px) { html.st .banner { font-size: 22px; } }
   </style>
 </head>
 <body>
@@ -595,24 +661,40 @@
       });
     }
 
+    // ── 地球儀の色（赤黒デザイン／元の青いデザイン）──
+    const isST = () => document.documentElement.classList.contains('st');
+    function styleGlobe() {
+      const g = state.globe; if (!g) return;
+      const st = isST();
+      g.atmosphereColor(st ? '#ff1f3d' : '#3a8cff')
+        .polygonCapColor(d => d.id === '392' ? (st ? 'rgba(230,0,18,0.95)' : 'rgba(255,200,40,0.55)') : (st ? 'rgba(24,24,24,0.96)' : 'rgba(28, 62, 120, 0.85)'))
+        .polygonSideColor(() => st ? 'rgba(120,0,10,0.45)' : 'rgba(20, 50, 110, 0.35)')
+        .polygonStrokeColor(d => d.id === '392' ? (st ? '#ffffff' : '#ffd34d') : (st ? 'rgba(255,255,255,0.6)' : 'rgba(120, 195, 255, 0.55)'))
+        .arcColor(() => st ? ['rgba(255,255,255,0.12)', 'rgba(255,255,255,1)'] : ['rgba(53,200,242,0.15)', 'rgba(53,200,242,1)'])
+        .ringColor(() => t => st ? `rgba(255,31,61,${1 - t})` : `rgba(255,200,40,${1 - t})`);
+      const mat = g.globeMaterial();
+      mat.color.set(st ? '#2a0206' : '#061433'); mat.emissive && mat.emissive.set(st ? '#120002' : '#030a1c'); mat.shininess = 8;
+    }
+    window.addEventListener('message', e => {   // ダッシュボードのデザイン切替ボタンから
+      if (e.origin !== location.origin || !e.data || !e.data.style) return;
+      document.documentElement.classList.toggle('st', e.data.style === 'st');
+      styleGlobe(); if (state.map && state.view !== 'world') renderMap();
+    });
+
     // ── 地球儀（世界） ──
     async function initGlobe() {
       const topo = await fetch('https://unpkg.com/world-atlas@2.0.2/countries-110m.json').then(r => r.json()).catch(() => null);
       state.countries = topo ? topojson.feature(topo, topo.objects.countries).features : [];
       const g = Globe({ animateIn: true })($('globe'))
         .backgroundColor('rgba(0,0,0,0)')
-        .showAtmosphere(true).atmosphereColor('#3a8cff').atmosphereAltitude(0.2)
+        .showAtmosphere(true).atmosphereAltitude(0.2)
         .polygonsData(state.countries)
-        .polygonCapColor(d => d.id === '392' ? 'rgba(255,200,40,0.55)' : 'rgba(28, 62, 120, 0.85)')
-        .polygonSideColor(() => 'rgba(20, 50, 110, 0.35)')
-        .polygonStrokeColor(d => d.id === '392' ? '#ffd34d' : 'rgba(120, 195, 255, 0.55)')
         .polygonAltitude(d => d.id === '392' ? 0.012 : 0.006)
         .polygonsTransitionDuration(0)
         .arcStartLat(d => d.lat).arcStartLng(d => d.lng).arcEndLat(NASU.lat).arcEndLng(NASU.lng)
-        .arcColor(() => ['rgba(53,200,242,0.15)', 'rgba(53,200,242,1)'])
         .arcStroke(d => d.stroke).arcAltitudeAutoScale(0.45)
         .arcDashLength(0.45).arcDashGap(0.25).arcDashInitialGap(() => Math.random()).arcDashAnimateTime(2600)
-        .ringsData([NASU]).ringColor(() => t => `rgba(255,200,40,${1 - t})`).ringMaxRadius(5).ringPropagationSpeed(2.5).ringRepeatPeriod(1400)
+        .ringsData([NASU]).ringMaxRadius(5).ringPropagationSpeed(2.5).ringRepeatPeriod(1400)
         .htmlAltitude(0.015)
         .htmlElement(d => {
           if (d.home) return homeEl(d);
@@ -621,14 +703,13 @@
           return el;
         })
         .htmlElementVisibilityModifier((el, vis) => { el.style.opacity = vis ? 1 : 0; el.style.pointerEvents = vis ? '' : 'none'; });
-      const mat = g.globeMaterial();
-      mat.color.set('#061433'); mat.emissive && mat.emissive.set('#030a1c'); mat.shininess = 8;
+      state.globe = g;
+      styleGlobe();
       g.controls().autoRotate = true; g.controls().autoRotateSpeed = 0.35; g.controls().enableDamping = true;
       if (EMBED) g.controls().enableZoom = false;   // ページのスクロールを邪魔しない
       g.controls().addEventListener('start', () => { g.controls().autoRotate = false; });
       g.controls().addEventListener('end', () => { if (state.view === 'world') relayoutGlobe(); });
       g.pointOfView({ lat: 30, lng: 150, altitude: 2.3 });
-      state.globe = g;
       setInterval(() => { if (state.view === 'world' && document.visibilityState === 'visible') relayoutGlobe(); }, 700);
       resize();
       updateArcs();
@@ -698,7 +779,7 @@
       // 拠点（金色の輪）
       (state.data.bases || []).filter(b => state.biz[b.biz]).forEach(b => {
         const c = getComputedStyle(document.documentElement).getPropertyValue('--' + b.biz).trim();
-        L.circleMarker([b.lat, b.lng], { radius: state.view === 'local' ? 16 : 9, color: '#ffc828', weight: 2.5, fillColor: c, fillOpacity: .25, interactive: true })
+        L.circleMarker([b.lat, b.lng], { radius: state.view === 'local' ? 16 : 9, color: isST() ? '#ffffff' : '#ffc828', weight: 2.5, fillColor: c, fillOpacity: .25, interactive: true })
           .bindTooltip(`🏠 ${esc(b.name)}<br><small>${esc(b.place)}</small>`, { direction: 'top', className: '' }).addTo(layer);
       });
       // LaRva 会員の住んでいる地域（地区ごとの人数）
@@ -711,7 +792,7 @@
             .bindTooltip(`🥊 LaRva会員 <b>${a.n}人</b><br><small>${esc(areaLabel(a.name))}</small>`, { direction: 'top' }).addTo(layer);
         });
       }
-      if (state.view === 'local') L.circle([NASU.lat, NASU.lng], { radius: 15000, color: '#ffc828', weight: 2, opacity: .7, fill: false, dashArray: '6 8', interactive: false }).addTo(layer);
+      if (state.view === 'local') L.circle([NASU.lat, NASU.lng], { radius: 15000, color: isST() ? '#ff1f3d' : '#ffc828', weight: 2, opacity: .8, fill: false, dashArray: '6 8', interactive: false }).addTo(layer);
       const list = visibleSignals();
       list.forEach(s => {
         const el = markerEl(s, 'ne');
