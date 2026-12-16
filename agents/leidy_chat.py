@@ -12,6 +12,7 @@ AGENT_LABELS = {
     'larva':    'Honey LaRva 集客レポート',
     'pricing':  'SERIE 料金提案レポート',
     'fc':       'Honey LaRva FC化調査レポート',
+    'koushi':   '講師登録プロフィール（芹江）',
 }
 
 app = Flask(__name__)
