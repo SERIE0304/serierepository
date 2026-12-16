@@ -34,7 +34,7 @@ def save_task(cat, task_text):
         'added': datetime.now().strftime('%Y/%m/%d'), 'week': datetime.now().strftime('%Y-W%W')})
     with open(TASKS_FILE, 'w', encoding='utf-8') as f: json.dump(data, f, ensure_ascii=False, indent=2)
 
-PROMPT = '今日は{today}です。株式会社芹江コンチェルト（栃木県那須塩原市黒磯）の3事業の補助金を調査。旅館業SERIE・パンダベビーカステラ・Honey LaRva。那須塩原市・栃木県・国の補助金を緊急30日以内・今月中・次回公募待ちで整理。冒頭【補助金レポート】{today} 絵文字使用・各3行以内・600文字以内・ですます調・最後に今週のアクション1つ'
+PROMPT = '今日は{today}です。株式会社セリエコンチェルト（栃木県那須塩原市黒磯）の3事業の補助金を調査。旅館業SERIE・パンダベビーカステラ・Honey LaRva。那須塩原市・栃木県・国の補助金を緊急30日以内・今月中・次回公募待ちで整理。冒頭【補助金レポート】{today} 絵文字使用・各3行以内・600文字以内・ですます調・最後に今週のアクション1つ'
 CATEGORY = '補助金'
 
 def main():
