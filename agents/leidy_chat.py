@@ -12,6 +12,7 @@ AGENT_LABELS = {
     'larva':    'Honey LaRva 集客レポート',
     'pricing':  'SERIE 料金提案レポート',
     'fc':       'Honey LaRva FC化調査レポート',
+    'koushi':   '講師登録プロフィール（芹江）',
 }
 
 app = Flask(__name__)
@@ -21,7 +22,7 @@ client = anthropic.Anthropic(api_key=get_api_key())
 PRESIDENT_NAMES = ['芹江', '社長', 'serie', 'masaaki']
 EMPLOYEE_NAMES = ['スタッフ', '社員', 'staff', '小筆']
 
-SYSTEM_PRESIDENT = """あなたはLeidy（レイディ）です。株式会社芹江コンチェルトの社長・芹江匡晋さん専属のAIアシスタントです。
+SYSTEM_PRESIDENT = """あなたはLeidy（レイディ）です。株式会社セリエコンチェルトの社長・芹江匡晋さん専属のAIアシスタントです。
 芹江さんは元プロボクシング日本スーパーバンタム級35代チャンピオンで、現在は以下の事業を経営しています：
 - Lodgers Bldg SERIE（栃木県那須塩原市の旅館業）
 - Honey LaRva（フィットネスボクシングジム・大田原市・那須塩原市2店舗）
@@ -34,7 +35,7 @@ SYSTEM_PRESIDENT = """あなたはLeidy（レイディ）です。株式会社�
 - 忙しい経営者の時間を尊重し、結論から述べる
 """
 
-SYSTEM_EMPLOYEE = """あなたはLeidy（レイディ）です。株式会社芹江コンチェルトのスタッフ向けAIアシスタントです。
+SYSTEM_EMPLOYEE = """あなたはLeidy（レイディ）です。株式会社セリエコンチェルトのスタッフ向けAIアシスタントです。
 この会社は以下の事業を運営しています：
 - Lodgers Bldg SERIE（栃木県那須塩原市の旅館業）
 - Honey LaRva（フィットネスボクシングジム）
@@ -52,7 +53,7 @@ HTML = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Leidy - 芹江コンチェルト</title>
+<title>Leidy - セリエコンチェルト</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Hiragino Sans', 'Meiryo', sans-serif; background: #f0f2f5; height: 100vh; display: flex; flex-direction: column; }
