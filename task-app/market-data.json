@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-28T10:26+09:00",
- "today": "2026-12-28",
+ "updated": "2026-12-29T12:49+09:00",
+ "today": "2026-12-29",
  "bases": [
   {
    "biz": "serie",
@@ -45,9 +45,9 @@
    "name": "アメリカ",
    "lat": 39.0,
    "lng": -98.0,
-   "jpy": 161.95,
-   "chg30": 1.45,
-   "asOf": "2026-12-24"
+   "jpy": 162.57,
+   "chg30": 1.84,
+   "asOf": "2026-12-28"
   },
   {
    "code": "EUR",
@@ -55,9 +55,9 @@
    "name": "ユーロ圏",
    "lat": 50.0,
    "lng": 10.0,
-   "jpy": 173.21,
-   "chg30": -0.4,
-   "asOf": "2026-12-24"
+   "jpy": 173.58,
+   "chg30": -0.19,
+   "asOf": "2026-12-28"
   },
   {
    "code": "GBP",
@@ -65,9 +65,9 @@
    "name": "イギリス",
    "lat": 53.0,
    "lng": -1.5,
-   "jpy": 206.9,
-   "chg30": -0.67,
-   "asOf": "2026-12-24"
+   "jpy": 207.78,
+   "chg30": -0.25,
+   "asOf": "2026-12-28"
   },
   {
    "code": "AUD",
@@ -75,9 +75,9 @@
    "name": "オーストラリア",
    "lat": -25.0,
    "lng": 134.0,
-   "jpy": 105.54,
-   "chg30": 0.0,
-   "asOf": "2026-12-24"
+   "jpy": 105.69,
+   "chg30": 0.14,
+   "asOf": "2026-12-28"
   },
   {
    "code": "KRW",
@@ -85,9 +85,9 @@
    "name": "韓国",
    "lat": 36.5,
    "lng": 127.8,
-   "jpy": 0.1213,
-   "chg30": 1.16,
-   "asOf": "2026-12-24"
+   "jpy": 0.1214,
+   "chg30": 1.19,
+   "asOf": "2026-12-28"
   },
   {
    "code": "HKD",
@@ -95,9 +95,9 @@
    "name": "香港",
    "lat": 22.3,
    "lng": 114.2,
-   "jpy": 20.66,
-   "chg30": 1.38,
-   "asOf": "2026-12-24"
+   "jpy": 20.74,
+   "chg30": 1.75,
+   "asOf": "2026-12-28"
   },
   {
    "code": "CNY",
@@ -105,9 +105,9 @@
    "name": "中国",
    "lat": 35.0,
    "lng": 104.0,
-   "jpy": 24.25,
-   "chg30": 1.05,
-   "asOf": "2026-12-24"
+   "jpy": 24.33,
+   "chg30": 1.37,
+   "asOf": "2026-12-28"
   },
   {
    "code": "SGD",
@@ -115,9 +115,9 @@
    "name": "シンガポール",
    "lat": 1.35,
    "lng": 103.8,
-   "jpy": 124.66,
-   "chg30": 0.87,
-   "asOf": "2026-12-24"
+   "jpy": 124.95,
+   "chg30": 1.1,
+   "asOf": "2026-12-28"
   },
   {
    "code": "THB",
@@ -127,79 +127,79 @@
    "lng": 101.0,
    "jpy": 4.78,
    "chg30": 1.4,
-   "asOf": "2026-12-24"
+   "asOf": "2026-12-28"
   }
  ],
  "weather": [
   {
-   "date": "2026-12-28",
-   "code": 1,
-   "label": "晴れ",
-   "tmax": 6.6,
-   "tmin": -3.8,
-   "pop": 14,
-   "snow": 0,
-   "outdoor": "◎"
-  },
-  {
    "date": "2026-12-29",
-   "code": 2,
-   "label": "晴れ時々曇",
-   "tmax": 7.5,
-   "tmin": -2.1,
-   "pop": 45,
+   "code": 51,
+   "label": "霧雨",
+   "tmax": 7.1,
+   "tmin": -0.8,
+   "pop": 52,
    "snow": 0,
    "outdoor": "△"
   },
   {
    "date": "2026-12-30",
-   "code": 1,
-   "label": "晴れ",
-   "tmax": 5.5,
-   "tmin": -3.6,
-   "pop": 75,
+   "code": 2,
+   "label": "晴れ時々曇",
+   "tmax": 4.3,
+   "tmin": -3.7,
+   "pop": 57,
    "snow": 0,
-   "outdoor": "×"
+   "outdoor": "△"
   },
   {
    "date": "2026-12-31",
-   "code": 85,
-   "label": "にわか雪",
-   "tmax": 4.5,
-   "tmin": -3.4,
-   "pop": 90,
-   "snow": 0.21,
-   "outdoor": "×"
+   "code": 53,
+   "label": "霧雨",
+   "tmax": 7.0,
+   "tmin": -2.9,
+   "pop": 59,
+   "snow": 0,
+   "outdoor": "△"
   },
   {
    "date": "2027-01-01",
    "code": 73,
    "label": "雪",
-   "tmax": 9.8,
-   "tmin": -1.7,
-   "pop": 100,
-   "snow": 2.03,
+   "tmax": 10.1,
+   "tmin": -2.6,
+   "pop": 95,
+   "snow": 1.82,
    "outdoor": "×"
   },
   {
    "date": "2027-01-02",
    "code": 71,
    "label": "小雪",
-   "tmax": 3.1,
-   "tmin": -5.0,
-   "pop": 84,
-   "snow": 0.49,
+   "tmax": 3.2,
+   "tmin": -4.0,
+   "pop": 65,
+   "snow": 0.7,
    "outdoor": "×"
   },
   {
    "date": "2027-01-03",
    "code": 71,
    "label": "小雪",
-   "tmax": 3.1,
-   "tmin": -3.0,
-   "pop": 69,
-   "snow": 0.42,
+   "tmax": 2.1,
+   "tmin": -3.9,
+   "pop": 85,
+   "snow": 1.05,
    "outdoor": "×"
+  },
+  {
+   "date": "2027-01-04",
+   "code": 3,
+   "label": "曇り",
+   "tmax": 6.5,
+   "tmin": -4.9,
+   "pop": 20,
+   "snow": 0,
+   "outdoor": "◎"
   }
  ],
  "holidays": [
@@ -257,6 +257,20 @@
  "news": {
   "serie": [
    {
+    "title": "楽天トラベル予約で人気温泉地ランキング2026、熱海が13年連続1位、別府・那須が続く、上位3温泉地で子ども連れの家族旅行が好調",
+    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9DNm91ajZuZ3VVdVEwMFFKSHFFdnN4TjRYajFDVjRTYlNUdEZEaFE3Ql9SQk83d05QOXRGU25KRHlERW5sX2xpWV9jYmVLeDhTQTdCcA?oc=5",
+    "source": "トラベルボイス",
+    "date": "2026-12-28",
+    "lang": "ja"
+   },
+   {
+    "title": "【新潟県初・全国のスキー場初（※）】ゲレンデの食事でもう並ばない！石打丸山スキー場『レストランバレーナ』がファストパス",
+    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0yMVFndG5xeVctS3YtRmIwOWUxMGNrWDg1WXdxN3JIcWlfU3hqbzdZNHY4dFBscXAwazdfbUZjWHBocTJYRWMtMy1qVjI2MnJmMVZMTlNoS29BRHo4ZVVkcHdJbjdteGVMa1NiTmJSeGd1c2tKNmc?oc=5",
+    "source": "ニコニコニュース",
+    "date": "2026-12-28",
+    "lang": "ja"
+   },
+   {
     "title": "木村観光庁長官、2026年は「全体として堅調」 訪日市場が多様化",
     "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFA1cWxyZ1JZRENHQzM3R1JPSjV5YV9pZ19uQVVFaDhJejRHaU40MXI2c2VEMWNNM0RxNjRYaEdaZzBfY1ZIM2JuZDJaM2hmRVZkQ3NlZg?oc=5",
     "source": "観光経済新聞",
@@ -264,10 +278,10 @@
     "lang": "ja"
    },
    {
-    "title": "【独自調査】2026年最新：外国人に人気の飲食店ランキング［帯広編］1位は「元祖 豚丼のぱんちょう」！| インバウンド人気飲食店ランキング #インバウンド #MEO",
-    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE4xS0ZGWTZXOGpWUHdST3kxRzhsV3NEX3QxNmpmaENXeEhuVVNVRWNLcWphcVpneXRCcmZDdU5IRENnMzdfdzdXZmJBaklHdk04MmFXRTVkc09UY1U1SW5DMDZkZ3BTbHB0NmI0?oc=5",
-    "source": "PR TIMES",
-    "date": "2026-12-25",
+    "title": "一回の訪日で100万円以上消費！“インバウンド富裕層”誘致へタクシードライバーが対応学ぶ　満足度の高いサービスとは？新潟",
+    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBIckRRYlJYRTRkV09JaF8tQm4xcXVFR3dvY0ZyMGQtX1JGZVY3UVlHb0hjRHQ1UGNEdTFRd2ZJM2pPVVJzb0tURlJfR3RVbFhLc29TNXNPUmpUZUR3NjBVWkdPZjk0R2c1V3p3OVJpcGgxQdIBd0FVX3lxTE5RWXdXNmVyblNKZ2I5d2Vsdkh0d3J3c19nWVVBM3ZCMjJfQ2lEOG52cVp6Q3NBSVZYS185VkZvdmVXM1Q1cUI2OWxvanBfVTNIcXYyYzJKM3l0VDMzUWdHVWFOT0lSMGczN014TXJKYkhQU09yTWxR?oc=5",
+    "source": "ｄメニューニュース",
+    "date": "2026-12-24",
     "lang": "ja"
    },
    {
@@ -313,13 +327,6 @@
     "lang": "ja"
    },
    {
-    "title": "訪日外国人の平均泊数、観光目的は韓国3.4泊〜フランス16.5泊｜国籍別の延べ泊数と泊まる県の冬ADR【2025年】",
-    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQelJqSVBpRnFsdUNJTExtTzRZSWJINFluNHhyWmFkQmlOSGVRMm1nOEJyRU5CMjcxOFFDTjVURjdSZzQyZS1vUGlPMi1XYkU2NEFIZUVhY1JjLWZITDJBRVlZdHJOZ3lRb0U4T2RYanRUckppR2psZjdtV0dyNEZDeFJqMmtPNS1QZmt0QWxhcWtmeEFscFpKX2s5X0hDSVVnYlR3?oc=5",
-    "source": "HotelBank",
-    "date": "2026-12-21",
-    "lang": "ja"
-   },
-   {
     "title": "海外カップルと日本の結婚式場をつなぐ「Japan Destination Wedding」インバウンドウェディング支援サービスを開始しました。",
     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBPQWNWZ25qYjJxOFFqaG9tR1dfd2x0T1R0LW52RUR4MUhNeVpkeURIWkJXdlFWUkEzYnlMNFctTXJwaDd0empHWDJ2Sko2NXJnTll1SmE1R0Qyb0Q1c2ZVN2RB?oc=5",
     "source": "Excite エキサイト",
@@ -327,21 +334,21 @@
     "lang": "ja"
    },
    {
-    "title": "神社仏閣は夕方閉門、課題だった京都観光「夜間の受け皿」として新スポット相次ぎ誕生",
-    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBPQTRwa05WdlZPV1pzcEd3N1NxZXZ5ckZqM0RSY0gwSlpMY18xUmxKSDlrbjhJS05MMURCTHRSUEdJNVBfQ1dmWXJRMGZDMWQ1Vk8yM2tsdV80Vllsc0JlQVdLcGtTeVpIM1V0RUthX25LUQ?oc=5",
-    "source": "Infoseek",
+    "title": "観光立国 さらなる飛躍へ",
+    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1JVExjZGNqWFBIZHBmbEk3RWRMdGE2bzEwbUluelItVVRraFZxazEtbEVXRW5rZnF0ZzRVOFlQbThtdGdYc200OWNWQUcxQWJnMXNBZA?oc=5",
+    "source": "公明党",
     "date": "2026-12-21",
-    "lang": "ja"
-   },
-   {
-    "title": "グランピング施設、5割が増収見込み 訪日客や家族連れに伸び",
-    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBGa21zanFSMzVMQVF6WE9MQWUtU19HT1RsU01qMEdtbEpuR20wLS1PNHBwckhnQTAyeDB0Z0ZsSWt2YnNCcV9LYnJsM1Q4cUpwd3o1NExFRU5QdlE1SGZNMXJNY2w0LWJEeGI4TA?oc=5",
-    "source": "日本経済新聞",
-    "date": "2026-12-18",
     "lang": "ja"
    }
   ],
   "larva": [
+   {
+    "title": "東京・蔵前のジム「NEIGHBORHOOD CLUB」がHYROX公式加盟！月会費1,000円永久割引など先着20名の特別キャンペーンも",
+    "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBPT254bjVuWkt4azkwMnQtaUFjMUctWEhNUGc4emJULVV4OVMtQWk3bGV1MFpmWFg5SmwxZVNmWG9wX3lQblpvVi10UDBrRXUyNGtj?oc=5",
+    "source": "STRAIGHT PRESS",
+    "date": "2026-12-29",
+    "lang": "ja"
+   },
    {
     "title": "那須地区広域、急患診療所で小児受け入れ　年末年始の日中",
     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQTzBqMUpuX29DZmVKejRuMDVpb3lBQXdNdHNXUk5JV1B1WjRwREtnZ25wZHctdmlJbExhRkgxaDBqdE50NUhWNXl2aW51QmFzRV85Nkw3cTYxTVJiSjdOaHliRGt4MlRtMDVXSEI5U2xCc1dNRUUzQ052QlpqR0JnOXJHVGJfZmtMcFh4Zl9zYTLSAZABQVVfeXFMUE8wajFKbl9vQ2ZlSno0bjA1aW95QUF3TXRzV1JOSVdQdVo0cERLZ2ducGR3LXZpSWxMYUZIMWgwanROdDVIVjV5dmludUJhc0VfOTZMN3E2MU1SYko3Tmh5YkRreDJUbTA1V0hCOVNsQnNXTUVFM0NOdkJaakdCZzlyR1RiX2ZrTHBYeGZfc2Ey?oc=5",
@@ -358,23 +365,30 @@
    },
    {
     "title": "鬼ごっこのチャンピオンが決まる！？ 新スポーツ「タッチボクシング」の大会『B-TOUCH 2027』を東京・大阪・福岡で開催！",
-    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQbXBmS21ZcHNjN21wVDZvSWRvM0luY1ROdmV3dFlDMVBmc0t2VnphbDhWMlpnM2dLQ0YxazltQlZPT28zeGlrcENBb2QwRnRjbjlBeVNLVEJDZlRZZERaZ2xfMFZWcjlGb1lXa21ZV0lvNFoxWGpvUUhUbkNRRFhlWA?oc=5",
-    "source": "南日本新聞",
+    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9ubEpEMlNUa1ItUlBDaU5wemFvSERFVFoxUE9seXlPdDZDX2hqTVhFX3dxZ29yWU9sdEhJLVdpQjQ2UFFxVmNFQ1ZaVjYweXRVT3M1Si1pYmc3Z3ZTSTBsZUVLb015VjRQbG8w?oc=5",
+    "source": "PR TIMES",
     "date": "2026-12-24",
     "lang": "ja"
    },
    {
-    "title": "大橋秀行が描くキッズボクサーの将来像 夢物語ではなくなった「第２の井上尚弥」誕生 技術で世界と渡り合う人材育成への改革＝前編＝（スポーツ報知）",
-    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9jMXpxVzhidXpXM3UyVWtXY0NaRWthcF81V3NLX0NqWDhUc0llWDU2NlBjOGxkZjR2Uk11SklZWkZhbjlxZHl0a3RjNDVRLUtmdTNfYlVXT3h1ZEJ1T1hVMTFNWmNVa0NmQ29HTUtCQnp6cmZiNGZ1UldGdmhqR1k?oc=5",
-    "source": "Yahoo!ニュース",
-    "date": "2026-12-22",
+    "title": "【ボクシング】村田諒太氏、古巣の名門帝拳ジムの新会長に就くことを発表「責任の重大さを感じています」",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQT3NRTGpsY3VPZTZYcXRSaHQyNFdCU3RlNkNDbWRjYkxkSDQyY3p5Z2JTakU5bThSVlc5TVljWGkxNFo4MmIwVng1MUFkc0g2Qkt3ZWc2ZlhHZUR4UGJ3aWpRR29LS2RJTmR3TkRlcktUSFhtbmEyLXd4dGRoS2c3MlVyUTE4SW1OVzVEYWFWbHpqa0Nf?oc=5",
+    "source": "サンスポ",
+    "date": "2026-12-23",
     "lang": "ja"
    },
    {
     "title": "【U-NEXT BOXING 大晦日編】無敗のホープ・尾崎優日が公開練習 世界王座への足掛かりとなる一戦へ",
-    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE8tWlZLRmNoSHh1a1kzTW5GWFZibUkxUGJOSWhjdmVFZE5nV0tOT3l4MnpMRDBlYnpTM0VCSVRiNjZ0QzBLcC1UVzZodXhVbFAtaDU4eS1seXJ2WktU?oc=5",
-    "source": "山陽新聞",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5rY0xMRWZKVGNQcERSUnRVU0htUHZzaEh2NHVZUi1wOUF6VXYwdUlKaFhCdW9pdnliUVFGV1lIeGd6VmZlNmRIcjNIMTlxYlhYRU5PaTRR?oc=5",
+    "source": "オリコンニュース",
     "date": "2026-12-22",
+    "lang": "ja"
+   },
+   {
+    "title": "人生を変えたボクシングとの出会い ～内藤大助氏インタビュー～",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBwM1dHdi1iQnVBS2EwZUN4ak1ENGlISHlUSVR6cWZsLTJNMndSUnBVbEFlZ1p3TWtIQ1JSMU5BdEJCTnhuZFZWMTFVWlRFNjdCdjRGUDR5WFZ4Zw?oc=5",
+    "source": "SPORTS COMMUNICATIONS",
+    "date": "2026-12-21",
     "lang": "ja"
    },
    {
@@ -383,23 +397,37 @@
     "source": "八王子ジャーニー",
     "date": "2026-12-19",
     "lang": "ja"
-   },
-   {
-    "title": "【鹿児島県初出店】ZEAL BOXING FITNESS 天文館店、2027年1月23日オープン!1月9日から先行無料体験",
-    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBFei1ySDFxNXA1TVJGX1gybi1yLURTNHZ4UE4xbnhtWTdJeU13NUhLSy1SUlVHU0VOT3htQmFob3IyWE9HUjB1RTZJRzhqRGVUdXpGWUJ4UzYxQ1gwcW81bzhFendlNmQzNkZJ?oc=5",
-    "source": "PR TIMES",
-    "date": "2026-12-14",
-    "lang": "ja"
-   },
-   {
-    "title": "【ボクシング】森脇唯人の弟・森脇海人と日大前主将の井上偉心、ともにプロデビュー戦の6回戦でKO勝ち 日大出身のワールドスポーツジム所属先輩後輩コンビ",
-    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMFhGdFJ2akJlU3cxQjlLRGdVMnludHcxVnZkS1pOMFJiVnBfcVNmNm9teHZPQjdTc2tDdWVhb0YwN2JMTHBZem1JcDJlZ3V5ZXFFWnQteEdBRlpGQ3gxVmQtX0ZaSF9Rc29zWnRMdVIxLXl5MjBXYjBaWEVfMU9QQzhNWHpxRHNUUm5maVNQb2t6eUoy?oc=5",
-    "source": "サンスポ",
-    "date": "2026-12-14",
-    "lang": "ja"
    }
   ],
   "panda": [
+   {
+    "title": "ショッピングを華やかに！栃木県那須塩原市で「那須ガーデンアウトレット ウインターイルミネーション」が開催中",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA3ZFdFQ19ZY3FOQmRJMTVEenFvcXEyemdja3NTWWRsWVFqOUNlcWFreUhGaUR5d0FtM2RvN1NrWHFZazlqVG9ZeWVvRXRFeTA1N2l4YjRn0gFbQVVfeXFMT2JrVkZwVDdfRnNvSFFrQ1pWekJFcHB6TlZqX1MySDZUdy1hemFIQVRGWDVwcUFOWFc4MmEzTmk3cXNodUhOQkFDZFNWc29YXzFLNVZNOFM0Umx4OA?oc=5",
+    "source": "ウォーカープラス",
+    "date": "2026-12-29",
+    "lang": "ja"
+   },
+   {
+    "title": "prove LiFEが幕張の昼マルシェ開催を決定、出店者と出演者を募集",
+    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBVRG02MU1HeGktUjVoSVBaLTQ3MklnS2FDa21jSjRVcHd5ZVNia3NHeGs4YjB2VzFybnB0Wk1kdWNVVVlVY2V0eFpRaFVKSGdadHhJaWJFQUxwbkJNRGluVA?oc=5",
+    "source": "とれまがニュース",
+    "date": "2026-12-28",
+    "lang": "ja"
+   },
+   {
+    "title": "幕張ベイパークで春のマルシェ開催決定！「NEIGHBORHOOD MARCHE vol.6」2027年3月6日・7日",
+    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5DOFlyc3FCYUtVTW1BZkduS0hzZ3lNaWZZaVIyZDMwMWZ1eS1TRy1sX09ickRPU1ZYZXoyMTY3R2hiaWlnWjlaS1Vmd05VSFBvYWZmYXdEMzZXeXRkWnhGQ0tBUmlqRXRhb2xN?oc=5",
+    "source": "PR TIMES",
+    "date": "2026-12-28",
+    "lang": "ja"
+   },
+   {
+    "title": "第5回 彩市～あったか冬市～ 出店者 追加募集！ | イベント | 年月日() - 月日() | 柏の葉T-SITE",
+    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE12REFFLTh4MjVMZlN3UEg5NE9SUTFqZ2NGWWlwVEZIWFZCVEd3UHljVVhjVHRaYVVkd1FCQTBhVUR1YUt0NVo1OG9ZY0RocGVjQ3NKQVQzZW1LTFRqY1Fxc3BtazZEMUVRTjB2djY0UFl4WWdiR2pzSA?oc=5",
+    "source": "蔦屋書店ポータル",
+    "date": "2026-12-28",
+    "lang": "ja"
+   },
    {
     "title": "栃木県産牛乳PRへ、来年5月に宇都宮でフェス 民間企業主催、1月29日まで出店者募集",
     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE11WVN4VUxMcU00SXJreGtfRm5IR1BFWndsajNRS2Z3bFI4VnlDOURDMGZpY1FQWGhkQm9XM28xNDFIVnp3VjJTTHBQQjY2SHdHZ2xOcmtnWTZqbjQ?oc=5",
@@ -436,6 +464,13 @@
     "lang": "ja"
    },
    {
+    "title": "【令和９年１月17日開催！】「いちご王国・栃木の日」イベント",
+    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNaXEzQlM4ZlFhcnRCSnZVWVp5WEFqZEVZYjlYNTAzdHVRUmtkV0t2UFY3VlZ4TlNkMmxUb2FvamE2SmtDNnlvaDkyZzU3STc0R2xXMEFTdzFKcFJCcEN0WXZFTFZVWTdWckpXYjVwZ0o0ZkM5MjNVSTBieVFSS0ZRT2ZTOEQxS0dodWhBSQ?oc=5",
+    "source": "栃木県公式ホームページ",
+    "date": "2026-12-22",
+    "lang": "ja"
+   },
+   {
     "title": "「農業ジョブ」を運営するシンクロ・フード、広島県の農業起業人材研修制度「ひろしまAgriRoots」の研修生募集を支援",
     "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBOaVgxbWN0aXVVVFU5SUwwZVlWeHR1bDFTczlFNXJwSjlSSlo4dzZmX3BtbEV2T2M4TGpxT0p0dWxrOU9yRk5HSEtkS2pEY2Rqa2M5c05CMmFtTEdsTjR0SldYRFhnZ2FzTTU4?oc=5",
     "source": "PR TIMES",
@@ -443,53 +478,32 @@
     "lang": "ja"
    },
    {
-    "title": "栃木県内でスリップ事故相次ぐ 那須塩原市では多重事故で６２歳男性死亡－NEWS",
-    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE91aC02dHl4MjllekFzQVdESzF5ZmRfNUlQU3VYVkxqamhPOFRod1Z6aG5GeTY1QzJVRktYWEVPR3k5STZFcWw5N3pMaDIyZTM1Z2dZMEcyUlZMVmR0bzJJ?oc=5",
-    "source": "https://www.tochigi-tv.jp/",
-    "date": "2026-12-22",
-    "lang": "ja"
-   },
-   {
-    "title": "第26回エコフェスタを開催します！",
-    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPQnRtcHdHajl1TDBTN1VBN0FUYXM0anlnNmE2WGJGVEI4ck9pbm1qN3h0VVNtUkRhY2Z2NEhQS3R2bDFiSGdZdHlSR0NGSE15UVRFVXRDZFk4Tjdac2lrQ1I2XzBwaklnUjBWem04MVV5ZTNXVGdfUHd5Z0dXdWY4TlB2Z01ITE9RUThkdw?oc=5",
-    "source": "大田区",
-    "date": "2026-12-18",
-    "lang": "ja"
-   },
-   {
-    "title": "【国内最大級のキッチンカーポータル運営会社が新サービス始動】マルシェ出店者と主催者をつなぐ「テント出店 JAPAN」",
-    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1CX0VaWnZ2dzlnaEp1NnFlakhLekdhUjFoNGtraUxjQ3FLWVlMUkM5ZldSN0F2a2VqQ2JCOFR2UWZ4ckQwV3F2OHhyUnhtTld6YjdiZ1JKbzZzM0hNdXRvc08tcW56bm45WWFDcTVpTXRFdw?oc=5",
-    "source": "Infoseek",
-    "date": "2026-12-18",
-    "lang": "ja"
-   },
-   {
-    "title": "光の祭典「TOKYO LIGHTS 2027」開催決定！",
-    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5EaWphZnBrdUtkSGNwdWVCNjZvM1lKSTc2cmNMckw0akZGYjAyNkwxVnF1YnU2U293QkRCTVNMUkJVRmZnbnR4SERhT1RzQm5IQ0QyWGZPVzJvNlRCemFHU2R1NzlwalNMZkpr?oc=5",
-    "source": "PR TIMES",
-    "date": "2026-12-18",
-    "lang": "ja"
-   },
-   {
-    "title": "光の祭典「TOKYO LIGHTS 2027」開催！プロジェクションマッピング国際大会作品募集|12月",
-    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE4zUmExbjBDTFNuUno1bGlTMm1XTVgyajdSVkU5QktPcmVUa3J3QWhrUUlIOUFra2tZOEdTbHdDOVJ1V0lZa0M3WTdTSVNBOXRQWWoxaXlETXFMVnk1UXIySVJZNFczeEV0ZlJYZk1vM05HZFp0?oc=5",
-    "source": "都庁総合ホームページ",
-    "date": "2026-12-18",
-    "lang": "ja"
-   },
-   {
-    "title": "牧場のクリスマス彩る10万球 那須塩原の千本松牧場でイルミネーション",
-    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5XY3VqR0pGNkJpQzhfZHhWd2hJMDZxN0RzMURXN2drZ1dqSTRGaTFqbVpQNW1tYkFmWXBQd3NfM21LZWxnSFVrR2RzQXVBTUhRM3diMF9lNmdmZGs?oc=5",
-    "source": "下野新聞社",
-    "date": "2026-12-17",
+    "title": "那須塩原に「クルマの総合テーマパーク」誕生…3施設を一体運営、2027年1月以降リニューアル",
+    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFAtcTNaeDFlWE5qeXFwQk9QOHVwTzFXUXc5NUFBZ2Fvd1BpVFJjN1ZvMmtnaG9jeml5bUpIMUtqU1AtQzBCem1tNjFkQUktSmJrNWdna2tKcXFLYWZ0YkxF?oc=5",
+    "source": "レスポンス（Response.jp）",
+    "date": "2026-12-20",
     "lang": "ja"
    }
   ],
   "ura": [
    {
+    "title": "【那須塩原市】TSUTAYA黒磯店が2026年12月27日をもってCDレンタルの取り扱いを終了。DVDやコミックなどはレンタル継続。",
+    "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFB4enpvb1pxZm51d0pobVhfZ2hPZHpBemREOGIzUktMMllkWkhYRmJCM1hIUXNTaE91Zkpmdlg5eFlaUUxoOHh4RVJVb3VacWlXLWZKZ0RndTg1WFdndUNKR0h3alRHQ2dKcGtocURMY3JOa20zWkx4YjlxNXE?oc=5",
+    "source": "地域ニュースサイト号外NET",
+    "date": "2026-12-29",
+    "lang": "ja"
+   },
+   {
     "title": "【那須塩原市】国内2拠点目のカフェが誕生。那須ガーデンアウトレットの「マイケル・コース」が2026年12月18日にリニューアルオープン。",
     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE45eTNZaUlTTnpsZXFqSWY5QW1GQ2FyWkdJOWhyMktzcEZtU1pZM3V2bzRSRWxGeGFUOFk2dDVXY1Bxejk3V0J0azVfTG1mTEZyek8tUGpzd010dFE0ME8zVGFLM2FWcFRwRlVSajMtcWZHckNKR1E?oc=5",
     "source": "地域ニュースサイト号外NET",
+    "date": "2026-12-28",
+    "lang": "ja"
+   },
+   {
+    "title": "【食のトレンド｜2026年振り返り・2027年予測】圧倒的な節約意識と継続人気の蒸し調理＆ワンパン、腸活レシピ",
+    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1Oc3RkSV9sSmJpQVlUMEl3VXpGb3ZLazVTT01xVm40cl9mVERpSmJJM19jX2o0NTBGYVFoYnRJeTNVbElLcVlzQ3UtbDNfbnpldndCOEt2bnhkUTN4Z2E0RlhKWm9TNHRKaFJZ?oc=5",
+    "source": "PR TIMES",
     "date": "2026-12-28",
     "lang": "ja"
    },
@@ -536,17 +550,10 @@
     "lang": "ja"
    },
    {
-    "title": "（栃木）那須塩原市黒磯で盗撮の疑い　１２月２１日",
-    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNdnNlbjI3c09admlXakk0dDFMNlczZ0tzZ0hZNTBKVlRhOUIza3ZlUFlNY2hyU3FHaUtGUUpuSjIzVXNQWFdyNUxzTDFOTUFtd0NYMGRaRmpsa1ZiUElGMTlpMHBwWXhrX3dpUzAxdHplUTZ5enAzM3c3eW42LWZXV2FadVBRMzRWSGlncER3MF9TOXpXRVgycFdER1LSAaIBQVVfeXFMTS1HaVhVc3hucjNDWmZOZE05ak15NGQ5TWsxemZycXdtbTR6aGRCLWk1cEktZEdMM0F6QmtxT2w1WDBxVGozWHdEeU1tRjJLVWdlLWVMZUVJaGt6YnBSVzR1SnB4TnVLWTFJR1gwUV9lUGRjaDlIckJsbHhaSnYzUTE0cDdwMk9oZmJRRDd1bld3cTVWZm52UUJWcExzcDFJQWdn?oc=5",
+    "title": "（栃木）那須塩原市本町で盗撮の疑い　１２月１８日",
+    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOVjY2TmNZMmNERnNCRkJ6RE9iWVo0U2lxOVlLM1c4YXlLQjNDUllNckdabTFwVXNEY2JEYTZsLTlxNWlCdzFLTkdtb0dWaG1VR2pBbTV6aWYyUGl5S0trTUFtMzNETnUxUnlBenlnVzUxRHZFQjctMDV4OUhIamRwOUlxU0s0VXM4TUxPem5YQ2NmNHZRVVgzM1JaYVjSAaIBQVVfeXFMTVUwVGpYVEhBOHdORkhvLUt1MEdON290ZWRVU3J1YlY1dHViQnZtbGRtQlpLcHg1aU03UmhoSTV2S2VUd3lXeTNtbTJOd2pHV1hRbDUtNXNxcUd1OEgycWE0d05PWjVDSV95Q2JXYWZkT0NIRFUzY3J5R2N3M19KMTQ1bGU1S3lPTWlMX3hTblAwZThWd09zSnNqcENQRWd2UTFR?oc=5",
     "source": "ｄメニューニュース",
-    "date": "2026-12-21",
-    "lang": "ja"
-   },
-   {
-    "title": "【那須塩原市】出汁の染みたおでんと栃木のお酒。黒磯に居酒屋「夜灯処 yoruno.」が2026年10月23日にオープン。",
-    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA3T0VEazBaN2gwVi02ajBDYksxZWlJMk0xeTBlNTBkeUlXUzQweF9xXzRzUVlaVmtIZ0tQSkU1ZS1jdmtvaEl3NldrMzV0ZjlaZ1B0R2NUTkxPaGYxQk1SaVl1Ul9CUDhwNDBBRg?oc=5",
-    "source": "地域ニュースサイト号外NET",
-    "date": "2026-12-20",
+    "date": "2026-12-18",
     "lang": "ja"
    },
    {
@@ -562,13 +569,6 @@
     "source": "グルメ Watch",
     "date": "2026-12-17",
     "lang": "ja"
-   },
-   {
-    "title": "消費税減税で外食支援“105円クーポン”効果に疑問の声も 個人店が危機感、大手は値下げ 全国の飲食店と“総菜開発”…外食救う動き",
-    "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5iVEdEb2RsaUV6RUs1blNxNzJDbFR1WXBNQ05mUFNjU0I2NlBOR2xjNHdKMGp5cHVRT3hCQ09nM0wyZGFqN0RxcGZ0cGZuVGRzY056Nzg1UTBGeDF6ckFlX0VMVG0wLVk2YW1rZHBGbl9lcEtJZHdmcHpEY3g?oc=5",
-    "source": "日テレNEWS NNN",
-    "date": "2026-12-16",
-    "lang": "ja"
    }
   ]
  },
@@ -583,8 +583,8 @@
    "kind": "fx",
    "tone": "up",
    "label": "アメリカ 1USD",
-   "value": "¥161.95  円安 +1.4%",
-   "detail": "30日前比 +1.4%（2026-12-24 時点）。円安ほどアメリカからの旅行者にとって日本が割安になります。",
+   "value": "¥162.57  円安 +1.8%",
+   "detail": "30日前比 +1.8%（2026-12-28 時点）。円安ほどアメリカからの旅行者にとって日本が割安になります。",
    "action": "海外OTA向け料金を上げ気味に。英語ページの露出を強化",
    "priority": 9,
    "id": "s1"
@@ -599,8 +599,8 @@
    "kind": "fx",
    "tone": "info",
    "label": "ユーロ圏 1EUR",
-   "value": "¥173.21  横ばい -0.4%",
-   "detail": "30日前比 -0.4%（2026-12-24 時点）。円安ほどユーロ圏からの旅行者にとって日本が割安になります。",
+   "value": "¥173.58  横ばい -0.2%",
+   "detail": "30日前比 -0.2%（2026-12-28 時点）。円安ほどユーロ圏からの旅行者にとって日本が割安になります。",
    "action": "大きな変化なし。通常どおり",
    "priority": 3,
    "id": "s2"
@@ -615,8 +615,8 @@
    "kind": "fx",
    "tone": "info",
    "label": "イギリス 1GBP",
-   "value": "¥206.90  横ばい -0.7%",
-   "detail": "30日前比 -0.7%（2026-12-24 時点）。円安ほどイギリスからの旅行者にとって日本が割安になります。",
+   "value": "¥207.78  横ばい -0.2%",
+   "detail": "30日前比 -0.2%（2026-12-28 時点）。円安ほどイギリスからの旅行者にとって日本が割安になります。",
    "action": "大きな変化なし。通常どおり",
    "priority": 3,
    "id": "s3"
@@ -631,8 +631,8 @@
    "kind": "fx",
    "tone": "info",
    "label": "オーストラリア 1AUD",
-   "value": "¥105.54  横ばい +0.0%",
-   "detail": "30日前比 +0.0%（2026-12-24 時点）。円安ほどオーストラリアからの旅行者にとって日本が割安になります。",
+   "value": "¥105.69  横ばい +0.1%",
+   "detail": "30日前比 +0.1%（2026-12-28 時点）。円安ほどオーストラリアからの旅行者にとって日本が割安になります。",
    "action": "大きな変化なし。通常どおり",
    "priority": 3,
    "id": "s4"
@@ -647,8 +647,8 @@
    "kind": "fx",
    "tone": "up",
    "label": "韓国 100KRW",
-   "value": "¥12.13  円安 +1.2%",
-   "detail": "30日前比 +1.2%（2026-12-24 時点）。円安ほど韓国からの旅行者にとって日本が割安になります。",
+   "value": "¥12.14  円安 +1.2%",
+   "detail": "30日前比 +1.2%（2026-12-28 時点）。円安ほど韓国からの旅行者にとって日本が割安になります。",
    "action": "海外OTA向け料金を上げ気味に。英語ページの露出を強化",
    "priority": 3,
    "id": "s5"
@@ -663,8 +663,8 @@
    "kind": "fx",
    "tone": "up",
    "label": "香港 1HKD",
-   "value": "¥20.66  円安 +1.4%",
-   "detail": "30日前比 +1.4%（2026-12-24 時点）。円安ほど香港からの旅行者にとって日本が割安になります。",
+   "value": "¥20.74  円安 +1.8%",
+   "detail": "30日前比 +1.8%（2026-12-28 時点）。円安ほど香港からの旅行者にとって日本が割安になります。",
    "action": "海外OTA向け料金を上げ気味に。英語ページの露出を強化",
    "priority": 3,
    "id": "s6"
@@ -679,8 +679,8 @@
    "kind": "fx",
    "tone": "up",
    "label": "中国 1CNY",
-   "value": "¥24.25  円安 +1.1%",
-   "detail": "30日前比 +1.1%（2026-12-24 時点）。円安ほど中国からの旅行者にとって日本が割安になります。",
+   "value": "¥24.33  円安 +1.4%",
+   "detail": "30日前比 +1.4%（2026-12-28 時点）。円安ほど中国からの旅行者にとって日本が割安になります。",
    "action": "海外OTA向け料金を上げ気味に。英語ページの露出を強化",
    "priority": 3,
    "id": "s7"
@@ -693,11 +693,11 @@
    "flag": "sg",
    "place": "シンガポール",
    "kind": "fx",
-   "tone": "info",
+   "tone": "up",
    "label": "シンガポール 1SGD",
-   "value": "¥124.66  横ばい +0.9%",
-   "detail": "30日前比 +0.9%（2026-12-24 時点）。円安ほどシンガポールからの旅行者にとって日本が割安になります。",
-   "action": "大きな変化なし。通常どおり",
+   "value": "¥124.95  円安 +1.1%",
+   "detail": "30日前比 +1.1%（2026-12-28 時点）。円安ほどシンガポールからの旅行者にとって日本が割安になります。",
+   "action": "海外OTA向け料金を上げ気味に。英語ページの露出を強化",
    "priority": 3,
    "id": "s8"
   },
@@ -712,7 +712,7 @@
    "tone": "up",
    "label": "タイ 1THB",
    "value": "¥4.78  円安 +1.4%",
-   "detail": "30日前比 +1.4%（2026-12-24 時点）。円安ほどタイからの旅行者にとって日本が割安になります。",
+   "detail": "30日前比 +1.4%（2026-12-28 時点）。円安ほどタイからの旅行者にとって日本が割安になります。",
    "action": "海外OTA向け料金を上げ気味に。英語ページの露出を強化",
    "priority": 3,
    "id": "s9"
@@ -726,7 +726,7 @@
    "place": "日本",
    "kind": "holiday",
    "tone": "warn",
-   "label": "次の連休まで1日",
+   "label": "次の連休まで0日",
    "value": "12/29〜1/3  6連休",
    "detail": "元日。首都圏からの国内客が動く期間です。",
    "action": "連休中は料金を+20〜30%、最低2泊に。直前割は出さない",
@@ -760,7 +760,7 @@
    "tone": "warn",
    "label": "今週末の出店天気",
    "value": "土× 日×",
-   "detail": "1/2 小雪 降水84% 3℃ / 1/3 小雪 降水69% 3℃",
+   "detail": "1/2 小雪 降水65% 3℃ / 1/3 小雪 降水85% 2℃",
    "action": "屋根付き・屋内会場を優先。雨天中止の連絡先を確認",
    "priority": 8,
    "id": "s12"
@@ -775,7 +775,7 @@
    "kind": "weather",
    "tone": "info",
    "label": "降雪予報（7日間）",
-   "value": "積雪 計3cm",
+   "value": "積雪 計4cm",
    "detail": "那須・塩原エリアに雪の予報。スキー客と、雪道を避けたいキャンセルの両方が起きます。",
    "action": "スキー場アクセス・スタッドレス案内を予約者に送る",
    "priority": 7,
@@ -887,9 +887,9 @@
    "kind": "food",
    "tone": "warn",
    "label": "食材の値動き（直近14日のニュース）",
-   "value": "▲高騰 卵・牛肉・鶏肉　▼値下がり 野菜・米",
-   "detail": "野菜：葉物野菜の価格が二極化 レタスとキャベツは値下がり ハクサイは高止まり続きそう（テレビ朝日系（ANN）） / 米：「令和の米騒動」から一転、コメの価格が下落 岩手1次産業の苦境 / 卵：２５年の農業総産出額、過去最高 コメや鶏卵の価格上昇で",
-   "action": "卵・牛肉・鶏肉を多く使うメニューの価格・量を見直し、野菜・米でおすすめメニューを",
+   "value": "▲高騰 卵・牛肉・鶏肉　▼値下がり 米・野菜",
+   "detail": "米：都内物価2.8％上昇 米価下落続く、電気代14.7％高 / 野菜：葉物野菜の価格が二極化 レタスとキャベツは値下がり ハクサイは高止まり続きそう（テレビ朝日系（ANN）） / 卵：２５年の農業総産出額、過去最高 コメや鶏卵の価格上昇で",
+   "action": "卵・牛肉・鶏肉を多く使うメニューの価格・量を見直し、米・野菜でおすすめメニューを",
    "priority": 8,
    "id": "s20"
   },
@@ -1198,6 +1198,22 @@
   {
    "biz": "serie",
    "scope": "local",
+   "lat": 37.02,
+   "lng": 140.12,
+   "flag": "jp",
+   "place": "那須",
+   "kind": "news",
+   "tone": "info",
+   "label": "ニュース・トラベルボイス",
+   "value": "楽天トラベル予約で人気温泉地ランキング2026、熱海が13年連続1位、別府・那須が続く、上位3温泉地で子ども連れの家族旅行が好調",
+   "detail": "2026-12-28 トラベルボイス",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9DNm91ajZuZ3VVdVEwMFFKSHFFdnN4TjRYajFDVjRTYlNUdEZEaFE3Ql9SQk83d05QOXRGU25KRHlERW5sX2xpWV9jYmVLeDhTQTdCcA?oc=5",
+   "priority": 2,
+   "id": "s38"
+  },
+  {
+   "biz": "serie",
+   "scope": "local",
    "lat": 36.9617,
    "lng": 140.0461,
    "flag": "jp",
@@ -1209,7 +1225,7 @@
    "detail": "2026-12-22 https://www.tochigi-tv.jp/",
    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE91aC02dHl4MjllekFzQVdESzF5ZmRfNUlQU3VYVkxqamhPOFRod1Z6aG5GeTY1QzJVRktYWEVPR3k5STZFcWw5N3pMaDIyZTM1Z2dZMEcyUlZMVmR0bzJJ?oc=5",
    "priority": 2,
-   "id": "s38"
+   "id": "s39"
   },
   {
    "biz": "serie",
@@ -1225,7 +1241,7 @@
    "detail": "2026-12-22 HotelBank",
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQYzJ5MHVwZGo3Z1cxRVpzekFPeXAzSWhwaHRUNWN0dDVqTnRnUHhNanBFNlF0bWpOaFBUZkVXeE92UFQ1ZXp5amFNT3BFczZuRWJicUZReW9Rdk5ZUy0yS2oyOGplUE1FT1VKS3F3eElpM2lEanlCRzdyVVlQOFRZeXpRWERsWThjMEVVZEJNTXd0OXRfV0hvMU9pNkp3TTViaDdEaGlNS1NuNVZCd1Bfdjk0TnFXM280RmRiaGV3?oc=5",
    "priority": 2,
-   "id": "s39"
+   "id": "s40"
   },
   {
    "biz": "serie",
@@ -1241,7 +1257,7 @@
    "detail": "2026-12-22 訪日ラボ",
    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1HbU5EQ0t5T1ZRRExnWHVHN1U5RElBcGM3b0F5Q0JtbjZPT2lnLVBmanJGQU5zdGJuWEVhTk5xSDZxelRuTUZEOTB4NmJBTmhadGpFd0xZSXdvbjZUcWJySmxTUTFPSkU?oc=5",
    "priority": 2,
-   "id": "s40"
+   "id": "s41"
   },
   {
    "biz": "serie",
@@ -1256,22 +1272,6 @@
    "value": "子供や女性に対する不審者情報等(那須塩原警察署)",
    "detail": "2026-12-21 下野新聞社",
    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9pZk8yYWMzeW9HZEdBeWduYVhacmYwUUVzb2tRZlZodWdDZEVVSUFpRlVRZTR4MC1ibW82Q2RyMDMxbzVKRU1xOFRBN085NThtZ0RsZWlEZ29POWM?oc=5",
-   "priority": 2,
-   "id": "s41"
-  },
-  {
-   "biz": "serie",
-   "scope": "world",
-   "lat": 36.5,
-   "lng": 127.8,
-   "flag": "kr",
-   "place": "kr",
-   "kind": "news",
-   "tone": "info",
-   "label": "ニュース・HotelBank",
-   "value": "訪日外国人の平均泊数、観光目的は韓国3.4泊〜フランス16.5泊｜国籍別の延べ泊数と泊まる県の冬ADR【2025年】",
-   "detail": "2026-12-21 HotelBank",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQelJqSVBpRnFsdUNJTExtTzRZSWJINFluNHhyWmFkQmlOSGVRMm1nOEJyRU5CMjcxOFFDTjVURjdSZzQyZS1vUGlPMi1XYkU2NEFIZUVhY1JjLWZITDJBRVlZdHJOZ3lRb0U4T2RYanRUckppR2psZjdtV0dyNEZDeFJqMmtPNS1QZmt0QWxhcWtmeEFscFpKX2s5X0hDSVVnYlR3?oc=5",
    "priority": 2,
    "id": "s42"
   },
@@ -1292,18 +1292,18 @@
    "id": "s43"
   },
   {
-   "biz": "serie",
+   "biz": "larva",
    "scope": "japan",
-   "lat": 35.01,
-   "lng": 135.77,
+   "lat": 35.6812,
+   "lng": 139.7671,
    "flag": "jp",
-   "place": "京都",
+   "place": "東京",
    "kind": "news",
    "tone": "info",
-   "label": "ニュース・Infoseek",
-   "value": "神社仏閣は夕方閉門、課題だった京都観光「夜間の受け皿」として新スポット相次ぎ誕生",
-   "detail": "2026-12-21 Infoseek",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBPQTRwa05WdlZPV1pzcEd3N1NxZXZ5ckZqM0RSY0gwSlpMY18xUmxKSDlrbjhJS05MMURCTHRSUEdJNVBfQ1dmWXJRMGZDMWQ1Vk8yM2tsdV80Vllsc0JlQVdLcGtTeVpIM1V0RUthX25LUQ?oc=5",
+   "label": "ニュース・STRAIGHT PRESS",
+   "value": "東京・蔵前のジム「NEIGHBORHOOD CLUB」がHYROX公式加盟！月会費1,000円永久割引など先着20名の特別キャンペーンも",
+   "detail": "2026-12-29 STRAIGHT PRESS",
+   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBPT254bjVuWkt4azkwMnQtaUFjMUctWEhNUGc4emJULVV4OVMtQWk3bGV1MFpmWFg5SmwxZVNmWG9wX3lQblpvVi10UDBrRXUyNGtj?oc=5",
    "priority": 2,
    "id": "s44"
   },
@@ -1332,12 +1332,28 @@
    "place": "東京",
    "kind": "news",
    "tone": "info",
-   "label": "ニュース・南日本新聞",
+   "label": "ニュース・PR TIMES",
    "value": "鬼ごっこのチャンピオンが決まる！？ 新スポーツ「タッチボクシング」の大会『B-TOUCH 2027』を東京・大阪・福岡で開催！",
-   "detail": "2026-12-24 南日本新聞",
-   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQbXBmS21ZcHNjN21wVDZvSWRvM0luY1ROdmV3dFlDMVBmc0t2VnphbDhWMlpnM2dLQ0YxazltQlZPT28zeGlrcENBb2QwRnRjbjlBeVNLVEJDZlRZZERaZ2xfMFZWcjlGb1lXa21ZV0lvNFoxWGpvUUhUbkNRRFhlWA?oc=5",
+   "detail": "2026-12-24 PR TIMES",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9ubEpEMlNUa1ItUlBDaU5wemFvSERFVFoxUE9seXlPdDZDX2hqTVhFX3dxZ29yWU9sdEhJLVdpQjQ2UFFxVmNFQ1ZaVjYweXRVT3M1Si1pYmc3Z3ZTSTBsZUVLb015VjRQbG8w?oc=5",
    "priority": 2,
    "id": "s46"
+  },
+  {
+   "biz": "panda",
+   "scope": "local",
+   "lat": 36.9617,
+   "lng": 140.0461,
+   "flag": "jp",
+   "place": "那須塩原",
+   "kind": "news",
+   "tone": "info",
+   "label": "ニュース・ウォーカープラス",
+   "value": "ショッピングを華やかに！栃木県那須塩原市で「那須ガーデンアウトレット ウインターイルミネーション」が開催中",
+   "detail": "2026-12-29 ウォーカープラス",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA3ZFdFQ19ZY3FOQmRJMTVEenFvcXEyemdja3NTWWRsWVFqOUNlcWFreUhGaUR5d0FtM2RvN1NrWHFZazlqVG9ZeWVvRXRFeTA1N2l4YjRn0gFbQVVfeXFMT2JrVkZwVDdfRnNvSFFrQ1pWekJFcHB6TlZqX1MySDZUdy1hemFIQVRGWDVwcUFOWFc4MmEzTmk3cXNodUhOQkFDZFNWc29YXzFLNVZNOFM0Umx4OA?oc=5",
+   "priority": 2,
+   "id": "s47"
   },
   {
    "biz": "panda",
@@ -1353,7 +1369,7 @@
    "detail": "2026-12-27 下野新聞社",
    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE11WVN4VUxMcU00SXJreGtfRm5IR1BFWndsajNRS2Z3bFI4VnlDOURDMGZpY1FQWGhkQm9XM28xNDFIVnp3VjJTTHBQQjY2SHdHZ2xOcmtnWTZqbjQ?oc=5",
    "priority": 2,
-   "id": "s47"
+   "id": "s48"
   },
   {
    "biz": "panda",
@@ -1369,7 +1385,7 @@
    "detail": "2026-12-25 ｄメニューニュース",
    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPMDBEYUlfMG5aMFhINVh2a3ZnRUtEVk1jNmdIYlRHZ1JTUVNNQWxFS0tkbnhrWEhrUjRnNFpONmgyY19qWHd5dV90LW91aVkwVmlKcHpYQWxqLWhDVmxrMFlBV0RqWFFxVENZR3c3TWtTYkYtdWFHSTZEVl80RXpaY0prZ3M4WGFZNV9B0gGQAUFVX3lxTFA0ZVhnQmtkVnhNYlRmenNvWHc4OGlTZE9udENxajZEV0c5S3hUUzk0OHRtMlFXb3QtNmVIMW5CWW9HX2I0cUpWaXd1blhpTDZzb3VnN0UwOEtMS1d4Y2FrUnVob2JrcUs3QWVaUjQzTm1WNEJKLUpiV0lpNG9VY0JDQmllQXh4T2ZPZnNTTmpJTQ?oc=5",
    "priority": 2,
-   "id": "s48"
+   "id": "s49"
   },
   {
    "biz": "panda",
@@ -1385,7 +1401,7 @@
    "detail": "2026-12-24 家サイト",
    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5CU29RNDMwMU52Z2haeEhlUmFFUG1zQk8ySUxnUURFX0l5OWpwWHNVZ1JLaXlaWWloS09VX19qR2VuOGtTT1F1c1BhRVd1NDVjQ2MwQ1JHOEZ3LU9MQ1JQZEp0VDlfa1F0LXc?oc=5",
    "priority": 2,
-   "id": "s49"
+   "id": "s50"
   },
   {
    "biz": "panda",
@@ -1401,7 +1417,7 @@
    "detail": "2026-12-24 MICE TIMES ONLINE",
    "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBVaFczSFpQelBKcUl4QS1hVEJDUTZwY0ZIa1Fwb1RhVW9VQkRBdWhPUVRJWTFhUjIxam5ZUzhYVF8xSlhGX0tTdnpYTQ?oc=5",
    "priority": 2,
-   "id": "s50"
+   "id": "s51"
   },
   {
    "biz": "panda",
@@ -1417,7 +1433,23 @@
    "detail": "2026-12-23 valuepress",
    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBFYnI2dG9XLTZET0lqTm5Zd3ZuMGpBbVEwNXhadVItRUktMFpLZFVhbXB2V3ZUTFM2S2RxOENSZ0t0WXRMZUVVdk9pcndpTG1NUG05OXpsVXRDVlk?oc=5",
    "priority": 2,
-   "id": "s51"
+   "id": "s52"
+  },
+  {
+   "biz": "panda",
+   "scope": "local",
+   "lat": 36.555,
+   "lng": 139.883,
+   "flag": "jp",
+   "place": "栃木",
+   "kind": "news",
+   "tone": "info",
+   "label": "ニュース・栃木県公式ホームページ",
+   "value": "【令和９年１月17日開催！】「いちご王国・栃木の日」イベント",
+   "detail": "2026-12-22 栃木県公式ホームページ",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNaXEzQlM4ZlFhcnRCSnZVWVp5WEFqZEVZYjlYNTAzdHVRUmtkV0t2UFY3VlZ4TlNkMmxUb2FvamE2SmtDNnlvaDkyZzU3STc0R2xXMEFTdzFKcFJCcEN0WXZFTFZVWTdWckpXYjVwZ0o0ZkM5MjNVSTBieVFSS0ZRT2ZTOEQxS0dodWhBSQ?oc=5",
+   "priority": 2,
+   "id": "s53"
   },
   {
    "biz": "panda",
@@ -1428,12 +1460,28 @@
    "place": "那須塩原",
    "kind": "news",
    "tone": "info",
-   "label": "ニュース・下野新聞社",
-   "value": "牧場のクリスマス彩る10万球 那須塩原の千本松牧場でイルミネーション",
-   "detail": "2026-12-17 下野新聞社",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5XY3VqR0pGNkJpQzhfZHhWd2hJMDZxN0RzMURXN2drZ1dqSTRGaTFqbVpQNW1tYkFmWXBQd3NfM21LZWxnSFVrR2RzQXVBTUhRM3diMF9lNmdmZGs?oc=5",
+   "label": "ニュース・レスポンス（Response.jp）",
+   "value": "那須塩原に「クルマの総合テーマパーク」誕生…3施設を一体運営、2027年1月以降リニューアル",
+   "detail": "2026-12-20 レスポンス（Response.jp）",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFAtcTNaeDFlWE5qeXFwQk9QOHVwTzFXUXc5NUFBZ2Fvd1BpVFJjN1ZvMmtnaG9jeml5bUpIMUtqU1AtQzBCem1tNjFkQUktSmJrNWdna2tKcXFLYWZ0YkxF?oc=5",
    "priority": 2,
-   "id": "s52"
+   "id": "s54"
+  },
+  {
+   "biz": "ura",
+   "scope": "local",
+   "lat": 36.9731,
+   "lng": 140.0555,
+   "flag": "jp",
+   "place": "黒磯",
+   "kind": "news",
+   "tone": "info",
+   "label": "ニュース・地域ニュースサイト号外NET",
+   "value": "【那須塩原市】TSUTAYA黒磯店が2026年12月27日をもってCDレンタルの取り扱いを終了。DVDやコミックなどはレンタル継続。",
+   "detail": "2026-12-29 地域ニュースサイト号外NET",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFB4enpvb1pxZm51d0pobVhfZ2hPZHpBemREOGIzUktMMllkWkhYRmJCM1hIUXNTaE91Zkpmdlg5eFlaUUxoOHh4RVJVb3VacWlXLWZKZ0RndTg1WFdndUNKR0h3alRHQ2dKcGtocURMY3JOa20zWkx4YjlxNXE?oc=5",
+   "priority": 2,
+   "id": "s55"
   },
   {
    "biz": "ura",
@@ -1449,7 +1497,7 @@
    "detail": "2026-12-28 地域ニュースサイト号外NET",
    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE45eTNZaUlTTnpsZXFqSWY5QW1GQ2FyWkdJOWhyMktzcEZtU1pZM3V2bzRSRWxGeGFUOFk2dDVXY1Bxejk3V0J0azVfTG1mTEZyek8tUGpzd010dFE0ME8zVGFLM2FWcFRwRlVSajMtcWZHckNKR1E?oc=5",
    "priority": 2,
-   "id": "s53"
+   "id": "s56"
   },
   {
    "biz": "ura",
@@ -1465,7 +1513,7 @@
    "detail": "2026-12-24 地域ニュースサイト号外NET",
    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE84ZnFMWWxUNWNnR3FBT1J5RXluMFd1X0cwQWdrQllCT1dWbXppVllJc1plWGRZd3ctXzVnc3lpWk9PUlI5Y2x2OFJSTHhJb0NXakYyakI4bTRLcXU4Zi11Z3VUVVd6ckhtWU9SenJn?oc=5",
    "priority": 2,
-   "id": "s54"
+   "id": "s57"
   },
   {
    "biz": "ura",
@@ -1481,7 +1529,7 @@
    "detail": "2026-12-23 Yahoo!ニュース",
    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFAxT2dfRXNBYmh5dE05VGVBUi1ucXlfTFRQVDMwaVNuMUh4Sk1CZWdZXzh5YXlyaXVhZTROSm9hZ0RFcmgycnhYT1JmcUI5WjdUSnZkWXRMdG04Y2lWVmdBQmdjYWNWX1BHdjRCX3ZLX2FSNDNiSnVkbWxCN1lHSWM?oc=5",
    "priority": 2,
-   "id": "s55"
+   "id": "s58"
   },
   {
    "biz": "ura",
@@ -1497,39 +1545,23 @@
    "detail": "2026-12-22 地域ニュースサイト号外NET",
    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5qQzJmSjRDdnh2TVpxcHFJTjcxUGdKdmcwb1BfSVlaLUp0dGJULVVmRXFleVRFVVVYTTFBZ0pQZHlMWnZKbDFLaUJrTnNFYVVSc1dMSlNUd0tJdk9LOWxLS1JrMXVVX3FialhueTBDSVlFeU5EQXc?oc=5",
    "priority": 2,
-   "id": "s56"
+   "id": "s59"
   },
   {
    "biz": "ura",
    "scope": "local",
-   "lat": 36.9731,
-   "lng": 140.0555,
+   "lat": 36.9617,
+   "lng": 140.0461,
    "flag": "jp",
-   "place": "黒磯",
+   "place": "那須塩原",
    "kind": "news",
    "tone": "info",
    "label": "ニュース・ｄメニューニュース",
-   "value": "（栃木）那須塩原市黒磯で盗撮の疑い　１２月２１日",
-   "detail": "2026-12-21 ｄメニューニュース",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNdnNlbjI3c09admlXakk0dDFMNlczZ0tzZ0hZNTBKVlRhOUIza3ZlUFlNY2hyU3FHaUtGUUpuSjIzVXNQWFdyNUxzTDFOTUFtd0NYMGRaRmpsa1ZiUElGMTlpMHBwWXhrX3dpUzAxdHplUTZ5enAzM3c3eW42LWZXV2FadVBRMzRWSGlncER3MF9TOXpXRVgycFdER1LSAaIBQVVfeXFMTS1HaVhVc3hucjNDWmZOZE05ak15NGQ5TWsxemZycXdtbTR6aGRCLWk1cEktZEdMM0F6QmtxT2w1WDBxVGozWHdEeU1tRjJLVWdlLWVMZUVJaGt6YnBSVzR1SnB4TnVLWTFJR1gwUV9lUGRjaDlIckJsbHhaSnYzUTE0cDdwMk9oZmJRRDd1bld3cTVWZm52UUJWcExzcDFJQWdn?oc=5",
+   "value": "（栃木）那須塩原市本町で盗撮の疑い　１２月１８日",
+   "detail": "2026-12-18 ｄメニューニュース",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOVjY2TmNZMmNERnNCRkJ6RE9iWVo0U2lxOVlLM1c4YXlLQjNDUllNckdabTFwVXNEY2JEYTZsLTlxNWlCdzFLTkdtb0dWaG1VR2pBbTV6aWYyUGl5S0trTUFtMzNETnUxUnlBenlnVzUxRHZFQjctMDV4OUhIamRwOUlxU0s0VXM4TUxPem5YQ2NmNHZRVVgzM1JaYVjSAaIBQVVfeXFMTVUwVGpYVEhBOHdORkhvLUt1MEdON290ZWRVU3J1YlY1dHViQnZtbGRtQlpLcHg1aU03UmhoSTV2S2VUd3lXeTNtbTJOd2pHV1hRbDUtNXNxcUd1OEgycWE0d05PWjVDSV95Q2JXYWZkT0NIRFUzY3J5R2N3M19KMTQ1bGU1S3lPTWlMX3hTblAwZThWd09zSnNqcENQRWd2UTFR?oc=5",
    "priority": 2,
-   "id": "s57"
-  },
-  {
-   "biz": "ura",
-   "scope": "local",
-   "lat": 36.9731,
-   "lng": 140.0555,
-   "flag": "jp",
-   "place": "黒磯",
-   "kind": "news",
-   "tone": "info",
-   "label": "ニュース・地域ニュースサイト号外NET",
-   "value": "【那須塩原市】出汁の染みたおでんと栃木のお酒。黒磯に居酒屋「夜灯処 yoruno.」が2026年10月23日にオープン。",
-   "detail": "2026-12-20 地域ニュースサイト号外NET",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA3T0VEazBaN2gwVi02ajBDYksxZWlJMk0xeTBlNTBkeUlXUzQweF9xXzRzUVlaVmtIZ0tQSkU1ZS1jdmtvaEl3NldrMzV0ZjlaZ1B0R2NUTkxPaGYxQk1SaVl1Ul9CUDhwNDBBRg?oc=5",
-   "priority": 2,
-   "id": "s58"
+   "id": "s60"
   }
  ],
  "venues": [
@@ -1767,6 +1799,35 @@
  "food": {
   "items": [
    {
+    "item": "米",
+    "trend": "down",
+    "up": 1,
+    "down": 7,
+    "headlines": [
+     {
+      "title": "都内物価2.8％上昇 米価下落続く、電気代14.7％高",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9tYm9JZ0dOOUprSWFadmZvQkRtbERXMlZDbS1qMW5ieXVzYzlaZ3ZnQ25CMWpIQWIzWmcwZnNQRkdxT3VhQ3BFRjJlejBsQkdyaVNta0NB?oc=5",
+      "source": "ウェルネスデイリーニュース",
+      "date": "2026-12-29",
+      "lang": "ja"
+     },
+     {
+      "title": "26年のコメ店頭価格4割安 高騰一転、記録的下落",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9DaFNWMDNDUkZuNkNfS1cyWXZVelViYzlDbjNMblhtWVRabTVqS3VxSW00U2dMdUdzU0tORTY0RnJRYU5UTUpBS2d3aw?oc=5",
+      "source": "47NEWS",
+      "date": "2026-12-28",
+      "lang": "ja"
+     },
+     {
+      "title": "２６年のコメ店頭価格４割安 高騰一転、記録的下落",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE43N3ZIOUE1UERPWm9PMXpHZDZLSTB2VGRZSGpqOVhVWWsxaU1FZWRwOEZvazN6eGdiWmo0ZmpWUk5zLWZnX1U4TXJKUmdUSGpSTWp0c0o5SklyeDNlTGc?oc=5",
+      "source": "新潟日報",
+      "date": "2026-12-28",
+      "lang": "ja"
+     }
+    ]
+   },
+   {
     "item": "野菜",
     "trend": "down",
     "up": 0,
@@ -1796,35 +1857,6 @@
     ]
    },
    {
-    "item": "米",
-    "trend": "down",
-    "up": 1,
-    "down": 4,
-    "headlines": [
-     {
-      "title": "「令和の米騒動」から一転、コメの価格が下落 岩手1次産業の苦境",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE01WVNxbTdJYVA0S1FSeDZ0V2Y0YkFBR1cweDBsR3hBdzNtVE9HeEZmUGREM1R5NlY0QzYyMzFYNjYwTEQ2Rm9SVF9RQTRFVERqSXZYZmRqTTlJcDg4aGdZUmd3?oc=5",
-      "source": "岩手日報",
-      "date": "2026-12-27",
-      "lang": "ja"
-     },
-     {
-      "title": "来年産のコメ4万1000トン減産へ…減反政策廃止以降最大の7.3％減 米価下落に農家は「致し方ない」新潟",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE52SVBHbHVhVHkyS1BoRUdyUFZ6NnhyY0hYeGtaelpSc0t2cUN2SE9ySm1OM19kcC1iY2ZhTzJ3UElXb1NMVy1vdEhHY2hrWHpDd01rY3pHa3E5aTQ0Qm40T0Zkc3JIeFpsbXNPQ2hwYnhPUm5xRGxvdE9ZeUp5eFU?oc=5",
-      "source": "Yahoo!ニュース",
-      "date": "2026-12-23",
-      "lang": "ja"
-     },
-     {
-      "title": "北海道農業の今年の漢字は「変」 コメ価格下落に米国産ジャガイモ問題など厳しい変化",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5zSjVjbktqU0pkYVNDQ0FPbDZiLWpNb3luNTJYVV9tUHZjTUxWeXdoNXE0MzBRZEs5elhDdHgybFd4ME5aYnE1bWtxT1pDSDdLTXJDYkVJdkNZQQ?oc=5",
-      "source": "HTB 北海道テレビ",
-      "date": "2026-12-22",
-      "lang": "ja"
-     }
-    ]
-   },
-   {
     "item": "卵",
     "trend": "up",
     "up": 1,
@@ -1832,9 +1864,9 @@
     "headlines": [
      {
       "title": "２５年の農業総産出額、過去最高 コメや鶏卵の価格上昇で",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9fNjNYZmRfTkJ2dHN3OE90TjJzdnNVelA4dXF0MUVBOWRaU1paVzlvbXI1OTBEb1dvbFdENUxRNU1RZUotZDBpWkdLQUlmNUdncDdQeS12NjA0MXlRcW5FVEo3MWp4WVdBOUU1V19Tbk1zTXpsSnNiVE1JSzQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE54X2tVdHlGaVMwQXVCTUwwT3Z0WUFtWW1kRUplZXI1QmVaV0Nna3NjclA3Z0JCNkllbjB5Rng0Y1lyV1d6QUFKQkV1N2x2YnlNYzRPWHpBZ0sxUDZFY1RnaGFjQjZnc0c3SmpLcGVCazdpNlpkRlIwc3E3MXQ?oc=5",
       "source": "山陽新聞",
-      "date": "2026-12-26",
+      "date": "2026-12-25",
       "lang": "ja"
      }
     ]
@@ -1872,9 +1904,86 @@
   ],
   "news": [
    {
+    "title": "都内物価2.8％上昇 米価下落続く、電気代14.7％高",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9tYm9JZ0dOOUprSWFadmZvQkRtbERXMlZDbS1qMW5ieXVzYzlaZ3ZnQ25CMWpIQWIzWmcwZnNQRkdxT3VhQ3BFRjJlejBsQkdyaVNta0NB?oc=5",
+    "source": "ウェルネスデイリーニュース",
+    "date": "2026-12-29",
+    "lang": "ja"
+   },
+   {
+    "title": "【餃子の王将】冬におすすめのメニュー2選！極王天津麺・餃子の王将ラーメンセットを実食",
+    "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE1qcjlmY1NDMXpNUW55eUxXQzZ1dERvRmthZ2psZ2h1cXJEb2szcU5BVW52c2VjcTNRR0lWZmVqZkV1Q0xa?oc=5",
+    "source": "ヨムーノ",
+    "date": "2026-12-29",
+    "lang": "ja"
+   },
+   {
+    "title": "美味しい肉をリーズナブルな価格で気軽に楽しめる「新潟肉料理製作所」",
+    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE8ydVh1UTlvZUhnNVZjUlZHSmpZVzJzdHMzY195ZHhLREQ3N0lpVVphcUI4cjdmeDNXNHY1RnVpVm5tTEEzLXppMU1oMHNhbWwwakZHeHJ5RUZZRnpjX25GNUlnTldVa1AtUlhj?oc=5",
+    "source": "Things",
+    "date": "2026-12-29",
+    "lang": "ja"
+   },
+   {
+    "title": "来年1～4月値上げ4919品目 食品、前年見通しと比べ4割増",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE02cEJfekxtN2VDSU1ZRms4Zi02MGdQTmM0ZnozWl80eHl1T2RYRVhnT29XMnR6QU10OXh4elI2ZnlVQWpBS3A2S3B4MjU5dlhrbUdFYzlR?oc=5",
+    "source": "西日本新聞me",
+    "date": "2026-12-29",
+    "lang": "ja"
+   },
+   {
+    "title": "来年1月〜3月の値上げは今年の3倍　消費減税前の1月・2月に集中",
+    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNanV6OFg5TzNRakdQLVBVS1NnOEpIT0V6YUJMRWxpbGs5Wk1wWXVDME9FYzNrbG5YLUpha0xWbUNSSE5nYTlQWkVoS1FMWXVVeU5CLVVTUU5nRTBsNFRCVTZPdF9YbVNGbDBETUZRLVRNa3hpaEdxNnlPUF9PaVhTTEtxYTZrcmNoYmtBNmR4Z9IBjwFBVV95cUxNanV6OFg5TzNRakdQLVBVS1NnOEpIT0V6YUJMRWxpbGs5Wk1wWXVDME9FYzNrbG5YLUpha0xWbUNSSE5nYTlQWkVoS1FMWXVVeU5CLVVTUU5nRTBsNFRCVTZPdF9YbVNGbDBETUZRLVRNa3hpaEdxNnlPUF9PaVhTTEtxYTZrcmNoYmtBNmR4Zw?oc=5",
+    "source": "ｄメニューニュース",
+    "date": "2026-12-29",
+    "lang": "ja"
+   },
+   {
+    "title": "食品の値上げ1～3月は前年の3倍 消費減税前の「駆け込み」強まる",
+    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9EM1BSamVnOFU1S1NFcVlLZWMyWm1UMHZ5cTlNNVlpdWo2d1lEX01iaEtYeUpWTjVmMWVocTQxUEx3Szl3R0cyS2F2U1pBTlVoVks2ZjQ0VXdfazdRQldiRGNDay1zWXM?oc=5",
+    "source": "朝日新聞",
+    "date": "2026-12-29",
+    "lang": "ja"
+   },
+   {
+    "title": "年明けに値上げの波「減税効果なくなる」消費者もスーパーも募る不安",
+    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE43aXcwb08zRjV6OTVHV3Uyb25LNi1pdzVqakJyY2hocE9FQklmVzJYZHFZOFdGaDRwam50TS0wWXRick1pMFdzVXI5eU5xZWRQSnk4dWdvTEc4eXJCakp4UG01OGRJVFU?oc=5",
+    "source": "朝日新聞",
+    "date": "2026-12-29",
+    "lang": "ja"
+   },
+   {
+    "title": "26年のコメ店頭価格4割安 高騰一転、記録的下落",
+    "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9DaFNWMDNDUkZuNkNfS1cyWXZVelViYzlDbjNMblhtWVRabTVqS3VxSW00U2dMdUdzU0tORTY0RnJRYU5UTUpBS2d3aw?oc=5",
+    "source": "47NEWS",
+    "date": "2026-12-28",
+    "lang": "ja"
+   },
+   {
+    "title": "コメ価格１年半ぶり低水準 ５キロ３４５８円、在庫多く",
+    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9GWERyeVdPWHh0eTRoZldGWkFBV2Mwejl1SGlWRHAtdDlHbU1xYXdaY21KUWc0WXpOWlFQOGVFaWFzQ29nRmN4ZVRUOHowSTFiWWdMbFBySFRXV0NrLUZtVHFDTG5ZZGNFQXY4TzNLeTliWUg2OVRoS29hWQ?oc=5",
+    "source": "山陽新聞",
+    "date": "2026-12-28",
+    "lang": "ja"
+   },
+   {
+    "title": "２６年のコメ店頭価格４割安 高騰一転、記録的下落",
+    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE43N3ZIOUE1UERPWm9PMXpHZDZLSTB2VGRZSGpqOVhVWWsxaU1FZWRwOEZvazN6eGdiWmo0ZmpWUk5zLWZnX1U4TXJKUmdUSGpSTWp0c0o5SklyeDNlTGc?oc=5",
+    "source": "新潟日報",
+    "date": "2026-12-28",
+    "lang": "ja"
+   },
+   {
     "title": "「令和の米騒動」から一転、コメの価格が下落 岩手1次産業の苦境",
     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE01WVNxbTdJYVA0S1FSeDZ0V2Y0YkFBR1cweDBsR3hBdzNtVE9HeEZmUGREM1R5NlY0QzYyMzFYNjYwTEQ2Rm9SVF9RQTRFVERqSXZYZmRqTTlJcDg4aGdZUmd3?oc=5",
     "source": "岩手日報",
+    "date": "2026-12-27",
+    "lang": "ja"
+   },
+   {
+    "title": "鶏卵価格、最高水準続く １１月、パック３１１円",
+    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFA4THJSMkxGam5MN0s5QmxiRDRkV2VBQzljMUlWNTdaYzVadXdaWGFLSVdYdjdjSkN4RWlaczROSlp5bko3cUNVRUdJTl92b2xmREJ6M3lyTlJfQ1hfcGc?oc=5",
+    "source": "山陽新聞",
     "date": "2026-12-27",
     "lang": "ja"
    },
@@ -1886,17 +1995,10 @@
     "lang": "ja"
    },
    {
-    "title": "かまぼこ、ちくわ…相次ぐ値上げ 白身魚の世界的ニーズに押され",
-    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5pRHNkLV9LMXdyaE9aTzUxRGh2cWVkZ2luRGdfWGJuSUZlMGxSOU1mNFNZaWswU0dCQm1NdVZDYTZWbTAybjBrekRMWUk1M3BkYVpsLUJMd3dNNzlrZVVPd0QwZ0h5dUk?oc=5",
-    "source": "朝日新聞",
+    "title": "年末の風物詩　新巻きザケずらり　仙台・北目町の旭屋佐藤本店",
+    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNRDItSlpxZ25CSHBHTS1KaFdSLUhXX3pCRWVEbU8wNHA0d29jWkdnbEIwWmpibE1FWFNkaW5mNFA3alRXUE9VZ3NIUkRWeTBKdXBYRmVoS1VWcTJfRGpYdkR2cE9pd1puTXhISzg2cnhZblIyZ050eTlxWFR0Z0tORmt2dFDSAYQBQVVfeXFMTUQyLUpacWduQkhwR00tSmhXUi1IV196QkVlRG1PMDRwNHdvY1pHZ2xCMFpqYmxNRVhTZGluZjRQN2pUV1BPVWdzSFJEVnkwSnVwWEZlaEtVVnEyX0RqWHZEdnBPaXdabk14SEs4NnJ4WW5SMmdOdHk5cVhUdGdLTkZrdnRQ?oc=5",
+    "source": "ｄメニューニュース",
     "date": "2026-12-27",
-    "lang": "ja"
-   },
-   {
-    "title": "２５年の農業総産出額、過去最高 コメや鶏卵の価格上昇で",
-    "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9fNjNYZmRfTkJ2dHN3OE90TjJzdnNVelA4dXF0MUVBOWRaU1paVzlvbXI1OTBEb1dvbFdENUxRNU1RZUotZDBpWkdLQUlmNUdncDdQeS12NjA0MXlRcW5FVEo3MWp4WVdBOUU1V19Tbk1zTXpsSnNiVE1JSzQ?oc=5",
-    "source": "山陽新聞",
-    "date": "2026-12-26",
     "lang": "ja"
    },
    {
@@ -1904,76 +2006,6 @@
     "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9CY19tYXVQRUJ5RXhiZldSUjk4SFBSbXQ0OFBicmNYSnVXeC1LWWMzc1c1Z1JqR0tOb3RkVmJ0Zjh6bGFYNW1VRUc5cU9iMVNja3p3UTBkRjVITEN4Zk5KLVZ1VUpjV0dCbm9N?oc=5",
     "source": "農林水産省",
     "date": "2026-12-25",
-    "lang": "ja"
-   },
-   {
-    "title": "コメ価格2727円 11月末民間在庫は過去最大 7週連続2000円台",
-    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5DaEZmUXlfd3B5akpzMlFFbU5LN2dDcEZGbENVVno4ekdER2NrX19aSnRWTGQ0QWlBSURpQmV5Q1V4Rm5NVy03YlJrWUc4bjlxRE1BdTc4aVN3amlJNlN6dkxFeHI2QVJKbmlmU0ZXM1Nfdw?oc=5",
-    "source": "テレ朝NEWS",
-    "date": "2026-12-25",
-    "lang": "ja"
-   },
-   {
-    "title": "今年最後のコメ価格発表 5キロあたり平均小売価格は年始より1689円安の2727円",
-    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5MWFdSUFdHR0NieW5LTHV1alp6bFlRbUFHMlRqS0RYS0dHS3dudTQxRnRPanV4X2tObk5sdUg3aG1RSjlJRWxHYU5WUG9tYmEzYlJTVDRjbw?oc=5",
-    "source": "TBS NEWS DIG",
-    "date": "2026-12-25",
-    "lang": "ja"
-   },
-   {
-    "title": "スーパーのコメ平均価格、５キロあたり７円安い２７２７円…１５週連続で３０００円台下回る",
-    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9DWnR5UFpmNi1kU3JScW9DNlVCeU1keG16WkRJblJMVzJXS3V4b3NTWTNMTU9CajFIcGZiamIwdEpHakdxWlFGeklHazh6TjRteEdUXy1NY0dVMEtZVlZ2Y1N4QTY?oc=5",
-    "source": "読売新聞",
-    "date": "2026-12-25",
-    "lang": "ja"
-   },
-   {
-    "title": "１１月のコメ在庫、過去最大 スーパー価格、２週ぶり下落―農水省",
-    "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE8xZTNOaHlISTM2YUYyY3dQLTdjS2pSMkljM2JzOW5qODVnYnZaUjBldHd5b2xoQ1JmN2JkRk0za1NZeTlPRXBxS1NxLXkybkVuWkRYRURHQ0NwOFRMWkVPT2lhWQ?oc=5",
-    "source": "時事ドットコム",
-    "date": "2026-12-25",
-    "lang": "ja"
-   },
-   {
-    "title": "師走恒例「名牛まつり」津市の朝日屋でにぎわう 松阪牛を通常価格で販売",
-    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBUeVV5VTJNYkVHbTlHaVlHUV8xTzd2V0w3cXRTLVdRbTdBSmtSSTgtU1R6a0gtMURDdHZhbmRscmNRVU94NkVUWkZJc1RQVGszZkNHdQ?oc=5",
-    "source": "中日新聞Web",
-    "date": "2026-12-25",
-    "lang": "ja"
-   },
-   {
-    "title": "２０２６年県農林水産部の重大ニュース発表 新品種育成や子牛価格上昇 県初のＡ５率１００％種雄牛も",
-    "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9HQ1ZlMlpyVVJxYU9zTzE4TVE5V1duQ0NDUFVoTUlYQ2ZiN2RJMzR3NXJUdEZyaU9ORFB0Q1RnYmtpU2xub1E?oc=5",
-    "source": "miyakoshinpo.com",
-    "date": "2026-12-25",
-    "lang": "ja"
-   },
-   {
-    "title": "世界では魚の生産量が増えているのに……日本の水産業が｢ひとり負け｣に陥った根本原因",
-    "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE85R09uQnBfa3lIckJtdXk0T0dFSHRZWlg4ZUZoQ2ZqWEtGbU5KQzBLTGJWT19ENm05bWI4YlpqNUl5bXp5c3FTWG45SGR0b2x4dW9GTHJHMW82SldidFNZVTh6aFJkcjBkNnE2eUFUbnk?oc=5",
-    "source": "Infoseek",
-    "date": "2026-12-25",
-    "lang": "ja"
-   },
-   {
-    "title": "フードバレーとかちマラソン、値上げ検討 給水不足も改善へ",
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1ILXhfWFFhUkdmekZLWmVKNTdYZnVHYlplVHk3OTcwRURfd1FYN0hMRFBQdHRKc1hCZF9vX3QtVGFTbnBpY25HN0tKRVpuTzBVNnJsRXUtN3B5UQ?oc=5",
-    "source": "北海道新聞デジタル",
-    "date": "2026-12-25",
-    "lang": "ja"
-   },
-   {
-    "title": "「ただ同然…」野菜1袋2円のクリスマス商戦 物価高の英で激化する安売り競争に懸念",
-    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5DTXdndEw2OFM4Y3FoQmdLR1Bic3gxWHNrMXJnaFF2Vm1QWDhfQVlmMzVVSTVoS084WGlTTWQ5aXB6V195MnVnajdvVW9UdmpvUkw5VFRZbmxFSnNrOWZHV0lYRjBrMmhTNlh6TFJ6NUFjMEZZOVV4X0Fn?oc=5",
-    "source": "テレ朝NEWS",
-    "date": "2026-12-24",
-    "lang": "ja"
-   },
-   {
-    "title": "Anime Pixel Legendsのアイテム取引相場一覧（2026年12月）",
-    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNU3VQZHRyWkV6eUNIUzMtYmZBaVRTNnZOcHR1NGU1dk52SEppTEVORDJSWUREX0hCV3BwMC1kLVYyVmw0VVZxOTRwaDM3a3NBQTNMcWExcWJJcHpCSUpyMTYwOXhKUWxHdnpkeE5ReWs4UmdObFhWaXFzZU96NmZUMktJWHdmQ01hNk1NdmdmSTZnbU51bjZjWnNVQTdTZmJjRTZjUDBqR3puWTZGOWJkbHRGWkV4SElk?oc=5",
-    "source": "games.gg",
-    "date": "2026-12-24",
     "lang": "ja"
    }
   ]
